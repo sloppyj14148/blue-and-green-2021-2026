@@ -1,0 +1,1136 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>湛藍與翠綠之間｜簡廷豪 個人創作回顧 2020–2026</title>
+<style>
+  :root {
+    --bg: #F5F2EB;
+    --bg-soft: #ECE8DD;
+    --card: #FAF8F4;
+    --ink: #1C1B18;
+    --ink-2: #4E4A42;
+    --muted: #827B70;
+    --line: rgba(28, 27, 24, 0.12);
+    --line-strong: rgba(28, 27, 24, 0.24);
+    --accent: #2E4F3D;
+    --accent-soft: rgba(46, 79, 61, 0.10);
+    --gold: #9A6B22;
+    --gold-soft: rgba(154, 107, 34, 0.12);
+    --blue: #294B7A;
+    --shadow: 0 10px 30px rgba(24, 22, 18, 0.06);
+    --serif: "Noto Serif TC", "Source Han Serif TC", "Songti TC", "PMingLiU", "MingLiU", Georgia, serif;
+    --sans: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", -apple-system, BlinkMacSystemFont, sans-serif;
+    --mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  }
+  [data-theme="dark"] {
+    --bg: #131312;
+    --bg-soft: #1B1A18;
+    --card: #1F1E1B;
+    --ink: #F2EFE9;
+    --ink-2: #C2BCB0;
+    --muted: #8C867B;
+    --line: rgba(242, 239, 233, 0.12);
+    --line-strong: rgba(242, 239, 233, 0.26);
+    --accent: #7FB095;
+    --accent-soft: rgba(127, 176, 149, 0.14);
+    --gold: #DFB56A;
+    --gold-soft: rgba(223, 181, 106, 0.16);
+    --blue: #84A9E0;
+    --shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    line-height: 1.75;
+    transition: background .25s ease, color .25s ease;
+    -webkit-font-smoothing: antialiased;
+  }
+  img { display: block; max-width: 100%; }
+  a { color: inherit; }
+  button { font-family: inherit; cursor: pointer; }
+
+  /* Header */
+  .topbar {
+    position: sticky; top: 0; z-index: 40;
+    backdrop-filter: blur(12px);
+    background: color-mix(in srgb, var(--bg) 86%, transparent);
+    border-bottom: 1px solid var(--line);
+  }
+  .topbar-inner {
+    max-width: 1200px; margin: 0 auto; padding: 14px 24px;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  }
+  .brand {
+    font-family: var(--serif); font-size: 15px; letter-spacing: .12em;
+    text-decoration: none; white-space: nowrap; font-weight: 600;
+  }
+  .brand span { color: var(--muted); font-family: var(--mono); font-size: 12px; letter-spacing: .04em; margin-left: 8px; font-weight: 400; }
+  .nav { display: flex; gap: 22px; align-items: center; flex-wrap: wrap; }
+  .nav a {
+    font-size: 13px; color: var(--ink-2); text-decoration: none; letter-spacing: .06em;
+    padding-bottom: 2px; border-bottom: 1px solid transparent; transition: .2s;
+  }
+  .nav a:hover { color: var(--ink); border-bottom-color: var(--accent); }
+  .theme-btn {
+    border: 1px solid var(--line-strong); background: transparent; color: var(--ink-2);
+    border-radius: 999px; padding: 5px 13px; font-size: 12px; letter-spacing: .05em; transition: .2s;
+  }
+  .theme-btn:hover { color: var(--ink); border-color: var(--ink); }
+
+  /* Container & sections */
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+  section { padding: 84px 0; border-bottom: 1px solid var(--line); }
+  section:last-of-type { border-bottom: none; }
+
+  /* Hero */
+  .hero { padding: 68px 0 84px; }
+  .hero-grid { display: grid; grid-template-columns: 1.05fr 1.25fr; gap: 52px; align-items: center; }
+  .eyebrow {
+    font-family: var(--mono); font-size: 12px; letter-spacing: .16em;
+    color: var(--accent); text-transform: uppercase; margin-bottom: 16px;
+  }
+  h1 {
+    font-family: var(--serif); font-size: clamp(34px, 4.4vw, 52px);
+    line-height: 1.22; letter-spacing: .06em; margin: 0 0 22px; font-weight: 600;
+  }
+  .hero-sub { font-size: 15.5px; color: var(--ink-2); max-width: 44ch; margin: 0 0 32px; }
+  .hero-stats {
+    display: flex; gap: 28px; flex-wrap: wrap;
+    padding-top: 22px; border-top: 1px solid var(--line);
+  }
+  .stat strong { display: block; font-family: var(--serif); font-size: 24px; letter-spacing: .03em; }
+  .stat span { font-size: 12px; color: var(--muted); letter-spacing: .06em; }
+  .hero-mosaic {
+    display: grid; grid-template-columns: 1.15fr 0.85fr; grid-template-rows: auto auto; gap: 14px;
+  }
+  .mosaic-item {
+    position: relative; overflow: hidden; border-radius: 6px; background: var(--bg-soft);
+    border: 1px solid var(--line); cursor: pointer;
+  }
+  .mosaic-item img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
+  .mosaic-item:hover img { transform: scale(1.03); }
+  .mosaic-a { grid-row: 1 / 3; height: 100%; min-height: 420px; }
+  .mosaic-a img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .mosaic-b { aspect-ratio: 16/10; width: 100%; }
+  .mosaic-c { aspect-ratio: 4/5; width: 100%; }
+  .mosaic-c img { object-position: center top; }
+  .mosaic-cap {
+    position: absolute; left: 10px; bottom: 10px;
+    background: rgba(20, 19, 17, 0.72); color: #F5F2EB;
+    font-size: 11px; padding: 3px 9px; border-radius: 3px; letter-spacing: .06em;
+  }
+
+  /* Section header */
+  .sec-head {
+    display: flex; justify-content: space-between; align-items: flex-end; gap: 24px;
+    margin-bottom: 36px; flex-wrap: wrap;
+  }
+  .sec-num { font-family: var(--mono); font-size: 12px; color: var(--accent); letter-spacing: .16em; margin-bottom: 6px; }
+  h2 { font-family: var(--serif); font-size: clamp(24px, 3vw, 34px); margin: 0 0 8px; letter-spacing: .06em; font-weight: 600; }
+  .sec-desc { color: var(--ink-2); font-size: 14.5px; margin: 0; max-width: 60ch; }
+  .filters { display: flex; gap: 8px; flex-wrap: wrap; }
+  .pill {
+    border: 1px solid var(--line-strong); background: transparent; color: var(--ink-2);
+    padding: 6px 14px; border-radius: 999px; font-size: 12.5px; letter-spacing: .04em; transition: .2s;
+  }
+  .pill:hover { border-color: var(--ink); color: var(--ink); }
+  .pill.active { background: var(--accent); border-color: var(--accent); color: #FAF8F4; }
+  .pill.pick-pill { border-color: color-mix(in srgb, var(--gold) 55%, var(--line)); color: var(--gold); }
+  .pill.pick-pill:hover { border-color: var(--gold); color: var(--gold); background: var(--gold-soft); }
+  .pill.pick-pill.active { background: var(--gold); border-color: var(--gold); color: #FAF8F4; }
+  [data-theme="dark"] .pill.pick-pill.active { color: #121210; font-weight: 600; }
+  .pill-link { text-decoration: none; display: inline-flex; align-items: center; border-style: dashed; }
+  [data-theme="dark"] .pill.active { color: #121210; font-weight: 600; }
+
+  /* Photography gallery (6-col editorial grid for balanced rows) */
+  .photo-grid {
+    display: grid; grid-template-columns: repeat(6, 1fr); gap: 22px; align-items: start;
+  }
+  .photo-card {
+    grid-column: span 2;
+    background: var(--card); border: 1px solid var(--line); border-radius: 6px;
+    overflow: hidden; transition: transform .25s ease, box-shadow .25s ease; cursor: pointer;
+  }
+  .photo-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+  .photo-card.c-3 { grid-column: span 3; }
+  .photo-card.c-4 { grid-column: span 4; }
+  .photo-card.c-6 { grid-column: 1 / -1; }
+  .photo-frame { background: var(--bg-soft); overflow: hidden; }
+  .photo-frame img { width: 100%; height: auto; transition: transform .5s ease; }
+  .photo-card:hover .photo-frame img { transform: scale(1.02); }
+  .photo-meta { padding: 14px 16px 16px; }
+  .meta-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 4px; }
+  .date { font-family: var(--mono); font-size: 11.5px; color: var(--muted); }
+  .badges { display: flex; gap: 5px; flex-wrap: wrap; }
+  .badge {
+    font-size: 10.5px; padding: 1px 7px; border-radius: 3px;
+    background: var(--accent-soft); color: var(--accent); letter-spacing: .04em;
+  }
+  .badge.gold { background: var(--gold-soft); color: var(--gold); font-weight: 600; }
+  .photo-card.is-pick, .essay-card.is-pick { border-color: color-mix(in srgb, var(--gold) 45%, var(--line)); }
+  .pick-badge {
+    display: inline-flex; align-items: center; gap: 4px; width: fit-content;
+    font-family: var(--mono); font-size: 10.5px; font-weight: 600; letter-spacing: .05em;
+    padding: 2px 9px; border-radius: 999px; background: var(--gold-soft); color: var(--gold);
+    margin-bottom: 8px;
+  }
+  .pick-why {
+    font-size: 12px; color: var(--gold); background: var(--gold-soft);
+    padding: 7px 10px; border-radius: 5px; margin: 0 0 14px; line-height: 1.55;
+  }
+  .reader-why {
+    background: var(--gold-soft); color: var(--gold);
+    font-size: 12.8px; padding: 10px 14px; border-radius: 5px; margin: 12px 0 0; line-height: 1.6;
+  }
+  .photo-title { font-family: var(--serif); font-size: 16px; margin: 2px 0 4px; letter-spacing: .04em; font-weight: 600; }
+  .photo-note { font-size: 12.5px; color: var(--ink-2); margin: 0; line-height: 1.6; }
+
+  /* Sub-block */
+  .sub-panel {
+    margin-top: 48px; padding: 24px 28px;
+    background: var(--card); border: 1px solid var(--line); border-radius: 8px;
+  }
+  .sub-panel h3 { font-family: var(--serif); font-size: 18px; margin: 0 0 6px; letter-spacing: .05em; }
+  .sub-panel-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; margin-bottom: 16px; }
+  .todo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 10px 20px; }
+  .todo-item {
+    display: flex; align-items: flex-start; gap: 10px; font-size: 13px; color: var(--ink-2);
+    padding: 6px 8px; border-radius: 4px; cursor: pointer;
+  }
+  .todo-item:hover { background: var(--bg-soft); }
+  .todo-item input { margin-top: 4px; accent-color: var(--accent); }
+  .todo-item.done { color: var(--muted); text-decoration: line-through; }
+  .todo-grp {
+    font-size: 10.5px; padding: 1px 6px; border-radius: 3px;
+    background: var(--bg-soft); color: var(--muted); flex-shrink: 0; margin-top: 2px;
+  }
+
+  /* Hualien-Taitung solo trip feature */
+  .hd-stats {
+    display: flex; flex-wrap: wrap; gap: 18px 34px; align-items: center;
+    background: var(--card); border: 1px solid var(--line); border-radius: 8px;
+    padding: 18px 26px; margin-bottom: 42px;
+  }
+  .hd-stat strong { display: block; font-family: var(--serif); font-size: 21px; letter-spacing: .03em; line-height: 1.25; }
+  .hd-stat span { font-size: 11.5px; color: var(--muted); letter-spacing: .05em; }
+  .hd-route-pill { margin-left: auto; font-size: 12.5px; color: var(--ink-2); letter-spacing: .04em; }
+  .hd-day { margin-bottom: 56px; }
+  .hd-day:last-child { margin-bottom: 0; }
+  .hd-day-head {
+    display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 10px 20px;
+    padding-bottom: 14px; margin-bottom: 22px; border-bottom: 1px solid var(--line);
+  }
+  .hd-day-title { font-family: var(--serif); font-size: 20px; margin: 0; letter-spacing: .05em; font-weight: 600; }
+  .hd-day-route { font-size: 13px; color: var(--ink-2); margin: 4px 0 0; }
+  .hd-day-meta { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .hd-sub-label {
+    font-family: var(--mono); font-size: 11px; letter-spacing: .12em;
+    color: var(--muted); text-transform: uppercase; margin: 22px 0 10px;
+  }
+  .hd-strip { display: grid; gap: 14px; }
+  .hd-strip.s4 { grid-template-columns: repeat(4, 1fr); }
+  .hd-strip.s6 { grid-template-columns: repeat(6, 1fr); }
+  .hd-mini {
+    background: var(--card); border: 1px solid var(--line); border-radius: 6px;
+    overflow: hidden; cursor: pointer; transition: transform .2s ease, box-shadow .2s ease;
+  }
+  .hd-mini:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+  .hd-mini img { width: 100%; aspect-ratio: 4/3; object-fit: cover; transition: transform .4s ease; }
+  .hd-mini:hover img { transform: scale(1.03); }
+  .hd-mini-cap { padding: 8px 10px; font-size: 11.5px; color: var(--ink-2); line-height: 1.4; }
+  .hd-mini-cap span { display: block; font-family: var(--mono); font-size: 10.5px; color: var(--muted); margin-bottom: 1px; }
+  .hd-videos { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+
+  /* Poster evolution */
+  .evo-box {
+    display: grid; grid-template-columns: 1fr 1.15fr; gap: 40px; align-items: start;
+    background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 28px;
+  }
+  .evo-stage {
+    background: var(--bg-soft); border-radius: 6px; overflow: hidden;
+    border: 1px solid var(--line); cursor: zoom-in; display: flex; justify-content: center;
+  }
+  .evo-stage img { max-height: 540px; width: auto; object-fit: contain; }
+  .evo-controls h3 { font-family: var(--serif); font-size: 24px; margin: 6px 0 8px; letter-spacing: .05em; }
+  .evo-kicker { font-size: 12.5px; color: var(--accent); letter-spacing: .08em; }
+  .evo-desc { font-size: 14px; color: var(--ink-2); margin: 0 0 20px; min-height: 46px; }
+  .slider-row { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+  .slider-row input[type="range"] { flex: 1; accent-color: var(--accent); }
+  .step-btn {
+    border: 1px solid var(--line-strong); background: var(--bg); color: var(--ink);
+    width: 34px; height: 34px; border-radius: 50%; font-size: 15px;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .step-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .evo-strip {
+    display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; margin-bottom: 22px;
+  }
+  .evo-thumb {
+    border: 2px solid transparent; border-radius: 4px; overflow: hidden;
+    background: var(--bg-soft); padding: 0; aspect-ratio: 3/4; position: relative; opacity: .72; transition: .15s;
+  }
+  .evo-thumb img { width: 100%; height: 100%; object-fit: cover; }
+  .evo-thumb:hover { opacity: 1; }
+  .evo-thumb.active { border-color: var(--accent); opacity: 1; }
+  .evo-thumb span {
+    position: absolute; inset: auto 0 0 0; font-size: 9.5px; font-family: var(--mono);
+    background: rgba(20,19,17,.74); color: #fff; text-align: center; padding: 1px 0;
+  }
+  .btn-row { display: flex; gap: 10px; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 8px 15px; border-radius: 5px; font-size: 13px; text-decoration: none;
+    border: 1px solid var(--line-strong); color: var(--ink); background: var(--bg); transition: .2s;
+  }
+  .btn:hover { border-color: var(--accent); color: var(--accent); }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #FAF8F4; }
+  [data-theme="dark"] .btn.primary { color: #121210; font-weight: 600; }
+  .credit-note {
+    margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line);
+    font-size: 12px; color: var(--muted);
+  }
+
+  .market-extras {
+    margin-top: 24px;
+  }
+  .other-design {
+    background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 20px 24px;
+  }
+  .mini-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 14px; }
+  .mini-item {
+    border: 1px solid var(--line); border-radius: 5px; overflow: hidden;
+    background: var(--bg-soft); cursor: pointer;
+  }
+  .mini-item img { width: 100%; aspect-ratio: 4/3; object-fit: cover; }
+  .mini-item.is-doc img { object-fit: contain; background: var(--bg-soft); padding: 6px; }
+  .mini-cap { padding: 7px 9px; font-size: 11.5px; color: var(--ink-2); background: var(--card); }
+
+  /* Essays */
+  .essay-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .essay-card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 6px;
+    overflow: hidden; display: flex; flex-direction: column; transition: transform .2s, box-shadow .2s;
+  }
+  .essay-card:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+  .essay-cover {
+    aspect-ratio: 16/10; background: var(--bg-soft); overflow: hidden;
+    border-bottom: 1px solid var(--line); cursor: pointer;
+  }
+  .essay-cover img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  .essay-typo {
+    aspect-ratio: 16/10; background: linear-gradient(145deg, var(--bg-soft), var(--card));
+    border-bottom: 1px solid var(--line); padding: 22px;
+    display: flex; flex-direction: column; justify-content: space-between; cursor: pointer;
+  }
+  .essay-typo .quote {
+    font-family: var(--serif); font-size: 14.5px; line-height: 1.7; color: var(--ink-2);
+    display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .essay-body { padding: 16px 18px 18px; display: flex; flex-direction: column; flex: 1; }
+  .essay-tag { font-size: 11px; color: var(--accent); letter-spacing: .05em; margin-bottom: 5px; font-family: var(--mono); }
+  .essay-tag.priv { color: #8F4A32; }
+  [data-theme="dark"] .essay-tag.priv { color: #E09A82; }
+  .essay-title { font-family: var(--serif); font-size: 16.5px; margin: 0 0 8px; line-height: 1.4; font-weight: 600; }
+  .essay-excerpt { font-size: 12.8px; color: var(--ink-2); margin: 0 0 16px; flex: 1; line-height: 1.65; }
+  .essay-actions { display: flex; gap: 10px; align-items: center; }
+  .link-btn {
+    background: none; border: none; padding: 0; font-size: 12.5px;
+    color: var(--accent); letter-spacing: .04em; text-decoration: underline; text-underline-offset: 4px;
+  }
+  .link-muted { font-size: 12px; color: var(--muted); text-decoration: none; margin-left: auto; }
+  .link-muted:hover { color: var(--ink); text-decoration: underline; }
+
+  /* Notes & Recipes */
+  .note-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .note-card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 6px;
+    padding: 18px 20px; display: flex; flex-direction: column;
+    transition: transform .2s, box-shadow .2s; cursor: pointer;
+  }
+  .note-card:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+  .note-card.is-photo { border-left: 3px solid var(--blue); }
+  .note-meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
+  .note-tag { font-family: var(--mono); font-size: 10.8px; color: var(--accent); letter-spacing: .04em; }
+  .note-card.is-photo .note-tag { color: var(--blue); }
+  .note-title { font-family: var(--serif); font-size: 16px; margin: 0 0 8px; font-weight: 600; line-height: 1.4; }
+  .note-sum { font-size: 12.6px; color: var(--ink-2); margin: 0 0 14px; flex: 1; line-height: 1.62; }
+  .note-foot { display: flex; align-items: center; gap: 10px; font-size: 12px; }
+
+  /* Timeline */
+  .tl-wrap { display: grid; grid-template-columns: 1.35fr 0.85fr; gap: 40px; align-items: start; }
+  .timeline { border-left: 1px solid var(--line-strong); padding-left: 26px; }
+  .tl-item { position: relative; padding-bottom: 24px; }
+  .tl-item:last-child { padding-bottom: 0; }
+  .tl-item::before {
+    content: ""; position: absolute; left: -31px; top: 7px;
+    width: 9px; height: 9px; border-radius: 50%; background: var(--accent);
+    box-shadow: 0 0 0 4px var(--bg);
+  }
+  .tl-date { font-family: var(--mono); font-size: 12px; color: var(--accent); }
+  .tl-title { font-family: var(--serif); font-size: 16px; margin: 2px 0 4px; font-weight: 600; }
+  .tl-desc { font-size: 13px; color: var(--ink-2); margin: 0; }
+  .memo-box {
+    background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 24px;
+    position: sticky; top: 82px;
+  }
+  .memo-box h3 { font-family: var(--serif); font-size: 18px; margin: 0 0 12px; }
+  .memo-box ul { margin: 0; padding-left: 18px; font-size: 13px; color: var(--ink-2); }
+  .memo-box li { margin-bottom: 10px; line-height: 1.65; }
+
+  /* Footer */
+  footer { padding: 36px 0 56px; text-align: center; font-size: 12px; color: var(--muted); }
+
+  /* Lightbox */
+  .overlay {
+    position: fixed; inset: 0; z-index: 100;
+    background: rgba(12, 12, 11, 0.94); color: #F2EFE9;
+    display: none; flex-direction: column; padding: 20px 28px;
+  }
+  .overlay.open { display: flex; }
+  .lb-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+  .lb-count { font-family: var(--mono); font-size: 12.5px; color: #B4AEA2; }
+  .lb-close {
+    background: none; border: 1px solid rgba(255,255,255,.28); color: #fff;
+    border-radius: 999px; padding: 5px 14px; font-size: 12.5px;
+  }
+  .lb-mid {
+    flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; position: relative;
+  }
+  .lb-mid img { max-height: 100%; max-width: 90%; object-fit: contain; border-radius: 3px; }
+  .lb-nav {
+    position: absolute; top: 50%; transform: translateY(-50%);
+    background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.25); color: #fff;
+    width: 42px; height: 42px; border-radius: 50%; font-size: 20px;
+  }
+  .lb-prev { left: 4px; }
+  .lb-next { right: 4px; }
+  .lb-nav:hover { background: rgba(255,255,255,.22); }
+  .lb-bot {
+    max-width: 780px; margin: 14px auto 0; text-align: center;
+  }
+  .lb-bot h4 { font-family: var(--serif); margin: 0 0 4px; font-size: 17px; letter-spacing: .05em; }
+  .lb-bot p { margin: 0 0 8px; font-size: 13px; color: #C9C3B8; }
+  .lb-bot a { font-size: 12px; color: #8FC4A7; }
+
+  /* Reader modal */
+  .reader-bg {
+    position: fixed; inset: 0; z-index: 100;
+    background: rgba(15, 14, 12, 0.72); backdrop-filter: blur(4px);
+    display: none; justify-content: center; align-items: flex-start;
+    padding: 36px 20px; overflow-y: auto;
+  }
+  .reader-bg.open { display: flex; }
+  .reader {
+    width: 100%; max-width: 760px; background: var(--card); color: var(--ink);
+    border-radius: 8px; border: 1px solid var(--line-strong);
+    padding: 36px 44px; box-shadow: 0 24px 60px rgba(0,0,0,.35);
+  }
+  .reader-top {
+    display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    padding-bottom: 16px; border-bottom: 1px solid var(--line); margin-bottom: 24px;
+  }
+  .reader h3 { font-family: var(--serif); font-size: 24px; margin: 0 0 8px; letter-spacing: .05em; }
+  .reader-tip {
+    background: var(--accent-soft); color: var(--accent);
+    font-size: 12.5px; padding: 10px 14px; border-radius: 5px; margin: 16px 0 22px;
+  }
+  .reader-text {
+    font-family: var(--serif); font-size: 16px; line-height: 2.05;
+    white-space: pre-wrap; color: var(--ink-2); letter-spacing: .02em;
+  }
+  .reader-foot {
+    margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--line);
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+  }
+
+  @media (max-width: 920px) {
+    .hero-grid, .evo-box, .market-extras, .tl-wrap { grid-template-columns: 1fr; }
+    .essay-grid { grid-template-columns: repeat(2, 1fr); }
+    .note-grid { grid-template-columns: repeat(2, 1fr); }
+    .photo-grid { grid-template-columns: repeat(2, 1fr); }
+    .photo-card, .photo-card.c-3, .photo-card.c-4 { grid-column: span 1; }
+    .photo-card.c-6 { grid-column: 1 / -1; }
+    .hd-strip.s6 { grid-template-columns: repeat(3, 1fr); }
+    .hd-strip.s4 { grid-template-columns: repeat(2, 1fr); }
+    .hd-route-pill { margin-left: 0; width: 100%; }
+    .reader { padding: 24px 22px; }
+  }
+  @media (max-width: 600px) {
+    .photo-grid, .essay-grid { grid-template-columns: 1fr; }
+    .note-grid { grid-template-columns: 1fr; }
+    .mini-grid { grid-template-columns: 1fr; }
+    .photo-card, .photo-card.c-3, .photo-card.c-4, .photo-card.c-6 { grid-column: 1 / -1; }
+    .hd-strip.s6, .hd-strip.s4 { grid-template-columns: repeat(2, 1fr); }
+    .evo-strip { grid-template-columns: repeat(5, 1fr); }
+    .nav a { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#top">湛藍與翠綠之間<span>2020—2026</span></a>
+    <nav class="nav">
+      <a href="#photo">01 攝影</a>
+      <a href="#huadong">花東獨旅</a>
+      <a href="#design">02 策展與設計</a>
+      <a href="#lit">03 文學與藝評</a>
+      <a href="#notes">04 筆記與食譜</a>
+      <a href="#timeline">05 時間軸</a>
+      <button class="theme-btn" id="themeBtn" type="button">切換暗房模式</button>
+    </nav>
+  </div>
+</header>
+
+<main id="top" class="wrap">
+  <section class="hero">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow">Personal Archive · Jian Ting-Hao</div>
+        <h1>湛藍與翠綠<br>之間</h1>
+        <p class="hero-sub">從高雄中學青年社的文字與悲劇專題，到埔里四年清晨的霧氣、藍調與市集策展——把散落在電腦、雲端與 Blogger 的片段收進同一本相簿，留給自己隨時翻閱與複習。</p>
+        <div class="hero-stats">
+          <div class="stat"><strong>332</strong><span>已歸檔檔案（含 01–07 資料夾）</span></div>
+          <div class="stat"><strong>14</strong><span>阿虎市集海報演進版本</span></div>
+          <div class="stat"><strong>2020–2026</strong><span>六年跨領域軌跡</span></div>
+        </div>
+      </div>
+      <div class="hero-mosaic">
+        <div class="mosaic-item mosaic-a" data-open-photo="stairs">
+          <img src="_thumbnails/ph_stairs.jpg" alt="高雄黑白旋轉階梯">
+          <div class="mosaic-cap">2025.06.22 · 高雄</div>
+        </div>
+        <div class="mosaic-item mosaic-b" data-open-photo="sml_blue">
+          <img src="_thumbnails/ph_sml_blue.jpg" alt="日月潭藍調">
+          <div class="mosaic-cap">2025.05.10 · 日月潭</div>
+        </div>
+        <div class="mosaic-item mosaic-c" onclick="location.href='#design'">
+          <img src="_thumbnails/ps_14_final.jpg" alt="阿虎尋香市集最終版">
+          <div class="mosaic-cap">2026.12.19 · 阿虎尋香市集</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 01 Photography -->
+  <section id="photo">
+    <div class="sec-head">
+      <div>
+        <div class="sec-num">CHAPTER 01 · PHOTOGRAPHY</div>
+        <h2>攝影相簿</h2>
+        <p class="sec-desc">已全數收齊 <strong>Lightroom 網頁版 22 張修圖成品</strong>（Galaxy S23）、黑白旋轉階梯，並完成 <strong>S23 手機全機（含 <code>emulated/0</code> 歷史相簿）鉅細靡遺補齊</strong>：撈回金龍山破曉水墨雲海、高美館旋轉階梯獨行者與三角形天井、埔里三獻清醮、暴雨巨廈獨行與雄鎮北門等 30 張遺珠（此區共展示 58 張；另 2 張向山連拍保留於原圖資料夾）。點任意照片可進全螢幕燈箱，支援鍵盤 ← → 翻頁與開啟原檔；建議右上角切到「暗房模式」觀看。</p>
+      </div>
+      <div class="filters" id="photoFilters">
+        <button class="pill active" data-cat="all">全部 (58)</button>
+        <button class="pill pick-pill" data-cat="pick">★ 精選必看 (20)</button>
+        <button class="pill" data-cat="land">風景與霧氣 (25)</button>
+        <button class="pill" data-cat="arch">建築與幾何 (8)</button>
+        <button class="pill" data-cat="street">紀實與街拍 (16)</button>
+        <button class="pill" data-cat="portrait">向山人像 (9)</button>
+        <a class="pill pill-link" href="#huadong">花東獨旅專區 ↓</a>
+      </div>
+    </div>
+    <div class="photo-grid" id="photoGrid"></div>
+
+    <div class="sub-panel">
+      <div class="sub-panel-head">
+        <div>
+          <h3>待補入清單（尚待補齊項目）</h3>
+          <p class="sec-desc">Lightroom 22 張與 S23 手機全機遺珠（金龍山破曉、高美館天井／階梯、奧萬大吊橋、三獻清醮、攝影社工作證、WURI 感謝狀等）皆已補齊！清單已精簡為剩餘 6 項，日後下載進對應資料夾後可直接勾選。</p>
+        </div>
+        <span class="date" id="todoProgress">0 / 6 已補入</span>
+      </div>
+      <div class="todo-grid" id="todoGrid"></div>
+    </div>
+  </section>
+
+  <!-- Special Series: Hualien-Taitung Solo Trip -->
+  <section id="huadong">
+    <div class="sec-head">
+      <div>
+        <div class="sec-num">SPECIAL SERIES · SOLO TRIP 2026.01.28–29</div>
+        <h2>2026 花東獨旅</h2>
+        <p class="sec-desc">獨立於常設攝影格線之外的兩天一夜徒步與鐵道專題：主圖精選 11 張風景、海線與夜景作品，下方「途中切片」收錄餐食、旅宿與玉里站片段；全部 39 件原檔（含連拍、2 支多良海岸影片與步數截圖）皆完整保留於 <code>05_花東獨旅｜2026-01/</code>。</p>
+      </div>
+      <div class="filters" id="hdFilters">
+        <button class="pill active" data-day="all">全部（兩天）</button>
+        <button class="pill pick-pill" data-day="pick">★ 精選必看 (6)</button>
+        <button class="pill" data-day="d1">Day 1 花蓮</button>
+        <button class="pill" data-day="d2">Day 2 玉里・多良・臺東</button>
+      </div>
+    </div>
+
+    <div class="hd-stats">
+      <div class="hd-stat"><strong>2 天 1 夜</strong><span>2026.01.28–29</span></div>
+      <div class="hd-stat"><strong>40,261</strong><span>兩天合計步數</span></div>
+      <div class="hd-stat"><strong>30.21 km</strong><span>Samsung Health 里程</span></div>
+      <div class="hd-stat"><strong>39 件＋行程表</strong><span>35 照 · 2 影 · 2 截圖 · 1 文稿</span></div>
+      <div class="hd-route-pill">雲山水 → 花蓮港 → 七星潭 → 流流社 → 美崙 → 玉里 → 多良 → 鐵花村 → 臺東站</div>
+      <button class="theme-btn" id="hdItinBtn" type="button">看行程表</button>
+    </div>
+
+    <div id="hdContainer"></div>
+  </section>
+
+  <!-- 02 Curating & Design -->
+  <section id="design">
+    <div class="sec-head">
+      <div>
+        <div class="sec-num">CHAPTER 02 · CURATING &amp; DESIGN</div>
+        <h2>策展與平面設計</h2>
+        <p class="sec-desc">以 2026 年擔任組長的《阿虎・尋香・市集》為主軸，完整保留從 10 月紅底草稿到 12 月最終版的 14 次視覺演進。</p>
+      </div>
+    </div>
+
+    <div class="evo-box">
+      <div class="evo-stage" id="evoStage" title="點擊放大檢視">
+        <img id="evoImg" src="_thumbnails/ps_14_final.jpg" alt="海報預覽">
+      </div>
+      <div class="evo-controls">
+        <div class="evo-kicker" id="evoKicker">14 / 14 · 最終版 · 2026.12</div>
+        <h3 id="evoTitle">阿虎・尋香・市集 最終版</h3>
+        <p class="evo-desc" id="evoDesc"></p>
+
+        <div class="slider-row">
+          <button class="step-btn" id="evoPrev" type="button" aria-label="上一版">‹</button>
+          <input type="range" id="evoRange" min="0" max="13" value="13">
+          <button class="step-btn" id="evoNext" type="button" aria-label="下一版">›</button>
+        </div>
+
+        <div class="evo-strip" id="evoStrip"></div>
+
+        <div class="btn-row">
+          <a class="btn primary" id="evoOrig" target="_blank" href="#">開啟此版原圖</a>
+          <a class="btn" id="btnMarketPdf" target="_blank" href="#">最終版 PDF（含黑 QR）</a>
+          <a class="btn" id="btnPrintPdf" target="_blank" href="#">印刷檔 PDF</a>
+          <a class="btn" id="btnPlanPdf" target="_blank" href="#">自主學習計劃書</a>
+        </div>
+
+        <div class="credit-note">
+          <strong>團隊與來源紀錄：</strong>組長簡廷豪（電機四），跨財金、應化、中文四系共同籌辦，2026.12.19 於埔里・桃米村（一口乾咖啡對面）舉辦。石虎插畫素材取自<strong>銀海設計 SilverSea Design 林慧秋</strong>（CC BY-SA 創用 CC 授權：姓名標示－相同方式分享）。
+        </div>
+      </div>
+    </div>
+
+    <div class="market-extras">
+      <div class="other-design">
+        <div class="date">ARCHIVE · 練習、AI 圖像與榮譽紀念</div>
+        <h3 style="font-family:var(--serif);margin:4px 0 6px;">雜項視覺、具名證書與展覽留念</h3>
+        <p class="photo-note">上排為個人練習與 Adobe Firefly AI 視覺（已註明非攝影作品）；下排為從 S23 手機補回的具名里程碑（攝影社工作證、WURI 2026 感謝狀）與《攝影師視角》社團成果展海報活動留念（註：成果展海報僅作參展籌備紀錄，非個人平面設計作品）。</p>
+        <div class="mini-grid" id="otherGrid"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 Literature -->
+  <section id="lit">
+    <div class="sec-head">
+      <div>
+        <div class="sec-num">CHAPTER 03 · LITERATURE &amp; ESSAYS</div>
+        <h2>文學與藝文評論</h2>
+        <p class="sec-desc">點「翻頁閱讀」就能直接在這頁像看刊物一樣讀全文；PDF 簡報也可以點「開啟原檔」看完整排版。</p>
+      </div>
+      <div class="filters" id="essayFilters">
+        <button class="pill active" data-cat="all">全部 (43)</button>
+        <button class="pill pick-pill" data-cat="pick">★ 推薦複習 (14)</button>
+        <button class="pill" data-cat="art">藝文與美術評論</button>
+        <button class="pill" data-cat="club">雄中青年社</button>
+        <button class="pill" data-cat="think">議題思辨與報告</button>
+        <button class="pill" data-cat="write">創作與札記</button>
+      </div>
+    </div>
+    <div class="essay-grid" id="essayGrid"></div>
+  </section>
+
+  <!-- 04 Notes & Recipes -->
+  <section id="notes">
+    <div class="sec-head">
+      <div>
+        <div class="sec-num">CHAPTER 04 · NOTES &amp; RECIPES (NOTION)</div>
+        <h2>筆記與食譜｜複習手冊</h2>
+        <p class="sec-desc">從你的 Notion 完整備份並重新排版：包含 2 份實用的攝影技術／人像拍攝檢核筆記，以及你長期自己整理的 14 份料理、茶藝與甜點食譜＋1 份廚房裝備與待補總覽（原檔存於 <code>06_筆記與食譜｜Notion備份/</code>）。點任一卡片即可開啟閱讀器隨時複習。</p>
+      </div>
+      <div class="filters" id="noteFilters">
+        <button class="pill active" data-cat="all">全部 (17)</button>
+        <button class="pill" data-cat="photo">攝影技術 (2)</button>
+        <button class="pill" data-cat="meal">正餐料理 (8)</button>
+        <button class="pill" data-cat="drink">飲品與茶藝 (4)</button>
+        <button class="pill" data-cat="dessert">甜點與總覽 (3)</button>
+      </div>
+    </div>
+    <div class="note-grid" id="noteGrid"></div>
+  </section>
+
+  <!-- 05 Timeline -->
+  <section id="timeline">
+    <div class="sec-head">
+      <div>
+        <div class="sec-num">CHAPTER 05 · TIMELINE &amp; NOTES</div>
+        <h2>2020—2026 成長時間軸</h2>
+        <p class="sec-desc">把高中到大學的文字、看展、追光與策展串成一條線。</p>
+      </div>
+    </div>
+    <div class="tl-wrap">
+      <div class="timeline" id="tlList"></div>
+      <aside class="memo-box">
+        <h3>留給自己的小備忘</h3>
+        <ul>
+          <li><strong>原檔皆未移動：</strong>這整個資料夾都是從 C 槽、雲端與 Blogger 複製／備份過來的；原本桌面、下載、OneDrive 的檔案與網誌上的文章都還在原位。</li>
+          <li><strong>刻意未複製的檔案：</strong>桌面 <code>石虎展/</code> 的 6 個原始錄音檔（共約 308 MB）留在原處避免重複佔空間；<code>我跟蔣瑀倢的故事.docx</code> 屬於私人文章，也保留在桌面未動。</li>
+          <li><strong>錯字校對提醒：</strong>若未來要拿出去展示，記得修一下《北美館參訪心得》第 7 頁的「新齋→新霽」、「一體喝成」、「綠色的占了」，以及《劉禪報告》的「綜合姓」、「乏善可成」、「制理」。</li>
+          <li><strong>肖像權與來源：</strong>公開分享向山人像前先詢問模特兒；市集海報素材授權依 CC BY-SA 標註「銀海設計 SilverSea Design 林慧秋」；《印象．暨大》勿當成攝影作品。</li>
+          <li><strong>還沒補完的來源：</strong>個人 Google Drive、學校 Drive 文字稿、Lightroom 網頁版 22 張、個人 Blogger 精選 10 篇、花東獨旅 39 件、Notion 攝影技術與 15 份廚藝食譜／茶藝筆記，以及 <strong>S23 手機全機（含 <code>emulated/0</code> 歷史相簿、30 張遺珠照片、具名工作證／WURI 感謝狀與高一《情緒急救》文稿）</strong>皆已歸檔並去重；尚未盤點或同步的剩學校版 Google 相簿（<code>photos.google.com/u/1/</code>）、攝影社 LINE 相簿（可能藏有 2026/03《食物攝影》成片）、學校 Drive <code>與我共用/攝影展</code>，以及今天（12/19）市集現場照（尚未從手機同步至電腦）。</li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<footer>
+  湛藍與翠綠之間 · 簡廷豪個人回顧相簿（離線靜態頁，所有檔案皆儲存於本機資料夾）
+</footer>
+
+<!-- Lightbox -->
+<div class="overlay" id="lightbox" role="dialog" aria-modal="true">
+  <div class="lb-top">
+    <span class="lb-count" id="lbCount">1 / 12</span>
+    <button class="lb-close" id="lbClose" type="button">關閉 (Esc)</button>
+  </div>
+  <div class="lb-mid">
+    <button class="lb-nav lb-prev" id="lbPrev" type="button" aria-label="上一張">‹</button>
+    <img id="lbImg" src="" alt="">
+    <button class="lb-nav lb-next" id="lbNext" type="button" aria-label="下一張">›</button>
+  </div>
+  <div class="lb-bot">
+    <h4 id="lbTitle"></h4>
+    <p id="lbNote"></p>
+    <a id="lbOrig" href="#" target="_blank">開啟原始高畫質檔案 ↗</a>
+  </div>
+</div>
+
+<!-- Reader -->
+<div class="reader-bg" id="readerBg" role="dialog" aria-modal="true">
+  <article class="reader">
+    <div class="reader-top">
+      <span class="date" id="rMeta"></span>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <button class="theme-btn" id="rSmall" type="button">A-</button>
+        <button class="theme-btn" id="rBig" type="button">A+</button>
+        <button class="theme-btn" id="rClose" type="button">關閉</button>
+      </div>
+    </div>
+    <h3 id="rTitle"></h3>
+    <div class="reader-why" id="rWhy" style="display:none;"></div>
+    <div class="reader-tip" id="rTip" style="display:none;"></div>
+    <div class="reader-text" id="rText"></div>
+    <div class="reader-foot">
+      <a class="btn" id="rOrig" href="#" target="_blank">開啟原檔 ↗</a>
+      <button class="theme-btn" id="rClose2" type="button">回到相簿</button>
+    </div>
+  </article>
+</div>
+
+<script id="archive-data" type="application/json">{"photos":[{"id":"stairs","cat":"arch","pick":true,"cols":2,"date":"2025.06.22","title":"高雄黑白旋轉階梯","loc":"高雄","badges":["精選","黑白幾何"],"thumb":"_thumbnails/ph_stairs.jpg","orig":"01_攝影｜南投光影與建築/02_建築與幾何/2025-06-22_高雄黑白旋轉階梯.jpg","note":"高對比黑白方形構圖，大理石階梯曲線、深黑負空間與對稱壁燈很俐落，是完成度極高的極簡建築作品。"},{"id":"sml_blue","cat":"land","pick":true,"cols":4,"date":"2025.05.10","title":"日月潭藍調","loc":"南投・日月潭","badges":["精選","LR","04:53"],"thumb":"_thumbnails/ph_sml_blue.jpg","orig":"01_攝影｜南投光影與建築/01_風景與霧氣/2025-05-10_日月潭藍調.jpg","note":"清晨 04:53 的濃郁鈷藍。左右停泊的遊艇與船屋形成框景，遠山層疊，慈恩塔與對岸燈火在湖面拉出金色倒影。"},{"id":"ncnu_fog","cat":"land","pick":true,"cols":6,"date":"2024.11.15","title":"暨大濃霧草地（照片一）","loc":"南投・暨南大學","badges":["精選","LR","分享會"],"thumb":"_thumbnails/ph_ncnu_fog.jpg","orig":"01_攝影｜南投光影與建築/01_風景與霧氣/2024-11-15_暨大濃霧草地.jpg","note":"寬幅構圖，一條泥土小徑筆直延伸進濃霧與樹影裡。這張也是 2025/12 暨大攝影社照片分享會提交的「照片一」。"},{"id":"ph_20250622_stairs_walk","cat":"arch","pick":true,"cols":2,"date":"2025.06.22","title":"高美館旋轉階梯獨行者","loc":"高雄・美術館","badges":["精選","手機補回","建築幾何"],"thumb":"_thumbnails/ph_20250622_stairs_walk.jpg","orig":"01_攝影｜南投光影與建築/02_建築與幾何/2025-06-22_高美館旋轉階梯獨行者.jpg","note":"與《高雄黑白旋轉階梯》同一座樓梯的彩色遺珠！大理石弧線與上方圓形天井之間，剛好有一名行者沿階梯向上走，瞬間拉出人的尺度與空間感。"},{"id":"ph_20250622_triangle","cat":"arch","pick":true,"cols":2,"date":"2025.06.22","title":"高美館三角形幾何天井","loc":"高雄・美術館","badges":["精選","手機補回","幾何"],"thumb":"_thumbnails/ph_20250622_triangle.jpg","orig":"01_攝影｜南投光影與建築/02_建築與幾何/2025-06-22_高美館三角形幾何天井.jpg","note":"仰拍高美館屋頂採光格柵：冷灰牆面與俐落斜線切出對稱等腰三角形天窗，光影乾淨得像建築設計海報。"},{"id":"lr_xs_arch","cat":"arch","pick":true,"cols":2,"date":"2025.11.26","title":"向山清水模斜陽","loc":"南投・魚池","badges":["精選","LR","07:53"],"thumb":"_thumbnails/ph_lr_xs_arch.jpg","orig":"01_攝影｜南投光影與建築/02_建築與幾何/2025-11-26_向山清水模斜陽.jpg","note":"一道俐落的清晨斜陽劃過向山曲面清水模牆面，正好照亮下方的彩繪植栽門，左側露出山林與落葉林。"},{"id":"ph_20251101_dawn","cat":"land","pick":true,"cols":6,"date":"2025.11.01","title":"金龍山紫金破曉盆地","loc":"南投・金龍山","badges":["精選","手機補回","破曉"],"thumb":"_thumbnails/ph_20251101_dawn.jpg","orig":"01_攝影｜南投光影與建築/01_風景與霧氣/2025-11-01_金龍山紫金破曉盆地.jpg","note":"超寬幅 21:9 破曉紀錄：天際從暖橘漸層到紫藍，底下仍亮著零星魚池盆地燈火與低雲，完整留存 2025/11/01 凌晨追光現場。"},{"id":"ph_20251101_inkmist","cat":"land","pick":true,"cols":2,"date":"2025.11.01","title":"金龍山水墨雲海","loc":"南投・金龍山","badges":["精選","手機補回","05:53"],"thumb":"_thumbnails/ph_20251101_inkmist.jpg","orig":"01_攝影｜南投光影與建築/01_風景與霧氣/2025-11-01_金龍山水墨雲海.jpg","note":"直幅長焦把層疊遠山與晨霧壓成一幅青灰水墨畫，近中遠景四層山嵐濃淡分明，是當日 62 張晨拍裡氣韻最靜的一張。"},{"id":"ph_20251101_ridge","cat":"land","cols":4,"date":"2025.11.01","title":"金龍山日出靛藍山稜","loc":"南投・金龍山","badges":["手機補回","破曉"],"thumb":"_thumbnails/ph_20251101_ridge.jpg","orig":"01_攝影｜南投光影與建築/01_風景與霧氣/2025-11-01_金龍山日出靛藍山稜.jpg","note":"天色再亮一點後的藍金交界，遠山稜線在雲霧間呈現深邃靛青。"},{"id":"lr_puli_wood","cat":"arch","pick":true,"cols":2,"date":"2025.10.12","title":"埔里日式木構廊道","loc":"南投・埔里","badges":["精選","LR · DNG","16:06"],"thumb":"_thumbnails/ph_lr_puli_wood.jpg","orig":"01_攝影｜南投光影與建築/02_建築與幾何/2025-10-12_埔里日式木構廊道.jpg","note":"午後四點的暖陽在雨淋板木牆上灑下斑駁樹影，洗石子斜坡引導視線走向後方的深紅牆面，左下大陶甕穩住重心。"},{"id":"ph_20241115_fogroad","cat":"land","pick":true,"cols":2,"date":"2024.11.15","title":"暨大濃霧柏油路","loc":"南投・暨南大學","badges":["精選","手機補回","霧景"],"thumb":"_thumbnails/ph_20241115_fogroad.jpg","orig":"01_攝影｜南投光影與建築/01_風景與霧氣/2024-11-15_暨大濃霧柏油路.jpg","note":"與《暨大濃霧草地》同天清晨 07:28 的直幅姐妹作：濕潤校道與白色標線沒入白霧與兩側林木，寂靜中帶著懸疑張力。"},{"id":"ph_20250510_boat","cat":"land","pick":true,"cols":2,"date":"2025.05.10","title":"日月潭晨光孤舟","loc":"南投・日月潭","badges":["精選","手機補回","05:55"],"thumb":"_thumbnails/ph_20250510_boat.jpg","orig":"01_攝影｜南投光影與建築/01_風景與霧氣/2025-05-10_日月潭晨光孤舟.jpg","note":"《日月潭藍調》一個小時後的柔金晨光：方形構圖留出大面積霧氣與平靜湖面，只讓一葉孤舟與遠岸建築輕輕落在中央。"},{"id":"lr_maple_bench","cat":"street","cols":2,"date":"2025.12.13","title":"楓樹下的長椅","loc":"南投・仁愛（奧萬大）","badges":["LR","14:30"],"thumb":"_thumbnails/ph_lr_maple_bench.jpg","orig":"01_攝影｜南投光影與建築/05_紀實與街拍/2025-12-13_奧萬大楓樹長椅.jpg","note":"紅楓與白色木屋前，長椅上並肩而坐的兩人，一頂紅色貝雷帽剛好呼應樹梢的楓葉色彩。"},{"id":"lr_aowanda_bridge","cat":"land","pick":true,"cols":4,"date":"2025.12.13","title":"奧萬大拱橋與睡蓮池","loc":"南投・仁愛（奧萬大）","badges":["精選","LR · DNG","15:04"],"thumb":"_thumbnails/ph_lr_aowanda_bridge.jpg","orig":"01_攝影｜南投光影與建築/01_風景與霧氣/2025-12-13_奧萬大拱橋睡蓮池.jpg","note":"克制的橄欖綠與琥珀秋色，像莫內睡蓮池般的溫潤調性；棕色拱橋靜靜倒映在飄滿浮萍與落葉的池水中。"},{"id":"lr_sml0923_h","cat":"land","pick":true,"cols":4,"date":"2025.09.23","title":"魚池清晨藍調 III（野薑花）","loc":"南投・魚池","badges":["精選","LR · DNG","05:43"],"thumb":"_thumbnails/ph_lr_sml0923_h.jpg","orig":"01_攝影｜南投光影與建築/01_風景與霧氣/2025-09-23_日月潭藍調_0543.jpg","note":"橫幅構圖拉開湖面微瀾與對岸山影，前景暗部裡藏著幾朵白色野薑花。"},{"id":"lr_sml0923_v1","cat":"land","cols":2,"date":"2025.09.23","title":"魚池清晨藍調 I","loc":"南投・魚池","badges":["LR · DNG","05:39"],"thumb":"_thumbnails/ph_lr_sml0923_v1.jpg","orig":"01_攝影｜南投光影與建築/01_風景與霧氣/2025-09-23_日月潭藍調_0539.jpg","note":"天剛微亮時的靜謐湖面與深藍雲層，以岸邊深色草木剪影作為前景。"},{"id":"lr_sml0923_v2","cat":"land","cols":2,"date":"2025.09.23","title":"魚池清晨藍調 II","loc":"南投・魚池","badges":["LR · DNG","05:40"],"thumb":"_thumbnails/ph_lr_sml0923_v2.jpg","orig":"01_攝影｜南投光影與建築/01_風景與霧氣/2025-09-23_日月潭藍調_0540.jpg","note":"比第一張晚一分鐘，天空亮起柔紫藍調，遠方山腰亮起零星暖黃燈火。"},{"id":"ph_20250530_cloudbird","cat":"land","pick":true,"cols":2,"date":"2025.05.30","title":"巨雲與孤鳥","loc":"南投","badges":["精選","手機補回","極簡"],"thumb":"_thumbnails/ph_20250530_cloudbird.jpg","orig":"01_攝影｜南投光影與建築/01_風景與霧氣/2025-05-30_巨雲與孤鳥.jpg","note":"傍晚六點壓滿畫面的巨大積雨雲與山稜前，留下一隻剛掠過天際的黑色飛鳥剪影，比例反差極具電影詩意。"},{"id":"ph_20251213_bridge","cat":"land","cols":2,"date":"2025.12.13","title":"奧萬大吊橋對稱透視","loc":"南投・仁愛（奧萬大）","badges":["手機補回","透視"],"thumb":"_thumbnails/ph_20251213_bridge.jpg","orig":"01_攝影｜南投光影與建築/01_風景與霧氣/2025-12-13_奧萬大吊橋對稱透視.jpg","note":"站上吊橋中軸拉出強烈一點透視，鋼索、木板與兩側秋冬山林筆直匯聚至遠端。"},{"id":"ph_20251012_tiles","cat":"arch","cols":3,"date":"2025.10.12","title":"埔里老牆黑白花磚","loc":"南投・埔里","badges":["手機補回","黑白質感"],"thumb":"_thumbnails/ph_20251012_tiles.jpg","orig":"01_攝影｜南投光影與建築/02_建築與幾何/2025-10-12_埔里老牆黑白花磚.jpg","note":"與《埔里日式木構廊道》同日拍攝：以黑白高反差捕捉老建築空心花磚的重複幾何與斜射光影。"},{"id":"ph_20251020_rainnight","cat":"street","cols":3,"date":"2025.10.20","title":"暨大雨夜金黃街道倒影","loc":"南投・暨南大學","badges":["手機補回","雨夜"],"thumb":"_thumbnails/ph_20251020_rainnight.jpg","orig":"01_攝影｜南投光影與建築/05_紀實與街拍/2025-10-20_暨大雨夜金黃街道倒影.jpg","note":"秋夜細雨把校道路面洗成深色鏡面，路燈與樹冠在柏油路上映出濃烈金黃光帶。"},{"id":"ph_20251105_moon","cat":"land","cols":2,"date":"2025.11.05","title":"暨大月夜草地","loc":"南投・暨南大學","badges":["手機補回","夜景"],"thumb":"_thumbnails/ph_20251105_moon.jpg","orig":"01_攝影｜南投光影與建築/01_風景與霧氣/2025-11-05_暨大月夜草地.jpg","note":"微雲散開的清朗月夜，遠處樹影與廣闊校園草坪浸在冷冽銀藍月色中。"},{"id":"ph_20251119_lamp","cat":"arch","cols":2,"date":"2025.11.19","title":"暗夜極簡白燈","loc":"南投・暨南大學","badges":["手機補回","極簡"],"thumb":"_thumbnails/ph_20251119_lamp.jpg","orig":"01_攝影｜南投光影與建築/02_建築與幾何/2025-11-19_暗夜極簡白燈.jpg","note":"純黑夜色裡只留一盞孤零零的白光路燈與細微光暈，極致克制的低調極簡練習。"},{"id":"ph_20250809_tower","cat":"street","cols":2,"date":"2025.08.09","title":"陰影巷弄與彩繪高塔","loc":"台灣","badges":["手機補回","街拍"],"thumb":"_thumbnails/ph_20250809_tower.jpg","orig":"01_攝影｜南投光影與建築/05_紀實與街拍/2025-08-09_陰影巷弄與彩繪高塔.jpg","note":"刻意壓暗前景窄巷作為框景，把視線導向盡頭陽光明亮的彩繪高塔與藍天。"},{"id":"ph_20250716_guishan","cat":"land","cols":3,"date":"2025.07.16","title":"宜蘭龜山島暮海","loc":"宜蘭・海岸","badges":["手機補回","16:9"],"thumb":"_thumbnails/ph_20250716_guishan.jpg","orig":"01_攝影｜南投光影與建築/01_風景與霧氣/2025-07-16_宜蘭龜山島暮海.jpg","note":"傍晚 17:47 柔粉暮光與灰藍海平線之間，遠方龜山島輪廓靜靜浮在太平洋上。"},{"id":"ph_20261027_loft","cat":"arch","cols":3,"date":"2026.10.27","title":"玻璃鐵構空間場勘","loc":"南投・埔里","badges":["手機補回","空間"],"thumb":"_thumbnails/ph_20261027_loft.jpg","orig":"01_攝影｜南投光影與建築/02_建築與幾何/2026-10-27_玻璃鐵構空間場勘.jpg","note":"挑高木桌、黑色鐵件與大面落地窗灑進的上午光線，透視俐落清爽。"},{"id":"lr_zhongxing","cat":"land","cols":3,"date":"2025.04.18","title":"中興新村綠色隧道","loc":"南投市・中興新村","badges":["LR","16:41"],"thumb":"_thumbnails/ph_lr_zhongxing.jpg","orig":"01_攝影｜南投光影與建築/01_風景與霧氣/2025-04-18_中興新村綠色隧道.jpg","note":"雙黃線與紅磚人行道沿著彎道向前延伸，兩旁是高聳老樹與白牆紅瓦的省府宿舍群。"},{"id":"lr_kh_harbor","cat":"land","cols":3,"date":"2023.11.18","title":"高雄港・旗後山波光","loc":"高雄","badges":["LR","09:47"],"thumb":"_thumbnails/ph_lr_kh_harbor.jpg","orig":"01_攝影｜南投光影與建築/01_風景與霧氣/2023-11-18_高雄港旗後山波光.jpg","note":"Lightroom 裡最早的一張修圖紀錄（2023 年底）：逆光下閃爍細碎銀光的海面，遠眺旗後山與燈塔剪影。"},{"id":"ph_20240629_rain","cat":"street","pick":true,"cols":2,"date":"2024.06.29","title":"暴雨巨廈獨行街拍","loc":"城市街拍","badges":["精選","手機補回","街拍"],"thumb":"_thumbnails/ph_20240629_rain.jpg","orig":"01_攝影｜南投光影與建築/05_紀實與街拍/2024-06-29_暴雨巨廈獨行街拍.jpg","note":"從 S23《DCIM/街拍》補回的代表作：高聳灰冷建築群壓頂，雨中積水街道只剩一名撐傘獨行者，比例與都會疏離感極強。"},{"id":"ph_20240709_arch","cat":"street","pick":true,"cols":2,"date":"2024.07.09","title":"雄鎮北門拱門人影","loc":"高雄・鼓山","badges":["精選","手機補回","框景"],"thumb":"_thumbnails/ph_20240709_arch.jpg","orig":"01_攝影｜南投光影與建築/05_紀實與街拍/2024-07-09_雄鎮北門拱門人影.jpg","note":"以斑駁紅磚拱門構成天然暗框，精準等到行人走入黃昏亮面剪影的一刻，歷史感與街拍時機兼備。"},{"id":"ph_20241116_tfamview","cat":"street","cols":2,"date":"2024.11.16","title":"北美館《南街殷賑》觀展背影","loc":"臺北・美術館","badges":["手機補回","看展"],"thumb":"_thumbnails/ph_20241116_tfamview.jpg","orig":"01_攝影｜南投光影與建築/05_紀實與街拍/2024-11-16_北美館《南街殷賑》觀展背影.jpg","note":"郭雪湖名作《南街殷賑》前駐足凝視的觀展者背影——正好呼應 2024/11 北上朝聖《北美館參訪心得》的看展記憶。"},{"id":"ph_20240622_guitar","cat":"street","pick":true,"cols":3,"date":"2024.06.22","title":"高雄夕陽街頭吉他剪影","loc":"高雄","badges":["精選","手機補回","剪影"],"thumb":"_thumbnails/ph_20240622_guitar.jpg","orig":"01_攝影｜南投光影與建築/05_紀實與街拍/2024-06-22_高雄夕陽街頭吉他剪影.jpg","note":"傍晚七點逆光剪影，背著吉他穿過夕陽大道的街頭身影，把南方港都的夏日餘暉定格得像電影劇照。"},{"id":"ph_20240709_skyline","cat":"street","cols":3,"date":"2024.07.09","title":"高雄港流金時刻天際線","loc":"高雄・港灣","badges":["手機補回","魔幻時刻"],"thumb":"_thumbnails/ph_20240709_skyline.jpg","orig":"01_攝影｜南投光影與建築/05_紀實與街拍/2024-07-09_高雄港流金時刻天際線.jpg","note":"與《雄鎮北門拱門人影》相隔八分鐘：落日後粉橘雲霞與港灣建築燈火一同亮起的魔幻時刻。"},{"id":"ph_20240224_hutou","cat":"land","cols":6,"date":"2024.02.24","title":"虎頭山埔里盆地暮色","loc":"南投・埔里虎頭山","badges":["手機補回","寬景"],"thumb":"_thumbnails/ph_20240224_hutou.jpg","orig":"01_攝影｜南投光影與建築/01_風景與霧氣/2024-02-24_虎頭山埔里盆地暮色.jpg","note":"超寬幅俯瞰埔里盆地，層疊山脈、晚霞與逐漸點亮的盆地燈海盡收眼底——也正好對應《虞美人・普物期中遊虎山》裡「山環鎮」的視角。"},{"id":"ph_20231112_mist","cat":"land","cols":3,"date":"2023.11.12","title":"埔里霧影山巒","loc":"南投・埔里","badges":["手機補回","霧景"],"thumb":"_thumbnails/ph_20231112_mist.jpg","orig":"01_攝影｜南投光影與建築/01_風景與霧氣/2023-11-12_埔里霧影山巒.jpg","note":"剛到暨大那年秋天的埔里日常：雲霧像棉絮般壓在山腰，對照高雄海港完全是另一種濕潤地景。"},{"id":"ph_20240829_reddoor","cat":"street","cols":3,"date":"2024.08.29","title":"綠藤眷村紅門","loc":"高雄","badges":["手機補回","色彩對比"],"thumb":"_thumbnails/ph_20240829_reddoor.jpg","orig":"01_攝影｜南投光影與建築/05_紀實與街拍/2024-08-29_綠藤眷村紅門.jpg","note":"垂落的老牆藤蔓與鮮明紅門形成自然紅綠互補，午後光影在牆面切出溫潤層次。"},{"id":"ph_20231215_lanterns","cat":"street","cols":2,"date":"2023.12.15","title":"埔里三獻清醮滿版紅燈籠","loc":"南投・埔里","badges":["手機補回","民俗紀實"],"thumb":"_thumbnails/ph_20231215_lanterns.jpg","orig":"01_攝影｜南投光影與建築/05_紀實與街拍/2023-12-15_埔里三獻清醮滿版紅燈籠.jpg","note":"埔里十二年一科祈安清醮盛事：仰拍鋪天蓋地的紅色燈籠海，節奏密集且充滿張力。"},{"id":"ph_20231215_street","cat":"street","cols":2,"date":"2023.12.15","title":"埔里三獻清醮燈籠街景","loc":"南投・埔里","badges":["手機補回","民俗紀實"],"thumb":"_thumbnails/ph_20231215_street.jpg","orig":"01_攝影｜南投光影與建築/05_紀實與街拍/2023-12-15_埔里三獻清醮燈籠街景.jpg","note":"紅燈籠高掛在埔里夜街上空，車燈與騎樓招牌把整條小鎮街道染成溫暖紅金。"},{"id":"ph_20231116_train","cat":"street","cols":2,"date":"2023.11.16","title":"夜間月台列車倒影","loc":"臺中・車站","badges":["手機補回","鐵道"],"thumb":"_thumbnails/ph_20231116_train.jpg","orig":"01_攝影｜南投光影與建築/05_紀實與街拍/2023-11-16_夜間月台列車倒影.jpg","note":"大一秋夜候車時拍下月台燈火與停靠列車的對稱延伸感，也是往返高雄與埔里的旅途縮影。"},{"id":"ph_20231229_stream","cat":"land","cols":2,"date":"2023.12.29","title":"埔里晨霧 S 形溪流","loc":"南投・埔里","badges":["手機補回","高畫素"],"thumb":"_thumbnails/ph_20231229_stream.jpg","orig":"01_攝影｜南投光影與建築/01_風景與霧氣/2023-12-29_埔里晨霧S形溪流.jpg","note":"薄霧籠罩的冬日埔里溪谷，蜿蜒水路拉出柔美的 S 形導引線（23 MB 高解析原檔）。"},{"id":"ph_20231215_stars","cat":"land","cols":2,"date":"2023.12.15","title":"武嶺星夜觀星剪影","loc":"南投・合歡山武嶺","badges":["手機補回","星空"],"thumb":"_thumbnails/ph_20231215_stars.jpg","orig":"01_攝影｜南投光影與建築/01_風景與霧氣/2023-12-15_武嶺星夜觀星剪影.jpg","note":"清醮同日夜衝高山拍下的清澈星空，前景觀星者剪影讓浩瀚夜空有了故事感。"},{"id":"ph_20230923_green","cat":"land","cols":2,"date":"2023.09.23","title":"暨大綠林對稱廊道","loc":"南投・暨南大學","badges":["手機補回","對稱"],"thumb":"_thumbnails/ph_20230923_green.jpg","orig":"01_攝影｜南投光影與建築/01_風景與霧氣/2023-09-23_暨大綠林對稱廊道.jpg","note":"大一開學第一個月拍下的林蔭大道——從那時起，中心對稱與縱深構圖就已經是你最直覺的構圖語彙。"},{"id":"xs01","cat":"portrait","pick":true,"cols":2,"date":"2025.11.26","title":"向山斜窗廊道 I","loc":"南投・向山遊客中心","badges":["最愛","LR","06:50"],"thumb":"_thumbnails/ph_xs_01.jpg","orig":"01_攝影｜南投光影與建築/03_向山人像（2025-11-26）/20251126_065029.jpg","note":"傾斜的清水模牆面與落地窗格把視線帶向遠方，柔和晨光打在側臉上，神情與構圖都很乾淨。"},{"id":"xs02","cat":"portrait","pick":true,"cols":2,"date":"2025.11.26","title":"清水模弧牆 I","loc":"南投・向山遊客中心","badges":["最愛","LR","07:13"],"thumb":"_thumbnails/ph_xs_02.jpg","orig":"01_攝影｜南投光影與建築/03_向山人像（2025-11-26）/20251126_071355.jpg","note":"冷灰色的曲面清水模襯托芥末黃針織衫，冷暖色調克制而有質感。"},{"id":"xs04","cat":"portrait","pick":true,"cols":2,"date":"2025.11.26","title":"草帶石磚露台 I","loc":"南投・向山遊客中心","badges":["最愛","LR","07:33"],"thumb":"_thumbnails/ph_xs_04.jpg","orig":"01_攝影｜南投光影與建築/03_向山人像（2025-11-26）/20251126_073337.jpg","note":"平行的草皮綠帶與石磚切割出清爽的幾何留白，清晨光影自然。"},{"id":"xs03","cat":"portrait","cols":2,"date":"2025.11.26","title":"清水模弧牆 II","loc":"南投・向山遊客中心","badges":["LR","07:14"],"thumb":"_thumbnails/ph_xs_03.jpg","orig":"01_攝影｜南投光影與建築/03_向山人像（2025-11-26）/20251126_071404.jpg","note":"同一角度的微笑表情版本，與前一張靜謐側看互為對照。"},{"id":"xs05","cat":"portrait","cols":2,"date":"2025.11.26","title":"草帶石磚露台 II","loc":"南投・向山遊客中心","badges":["LR","07:34"],"thumb":"_thumbnails/ph_xs_05.jpg","orig":"01_攝影｜南投光影與建築/03_向山人像（2025-11-26）/20251126_073412.jpg","note":"留白更多、姿態更俏皮的露台版本。"},{"id":"xs06","cat":"portrait","cols":2,"date":"2025.11.26","title":"拍下正在拍照的人（照片二）","loc":"南投・向山遊客中心","badges":["分享會","LR","06:49"],"thumb":"_thumbnails/ph_xs_06.jpg","orig":"01_攝影｜南投光影與建築/03_向山人像（2025-11-26）/20251126_064917.jpg","note":"從另一位攝影師肩後拍下的側拍瞬間，也是 2025/12 攝影社照片分享會提交的「照片二」。"},{"id":"xs07","cat":"portrait","cols":2,"date":"2025.11.26","title":"向山斜窗廊道 II","loc":"南投・向山遊客中心","badges":["LR","06:50"],"thumb":"_thumbnails/ph_xs_07.jpg","orig":"01_攝影｜南投光影與建築/03_向山人像（2025-11-26）/20251126_065026.jpg","note":"稍早三秒的連拍版本。"},{"id":"xs08","cat":"portrait","cols":2,"date":"2025.11.26","title":"地面晨光 I","loc":"南投・向山遊客中心","badges":["LR","07:24"],"thumb":"_thumbnails/ph_xs_08.jpg","orig":"01_攝影｜南投光影與建築/03_向山人像（2025-11-26）/20251126_072412.jpg","note":"捕捉斜射進室內的強烈光斑與長影（高光偏亮，留作光影實驗紀錄）。"},{"id":"xs09","cat":"portrait","cols":2,"date":"2025.11.26","title":"地面晨光 II","loc":"南投・向山遊客中心","badges":["LR","07:24"],"thumb":"_thumbnails/ph_xs_09.jpg","orig":"01_攝影｜南投光影與建築/03_向山人像（2025-11-26）/20251126_072413.jpg","note":"地面光斑的微調連拍。"},{"id":"carrefour","cat":"street","cols":6,"date":"2026.07.03","title":"家樂福成功店與 IKEA 夜間街拍","loc":"高雄","badges":["Snapseed","街拍"],"thumb":"_thumbnails/ph_carrefour.jpg","orig":"01_攝影｜南投光影與建築/05_紀實與街拍/2026-07-03_家樂福成功店夜間街拍（Snapseed）.jpg","note":"從手機連線資料夾補回的 Snapseed 調色作品：暖綠復古色偏襯出層層疊疊的賣場招牌與下方停滿的機車。"},{"id":"magpie1","cat":"land","cols":2,"date":"2026.10.27","title":"台灣藍鵲 I（側身）","loc":"南投","badges":["手機","生態"],"thumb":"_thumbnails/ph_magpie1.jpg","orig":"01_攝影｜南投光影與建築/01_風景與霧氣/2026-10-27_台灣藍鵲_01.jpg","note":"從 S23 手機 24 張連拍裡挑出的側身特寫，枝幹對角線剛好托住鳥身。"},{"id":"magpie2","cat":"land","cols":2,"date":"2026.10.27","title":"台灣藍鵲 II（長尾）","loc":"南投","badges":["手機","生態"],"thumb":"_thumbnails/ph_magpie2.jpg","orig":"01_攝影｜南投光影與建築/01_風景與霧氣/2026-10-27_台灣藍鵲_02_長尾.jpg","note":"完整捕捉藍鵲拖曳而下的黑白長尾羽剪影。"},{"id":"dewdrop","cat":"land","cols":2,"date":"2026.11.11","title":"蜘蛛網露珠微距","loc":"南投","badges":["手機","微距"],"thumb":"_thumbnails/ph_dewdrop.jpg","orig":"01_攝影｜南投光影與建築/01_風景與霧氣/2026-11-11_蜘蛛網露珠微距.jpg","note":"從 S23 手機補回：草叢裡佈滿細密晨露的蛛網，旁邊點綴兩朵大花咸豐草。"},{"id":"ph_20230806_harbor","cat":"street","cols":2,"date":"2023.08.06","title":"高雄港黃昏堤岸雙人剪影","loc":"高雄・港灣","badges":["OneDrive補回","黃昏"],"thumb":"_thumbnails/ph_20230806_harbor.jpg","orig":"01_攝影｜南投光影與建築/05_紀實與街拍/2023-08-06_高雄港黃昏堤岸雙人剪影.jpg","note":"升大學前那個夏天的傍晚：金黃海面與厚雲下，兩道安靜並肩坐在水泥堤岸邊的剪影，留住南國港灣特有的暮色餘溫。"},{"id":"ph_20230806_kpmc","cat":"street","cols":2,"date":"2023.08.06","title":"高流蜂巢與大型氣球裝置","loc":"高雄・愛河灣","badges":["OneDrive補回","紀實"],"thumb":"_thumbnails/ph_20230806_kpmc.jpg","orig":"01_攝影｜南投光影與建築/05_紀實與街拍/2023-08-06_高流蜂巢與氣球裝置寬景.jpg","note":"高雄流行音樂中心蜂巢建築前的大型海灣氣球裝置，寬景收進草地上的遊客比例，為 2023 夏日港都留下輕快記憶。"},{"id":"ph_20230806_loveriver","cat":"street","cols":2,"date":"2023.08.06","title":"愛河灣夜間光束與氣球裝置","loc":"高雄・愛河灣","badges":["OneDrive補回","夜景"],"thumb":"_thumbnails/ph_20230806_loveriver.jpg","orig":"01_攝影｜南投光影與建築/05_紀實與街拍/2023-08-06_愛河灣夜間光束與氣球裝置.jpg","note":"入夜後的愛河灣：對岸高樓與水岸光束在黑水面拉出倒影，搭配發光的海上大型氣球裝置。"}],"hdItinerary":"【花東兩天一夜 行程表（2026/01/28–29）】\n\n三\n* 07:48 高雄 到 11:23 壽豐\n星巴克 花蓮理想門市 12:08(步行)\n\n* 計程車\n福建街香腸 13:30\n曾傳手工麻糬\n\n* 太魯閣客運 301\n信義國小        花蓮商校\n14:53                15:08\n花蓮市農會農民直銷站 - 花商超市\n剝皮辣椒、乖乖\n\n* 15:40 美崙接駁車\n\n* 統聯客運 308七星潭線 下午4:31 - 下午4:41\n七星潭\n日沒時刻：17:37\n流流社原住民風味餐廳(步行)\n________________\n\n四\n日出時刻：06:36\n早午餐BRUNCH：06:30~13:30\n\n* 09:10 美崙接駁車\n\n* 10:11 花蓮 到 10:48 瑞穗\n租車\n瑞穗牧場\n玉里橋頭臭豆腐\n\n* 14:08 玉里 到 15:05 臺東\n\n* 普悠瑪客運 202\n        台東火車站        台東轉運站\n        15:20                15:33\n東台灣客運 8135  下午3:40 - 下午4:49\n多良車站\n東台灣客運 8135  下午5:46 - 下午6:58\n鐵花村、台東縣農漁物產館\n\n* 計程車\n\n* 20:50 臺東 到 22:55 高雄","huadong":[{"id":"d1","title":"Day 1｜2026.01.28（週三）花蓮","route":"07:48 高雄 → 11:23 壽豐｜雲山水 → 花蓮港紅燈塔 → 七星潭（日沒 17:37）→ 流流社晚餐 → 美崙","steps":"25,457 步 · 19.24 公里","stripCols":4,"stepPhoto":{"date":"2026.01.28 · 20:39","title":"Day 1 步數紀錄（Samsung Health）","loc":"花蓮","note":"25,457 步｜活動 251 分鐘｜活動消耗 857 大卡（總計 1,878 大卡）｜移動距離 19.24 公里。","thumb":"_thumbnails/hd_d1_steps.jpg","orig":"05_花東獨旅｜2026-01/Day1_01-28_花蓮/18_2039_步數截圖_25457步_19.24km.jpg"},"main":[{"cols":4,"date":"13:00","loc":"壽豐・雲山水","title":"雲山水・陰天湖面","badges":["16:9"],"thumb":"_thumbnails/hd_d1_lake.jpg","orig":"05_花東獨旅｜2026-01/Day1_01-28_花蓮/03_1300_雲山水_湖面寬景.jpg","note":"花東獨旅第一站（行程表原訂星巴克理想門市一帶）。陰天厚雲壓在遠山與落羽松湖面上，水面平靜帶點微瀾。"},{"cols":2,"date":"13:08","loc":"壽豐・雲山水","title":"歐風木屋與泰迪熊","badges":[],"thumb":"_thumbnails/hd_d1_cottage.jpg","orig":"05_花東獨旅｜2026-01/Day1_01-28_花蓮/04_1308_雲山水_木屋與泰迪熊.jpg","note":"木屋前靜靜並肩坐在長椅上的兩隻泰迪熊。"},{"cols":4,"date":"14:34","loc":"花蓮港","title":"花蓮港紅燈塔","badges":["精選","極簡"],"thumb":"_thumbnails/hd_d1_lighthouse.jpg","orig":"05_花東獨旅｜2026-01/Day1_01-28_花蓮/07_1434_花蓮港紅燈塔_03_精選.jpg","note":"三張連拍裡海面最平靜的一張：把大半畫面讓給灰藍海水、筆直堤防與一點亮紅燈塔。"},{"cols":2,"date":"17:10","loc":"新城・七星潭","title":"七星潭・疊石直幅","badges":[],"thumb":"_thumbnails/hd_d1_cairn_v.jpg","orig":"05_花東獨旅｜2026-01/Day1_01-28_花蓮/08_1710_七星潭_疊石直幅.jpg","note":"傍晚五點的七星潭礫灘，六顆卵石安靜堆疊在海風裡。"},{"cols":3,"date":"17:11","loc":"新城・七星潭","title":"七星潭・太平洋與疊石","badges":["精選","16:9"],"thumb":"_thumbnails/hd_d1_cairn_w.jpg","orig":"05_花東獨旅｜2026-01/Day1_01-28_花蓮/09_1711_七星潭_疊石寬幅_01_精選.jpg","note":"16:9 寬幅把疊石落在右側三分線，左側留給漸暗的太平洋海面與霧氣繚繞的海岸山脈。"},{"cols":3,"date":"17:12","loc":"新城・七星潭","title":"七星潭・孤獨礫灘","badges":["精選","16:9"],"thumb":"_thumbnails/hd_d1_beach.jpg","orig":"05_花東獨旅｜2026-01/Day1_01-28_花蓮/11_1712_七星潭_礫灘海灣_01_精選.jpg","note":"拉遠看整片暗色礫石弧線與白色浪花，下方只剩一柱很小的疊石，帶點孤寂的電影感。"}],"moments":[{"date":"18:30","title":"流流社・石板阿拜前菜","note":"流流社原住民風味餐廳第一道：黑色石板搭配竹葉阿拜與紅紋織布桌巾。","thumb":"_thumbnails/hd_d1_food1.jpg","orig":"05_花東獨旅｜2026-01/Day1_01-28_花蓮/13_1830_晚餐_石板阿拜前菜.jpg"},{"date":"18:36","title":"流流社・香蕉葉烤雞","note":"鋪滿香蕉葉與食用花的木盤主菜。","thumb":"_thumbnails/hd_d1_food2.jpg","orig":"05_花東獨旅｜2026-01/Day1_01-28_花蓮/14_1836_晚餐_香蕉葉烤雞拼盤.jpg"},{"date":"18:50","title":"流流社・海鮮木船","note":"木船擺盤的蝦、貝類與冷盤。","thumb":"_thumbnails/hd_d1_food3.jpg","orig":"05_花東獨旅｜2026-01/Day1_01-28_花蓮/16_1850_晚餐_海鮮木船_02.jpg"},{"date":"20:38","title":"美崙飯店房間","note":"走完將近 20 公里後回到花蓮美崙飯店房間的紀錄。","thumb":"_thumbnails/hd_d1_hotel.jpg","orig":"05_花東獨旅｜2026-01/Day1_01-28_花蓮/17_2038_花蓮旅宿房間.jpg"}],"videos":[]},{"id":"d2","title":"Day 2｜2026.01.29（週四）玉里・多良・臺東","route":"美崙早餐 → 玉里車站＆橋頭臭豆腐 → 多良車站（客運 8135）→ 鐵花村 → 20:50 臺東回高雄","steps":"14,804 步 · 10.97 公里","stripCols":6,"stepPhoto":{"date":"2026.01.29 · 20:48","title":"Day 2 步數紀錄（Samsung Health）","loc":"臺東","note":"14,804 步｜活動 154 分鐘｜活動消耗 511 大卡（總計 1,643 大卡）｜移動距離 10.97 公里。兩天合計 40,261 步、30.21 公里！","thumb":"_thumbnails/hd_d2_steps.jpg","orig":"05_花東獨旅｜2026-01/Day2_01-29_玉里多良台東/21_2048_步數截圖_14804步_10.97km.jpg"},"main":[{"cols":6,"date":"17:08","loc":"太麻里・多良車站","title":"多良車站・紅色欄杆與太平洋","badges":["精選","50MP 超寬幅"],"thumb":"_thumbnails/hd_d2_duoliang.jpg","orig":"05_花東獨旅｜2026-01/Day2_01-29_玉里多良台東/08_1708_多良車站_紅欄杆與太平洋_精選.jpg","note":"50MP 超寬幅（8160×3768）視角：標誌性的亮紅色高架欄杆橫切畫面，遠方是淡灰藍的太平洋海平線。"},{"cols":2,"date":"17:27","loc":"太麻里・台 9 線","title":"台 9 線・多良海岸公路","badges":[],"thumb":"_thumbnails/hd_d2_coast.jpg","orig":"05_花東獨旅｜2026-01/Day2_01-29_玉里多良台東/10_1727_台9線_多良海岸公路_02.jpg","note":"沿著山海之間延伸的南迴海岸公路，剛好有一輛銀色車駛過。"},{"cols":4,"date":"19:15","loc":"臺東市・鐵花村","title":"鐵花村・TTStyle 波浪屋","badges":["精選","夜景"],"thumb":"_thumbnails/hd_d2_tiehua1.jpg","orig":"05_花東獨旅｜2026-01/Day2_01-29_玉里多良台東/13_1915_鐵花村_波浪屋熱氣球燈籠_精選.jpg","note":"入夜後的鐵花村，曲線波浪屋前掛滿一排發光的彩繪熱氣球燈籠。"},{"cols":4,"date":"19:19","loc":"臺東市・鐵花村","title":"鐵花村・彩繪熱氣球燈籠","badges":["夜景"],"thumb":"_thumbnails/hd_d2_tiehua2.jpg","orig":"05_花東獨旅｜2026-01/Day2_01-29_玉里多良台東/15_1919_鐵花村_彩繪熱氣球燈籠.jpg","note":"暖黃木屋店面前色彩繽紛的熱氣球燈籠特寫。"},{"cols":2,"date":"20:44","loc":"臺東車站","title":"臺東車站・EMU3000 進站","badges":["精選","鐵道"],"thumb":"_thumbnails/hd_d2_emu3000.jpg","orig":"05_花東獨旅｜2026-01/Day2_01-29_玉里多良台東/20_2044_臺東車站_EMU3000_04_精選.jpg","note":"四張連拍裡車頭最完整的一張：4 車月台迎接白色流線 EMU3000 進站（20:50 發車返回高雄）。"}],"moments":[{"date":"07:38","title":"美崙窗景早餐","note":"面向美崙大草皮的落地窗獨旅早餐（行程表日出 06:36）。","thumb":"_thumbnails/hd_d2_breakfast.jpg","orig":"05_花東獨旅｜2026-01/Day2_01-29_玉里多良台東/01_0738_晨間窗景早餐_01.jpg"},{"date":"12:15","title":"玉里月台熊讚","note":"抵達玉里車站月台，抱著橘色箱子的玉里熊讚。","thumb":"_thumbnails/hd_d2_bear1.jpg","orig":"05_花東獨旅｜2026-01/Day2_01-29_玉里多良台東/03_1215_玉里月台_玉里熊讚.jpg"},{"date":"12:43","title":"玉里橋頭臭豆腐","note":"玉里必吃：配滿泡菜與九層塔的橋頭臭豆腐。","thumb":"_thumbnails/hd_d2_tofu.jpg","orig":"05_花東獨旅｜2026-01/Day2_01-29_玉里多良台東/04_1243_玉里臭豆腐.jpg"},{"date":"13:48","title":"金針花熊讚","note":"車站出口旁抱著金針花的另一隻玉里熊讚。","thumb":"_thumbnails/hd_d2_bear2.jpg","orig":"05_花東獨旅｜2026-01/Day2_01-29_玉里多良台東/05_1348_玉里站_金針花熊讚.jpg"},{"date":"14:01","title":"玉里車站站牌","note":"三民與東里之間的「玉里」月台站牌（14:08 搭車前往臺東）。","thumb":"_thumbnails/hd_d2_yuli.jpg","orig":"05_花東獨旅｜2026-01/Day2_01-29_玉里多良台東/06_1401_玉里車站站牌_01.jpg"},{"date":"19:21","title":"鐵花村燈籠步道","note":"沿著人行道一路延伸的夜間熱氣球燈海。","thumb":"_thumbnails/hd_d2_tiehua3.jpg","orig":"05_花東獨旅｜2026-01/Day2_01-29_玉里多良台東/16_1921_鐵花村_燈籠步道.jpg"}],"videos":[{"label":"多良海岸影片 1（0:02 · 12.8 MB）↗","orig":"05_花東獨旅｜2026-01/Day2_01-29_玉里多良台東/11_1736_多良海岸影片_01.mp4"},{"label":"多良海岸影片 2（0:29 · 144.3 MB）↗","orig":"05_花東獨旅｜2026-01/Day2_01-29_玉里多良台東/12_1736_多良海岸影片_02.mp4"}]}],"posters":[{"label":"ver 1","title":"紅底餐車草稿 v1","date":"2026.10.24","desc":"最初的方向探索：磚紅底色搭配手繪餐車插畫與大字「See you.」。","thumb":"_thumbnails/ps_01_ver1.jpg","orig":"02_策展與平面設計｜阿虎市集與學習/01_阿虎尋香市集_主視覺演進/01_ver1_紅底草稿.png"},{"label":"ver 2","title":"紅底餐車草稿 v2","date":"2026.10.24","desc":"調整日期地點版位與字距。","thumb":"_thumbnails/ps_02_ver2.jpg","orig":"02_策展與平面設計｜阿虎市集與學習/01_阿虎尋香市集_主視覺演進/02_ver2_紅底草稿.png"},{"label":"ver 3","title":"紅底餐車草稿 v3","date":"2026.10.24","desc":"紅底版本的最後一次微調，之後決定改走更貼近「石虎與自然」的綠底路線。","thumb":"_thumbnails/ps_03_ver3.jpg","orig":"02_策展與平面設計｜阿虎市集與學習/01_阿虎尋香市集_主視覺演進/03_ver3_紅底草稿.png"},{"label":"v00","title":"草綠石虎版初稿","date":"2026.11.22","desc":"大轉向！改用草綠紙感背景、直書標題「阿虎・尋香・市集」，並以銀海設計的伸懶腰石虎作為視覺焦點。","thumb":"_thumbnails/ps_04_v00.jpg","orig":"02_策展與平面設計｜阿虎市集與學習/01_阿虎尋香市集_主視覺演進/04_阿虎拍拍_v00.png"},{"label":"v01","title":"微調版 v01","date":"2026.11.22","desc":"開始微調元素比例與文字位置。","thumb":"_thumbnails/ps_05_v01.jpg","orig":"02_策展與平面設計｜阿虎市集與學習/01_阿虎尋香市集_主視覺演進/05_阿虎拍拍_v01.png"},{"label":"v02","title":"微調版 v02","date":"2026.11.22","desc":"調整資訊區塊與留白平衡。","thumb":"_thumbnails/ps_06_v02.jpg","orig":"02_策展與平面設計｜阿虎市集與學習/01_阿虎尋香市集_主視覺演進/06_阿虎拍拍_v02.png"},{"label":"v03","title":"微調版 v03","date":"2026.11.22","desc":"持續調整主副標與下方活動資訊的階層關係。","thumb":"_thumbnails/ps_07_v03.jpg","orig":"02_策展與平面設計｜阿虎市集與學習/01_阿虎尋香市集_主視覺演進/07_阿虎拍拍_v03.png"},{"label":"v04","title":"微調版 v04","date":"2026.11.22","desc":"細修排版細節與背景葉片／草叢點綴。","thumb":"_thumbnails/ps_08_v04.jpg","orig":"02_策展與平面設計｜阿虎市集與學習/01_阿虎尋香市集_主視覺演進/08_阿虎拍拍_v04.png"},{"label":"v05","title":"加入攤位與 QR v05","date":"2026.11.22","desc":"補齊攤位品項（手打烏龍、手作甜點、特調飲品、鉤織小物、愛玉體驗）、環保提醒與 IG QR code（此時 QR 偏綠、對比略低）。","thumb":"_thumbnails/ps_09_v05.jpg","orig":"02_策展與平面設計｜阿虎市集與學習/01_阿虎尋香市集_主視覺演進/09_阿虎拍拍_v05.png"},{"label":"v06","title":"微調版 v06","date":"2026.11.22","desc":"測試右下角 QR 與底部文字的對齊與可讀性。","thumb":"_thumbnails/ps_10_v06.jpg","orig":"02_策展與平面設計｜阿虎市集與學習/01_阿虎尋香市集_主視覺演進/10_阿虎拍拍_v06.png"},{"label":"v07","title":"微調版 v07","date":"2026.11.22","desc":"微調字距、行高與石虎局部細節。","thumb":"_thumbnails/ps_11_v07.jpg","orig":"02_策展與平面設計｜阿虎市集與學習/01_阿虎尋香市集_主視覺演進/11_阿虎拍拍_v07.png"},{"label":"v08","title":"微調版 v08","date":"2026.11.22","desc":"接近定案前的版面平衡校對。","thumb":"_thumbnails/ps_12_v08.jpg","orig":"02_策展與平面設計｜阿虎市集與學習/01_阿虎尋香市集_主視覺演進/12_阿虎拍拍_v08.png"},{"label":"v09","title":"微調版 v09","date":"2026.11.22","desc":"整理左側對齊、石虎暗部色調與底部文案，準備最後輸出。","thumb":"_thumbnails/ps_13_v09.jpg","orig":"02_策展與平面設計｜阿虎市集與學習/01_阿虎尋香市集_主視覺演進/13_阿虎拍拍_v09.png"},{"label":"最終版","title":"阿虎・尋香・市集 最終版","date":"2026.12","desc":"正式定案！完整資訊層級清楚、直書標題俐落、色調溫暖有辨識度（另存有高解析印刷檔 PDF 與附高對比黑色 QR code 版本）。","thumb":"_thumbnails/ps_14_final.jpg","orig":"02_策展與平面設計｜阿虎市集與學習/01_阿虎尋香市集_主視覺演進/14_阿虎尋香市集_最終版.png"}],"essays":[{"id":"tfam","cat":"art","pick":true,"pickLabel":"代表作","why":"個人聲音最鮮活的藝評：開場《雀躍的心》幽默又有生活畫面感，再自然過渡到台展三少年的直覺點評。","date":"2025.12","title":"北美館參訪心得｜膠彩百年尋道（完整文稿）","tag":"藝文評論 · 文稿＋PDF 7 頁","cover":"_thumbnails/pdf_tfam.jpg","orig":"03_文學與藝文評論｜雄青到大學/01_藝文與美術評論/北美館參訪心得.pdf","excerpt":"收錄學校雲端完整文稿（含 PDF 裡沒有的超生動開場《雀躍的心》：南方文青借香水盛裝朝聖北美館），以及台展三少年《簡按》點評。","tip":"小備忘：PDF 簡報第 7 頁把《新霽》誤打成「新齋」（此文稿為正確的「新霽」）；內文另有「一體喝成」、「綠色的占了」；導覽文字與「簡廷豪：」點評若日後對外展示記得標註出處。 另已從 OneDrive 雲端備份可編輯原始簡報「北美館參訪心得（原始簡報）.pptx」（該份第 7 頁已為正確的《新霽》）。","body":"北美館參訪心得文稿\n\n雀躍的心\n同時身為一名南方人和藝文愛好者，一直艷羨著台北比起高雄擁有如此之多的資源，雖然心有不甘，但也無可否認台北是許多文青的天堂。\n無論走到哪都充斥著濃厚的文藝氣息，連捷運上都能見到幾行新詩，一時我竟樂不思蜀，把過往戰南北的國仇家恨盡皆拋在腦後。\n更過分的是，這賊人還給老子起了虛榮心，當天特意起了大早，先重新洗過一遍澡、吹頭吹了半點鐘、於電梯前的全身鏡試了好幾套衣服褲子，最後在手腕噴上跟同學借來的香水，他大概天真地以為只要換上一襲漂亮衣裳就能融入這座冷漠的城市吧。\n忘了先前在哪看到關於《喧囂》的資訊，反正依稀有個印象，既然這次有幸打著作業的名義朝聖北美館，暫且放下那些前塵往事，莫把大好時光蹉跎了。\n\n見聞\n打量北美館\n\n初相見｜汲學\n膠彩畫有其材質範疇，大多以紙或絹為底，採以取自天然的材料：礦物質顏料、水干顏料、土質顏料、金銀泥、胡粉、明礬等，以動物膠調和進行敷彩，十九世紀末期開始生產合成的人造顏料，有時畫面亦會加入金屬箔的運用。\n膠彩畫於日治時期被稱作「東洋畫」，顯示它融貫東西的特點。以往國畫以水墨為尊，對色彩較不重視，膠彩畫在不失東方氣韻的同時，汲取西畫技巧豐富了設色，碰撞出嶄新的美感。\n此幅《夏之庭》將兩種表現形式完美結合，以繁複色彩妝點花草動物，以傳統皴法刻劃岩石紋理，視覺效果毫不突兀，匠心獨運不言而喻。\n\n台展三少年｜畫作點評\n《悠閒》所應用的構圖、線描、重疊、清水、膠墨、設色等，雖需繁複層次處理，畫面卻顯得簡潔大方、細膩精緻。畫中女子眉清目秀、手握書卷，側臥雕花眠床閒讀「詩韻全璧」，暗香嬝嬝，一派清雅嫻靜。描寫對象雖是家中姊妹，卻是陳進自己與萬象合一的心緒投射，畫風自在豐富而完美。\n簡廷豪：透過陳進女士的畫筆，我們得以一窺當時大家閨秀的閨房景象，大到整張架子床、小至枕邊的香爐作工都十分精巧，無一處不顯露華貴之氣。如果能親臨現場觀賞原件，還可見畫中勾住床帳的簾鉤「躍然紙上」，藉由將金箔糊在絹本上的技巧塑造立體感，這是照片無法呈現的效果。\n\n《歸途》是林玉山代表作之一，樸實的農婦與馱著甘蔗的水牛，緩緩踏上歸途，似乎是台灣舊社會村落中親切而熟悉的黃昏景象。農村生活的人畜之間，親密互賴，頗為深摯感人。此作筆法有輕重緩急，嚴謹不苟卻又展現質樸可親的個性，且流露自然之鄉情，畫面素雅淳淨，美意十足。\n簡廷豪：雖然主角和《悠閒》一樣同為女性，《歸途》為我們展示了別樣的美。儘管飽經日曬使得她肌膚不再白皙，繁重的農務則使她身材粗壯，但農婦的臉上依舊掛著笑容，素樸的外表下是掩蓋不住的堅毅。\n\n《新霽》繽紛而變化豐富的綠色系充塞著全圖，如同研究植物圖譜般詳實描繪的各色植栽，沿著精心構築的山丘蜿蜒佈排，密而不亂的吸引著觀者每一吋目光。作者雖不放過任何細節，卻也注意一體喝成的流暢感。猶如民俗紀實畫，郭雪湖以廣角取景，兼揉寫實與想像的距離，將平時一眼不能同時望盡的參拜階梯、紅色欄杆、芝山岩隘門、惠濟宮，一起放置於畫面之中。\n簡廷豪：這幅畫的難處在於綠色的占了畫面相當大的篇幅，且它所選用的綠色飽和度非常高，但整體配重看下來依舊平衡，足見畫家深厚的藝術功底。\n\n畫家\n呂鐵州、陳進、郭雪湖、林玉山、林之助"},{"id":"cdb","cat":"art","pick":true,"pickLabel":"代表作","why":"評論結構最成熟的一篇：不只誇雙主線優點，還精準點出劇情張力漏洞，結尾再接回《光》特展與陳植棋。","date":"2025.01","title":"陳澄波密碼＿台灣美術巡禮（完整文稿）","tag":"小說評論 · 完整文稿＋PDF 5 頁","cover":"_thumbnails/pdf_cdb.jpg","orig":"03_文學與藝文評論｜雄青到大學/01_藝文與美術評論/陳澄波密碼＿台灣美術巡禮（期末作業）.pdf","excerpt":"已補齊雲端完整文稿！除剖析雙主線切換與方燕阿政線漏洞，文末更延伸至《光──臺灣文化的啟蒙與自覺》特展、陳植棋，與陳澄波「終其一生不懈於藝術和普羅大眾」的身影。","tip":"此閱讀器顯示從個人雲端補回的完整文字稿（另存為「陳澄波密碼＿台灣美術巡禮（雲端完整文稿）.txt」，比 PDF 簡報多了結尾三段看展與陳植棋延伸心得）；點「開啟原檔」可看 5 頁 PDF 簡報。","body":"年輕畫家阿政因生計所迫，只得接下神秘人修復畫作的委託。在委託人連畫家都沒透露的情況下，為了忠實復原畫作，阿政和他的記者女友方燕就此展開調查。\n在探訪一眾前輩畫家林玉山、楊三郎和李石樵的過程中，逐步還原了陳澄波的一生，同時勾勒出整個時代的輪廓。\n琳瑯山閣 – 財團法人陳澄波文化基金會\n1929年3月陳澄波自東京美術學院畢業後，前往上海新華藝專任教。他同年所繪的「清流」，入選了中國第一屆全國美展。\n\n小說中有一個橋段，一位名叫「江豐」的年輕人，嚴詞批判陳澄波的畫，稱他是普羅藝術的敵人，並呼籲中國美術應該要跟隨「徐悲鴻」的腳步，用創作來反映人民的生活。\n\n初看以為是單純的的立場（左右派）之爭，後來發現其中還包含著門派之爭。\n北京的中央美術學院是中國美術的最高學府，徐悲鴻能當上央美首任校長，足見他的身分地位，誇張地說他一人奠定了中國近代繪畫的半壁江山。\n徐悲鴻的油畫有著強烈的寫實主義傾向，這點從他的名作《田橫五百士》就可以看出來，他非常反對現代派，故他的追隨者江豐批判陳澄波，除了政治立場的因素，還有繪畫風格的關係，由於後者作者沒有明白地寫，單看小說可能看不出這一層涵義。\n\n另外作者在寫這段時，有加入一些上海話，例如儂這個常用字，這個細節我覺得很趣味。\n清流 – 財團法人陳澄波文化基金會\nTian Heng and His Five Hundred Followers - Xu Beihong — Google 藝術與文化\n小說分成兩條主線：陳澄波線和方燕阿政線，作者在兩條線切換自如，讀來毫不拖泥帶水。作者特意刻劃了一位各方面都和陳澄波十分相似的男主角，除了同屬印象派，他們都對藝術懷抱巨大熱情，所以阿政會踏上解密陳澄波的道路，是偶然也是必然。\n作者不以煽情的語句書寫陳澄波線，僅以適當的剪裁鋪陳情節，他沒有企圖神話陳澄波，只是猶如報導者一般忠實呈現陳澄波作為一個人的樣貌，反而顯得格外動人。\n相較之下方燕阿政線就稍嫌遜色，我原本預想依照方政的設定和故事的年代應該可以發展出非常精彩的情節，但除了開頭，就比較少兩人獨立的劇情，沒法看到更多二人相處的細節，使角色欠缺立體感。\n另外小說有一個漏洞，既然調查陳澄波是禁忌，過程應當不會那麼順利，而特務僅止於監視二人，沒有出手干預，讓劇情的緊張程度大大減分。\n\n讀這本書讓我好像重新逛了一次以前去過的展覽《光──臺灣文化的啟蒙與自覺》，書中出現很多展覽中也有看到的名字，我在看書的同時也一邊上網重溫他們的畫。\n\n讀這本小說讓我看見更多面向、更立體的陳澄波，因為展覽不是陳澄波專門的展覽，還有很多其他的畫家，其中我最有印象的不是陳澄波，而是他的摯友陳植棋，一方面是我比較喜歡陳植棋的畫，另一方面是展場有摘錄陳植棋說過的話，而陳澄波沒有。\n\n小說讓我看見陳澄波不是關在畫室裡的畫家，他推動台陽美術協會，在戰後擔任議員，雖然他可能個性不像歷史上其他有名的藝術家很鮮明，但他終其一生不懈於藝術和普羅大眾，這部份十分令人動容。"},{"id":"bg_cat_eyes","cat":"art","date":"2024.06 存檔","title":"張嘉真《玻璃彈珠都是貓的眼睛》書評","tag":"Blogger · 書評 · 約 440 字","cover":"","orig":"03_文學與藝文評論｜雄青到大學/01_藝文與美術評論/張嘉真《玻璃彈珠都是貓的眼睛》書評（Blogger）.txt","excerpt":"為書中五篇短篇逐一給出星等（〈忌妒的顏色是綠色〉滿分五星），肯定節奏與詩性筆法，同時指出後半篇幅的閱讀疲憊感。","tip":"Blogger 舊網誌最後編輯 2024/06/19（位於 2021 年草稿區間）；文末摘錄了一段書中關於「祕密與價值」的對話。","body":"張嘉真-玻璃彈珠都是貓的眼睛 書評\n總論\n本書由五篇短篇小說組成，作者以年輕的筆觸，寫下女孩們愛的故事。\n評價\n馴鹿迷路☆☆☆\n\n忌妒的顏色是綠色☆☆☆☆☆\n\n玻璃彈珠是貓的眼睛☆\n\n撲火☆☆☆☆\n\n貓不見了☆☆\n點評\n作者對節奏的掌握是出色的(除了玻璃彈珠是貓的眼睛，結局的到來令人措手不及，也是全書最薄的一章，讓我懷疑是不是作者急著交件而草草了結)，在對於描寫人物內心文字的表現更是出色(近似於詩)，像是忌妒的顏色是綠色中的對於兩人享受歡愉時的描寫，畫面感十足也十分貼切，但隨著不斷閱讀疲憊感不斷增加，到了最後一篇貓不見了更是如此，或許是我閱讀甚少，有些帶有詩性的描寫顯得多餘冗長，但對於一位年僅二十的作者來說已是十分難得，其實在作品中也可以看到一位未經世事的女孩所擁有的氣息這也是作者的優勢。\n\n「妳看，牠的眼睛好像玻璃彈珠喔。」\n「會不會其實所有玻璃彈珠都是貓的眼睛呢？」\n「那樣的話，玻璃彈珠就不會這麼便宜了。」\n「所以祕密才有價值啊。」\n「但有些祕密卻會讓妳不再珍貴。」"},{"id":"modern","cat":"art","pick":true,"pickLabel":"代表作","why":"跨語言邏輯最清晰的藝評講稿：用「彩色攝影改變繪畫功能」一條主軸串完西洋現代藝術轉向。","date":"2024.06","title":"How to Appreciate Modern Art?","tag":"英文簡報＋講稿 · PDF 7 頁","cover":"_thumbnails/pdf_modern.jpg","orig":"03_文學與藝文評論｜雄青到大學/01_藝文與美術評論/How to Appreciate Modern Art.pdf","excerpt":"補上學校雲端的完整英文講稿！從大衛、安格爾、莫內談到達利與康丁斯基，以及彩色相機如何迫使繪畫走向現代主義。","tip":"此閱讀器顯示從學校雲端撈回的 112-2 完整英文講稿（亦另存為「How to Appreciate Modern Art_英文講稿.txt」）；點「開啟原檔」可看 7 頁 Canva 簡報。","body":"How to Appreciate Modern Art? — 英文講稿（112-2，2024-06-03）\n\nThere are many people who cannot understand modern art and even make fun of it, thinking it is nonsense.\nThat's why today I want to show you some paintings and talk about the history of art, so that you won't be at a loss when you see them!\n\n--------------------------------------------------------\n\nAt the beginning, we can see three neoclassical paintings by two masters, Jacques-Louis David and Ingres.\nThe paintings are not only beautiful, but the characters they depict are also very realistic. It is a display of outstanding painting skills.\n\n--------------------------------------------------------\n\nHere we come to Impressionism.\nCompared to the first three paintings, Monet's Impression, Sunrise can be said to be very unrealistic, and this is the reason why Impressionism was criticized at that time. But today I believe that most people can appreciate this beautiful painting, and it also shows us that it is not necessary to imitate reality in order to be beautiful, which also paved the way for the later modernism.\n\n--------------------------------------------------------\n\nFinally, let's talk about modernism.\nThe painting above is called The Persistence of Memory, and is inspired by the surreal vision of dreams. It's completely out of the realm of reality.\nThe following painting is even more disorderly, it just has different shapes and colors, but in fact they are all carefully arranged. The visual sensation created by the different shapes and colors actually creates a balance in the painting that requires careful thought to achieve.\n\n--------------------------------------------------------\n\nMy goal today is to show you the spirit behind modern art.\n\nBreaking Rules:\nAlready in the nineteenth century, the knowledge of realistic painting was almost exhausted by previous generations, such as perspective or human anatomy, and to continue would only lead to a dead end. Moreover, the advent of the color camera seriously threatened the status of realistic painting. If the pedantic rules had continued to be followed, art would have ended. Instead, the rebellion of the Impressionists kept art alive, and today painting is still a rival of photography.\n\nDaring to experiment:\nIf you want to go against tradition, you have to come up with something of your own or no one will follow you. There are no absolutes in art, as long as it is interesting. Even if you don't like The Persistence of Memory or Composition VIII, you can't deny that their concepts are interesting. Dalí and Kandinsky are not known for gimmicks, but for their courage to experiment and their successful results.\n\n--------------------------------------------------------\n\nFrom what I have just said, you may know a little about modern art. In conclusion, I hope you can be patient with things you don't understand, then maybe you can discover a whole new world. Moreover, we should not stick to the same old ways, and dare to make a breakthrough.\n\n--------------------------------------------------------\n\nThis quote is from the book The Story of Art, if you are interested with it you can find it to read."},{"id":"gd_stevie","cat":"art","date":"大學英文","title":"Stevie Wonder｜英文講稿與訪談筆記","tag":"音樂評論 · 英文講稿 · 約 7,100 字元","cover":"","orig":"03_文學與藝文評論｜雄青到大學/01_藝文與美術評論/Stevie_Wonder_英文講稿與筆記（雲端備份）.txt","excerpt":"「Stevie may be blind, but he truly has vision.」——從 Oprah 訪談整理到完整英文講稿，寫身為 R&B 迷對 Stevie Wonder《Isn’t She Lovely》的致敬。","tip":"前半為 Oprah 訪談摘錄與大綱草稿，最末 6 段（As an R&B fan...）為潤飾後的完整英文講稿。","body":"blindness\nmusic\noptimism\npeace & love\nprejudice\n看見你所擁有的，克服你所欠缺的\n\nIsn't She Lovely, I Just Called To Say I Love You\nThe child born blind, black, and broke refused to let the world define him as disabled and determined that he would step out of his history and into a better one.\n\nTo persevere. To never be ashamed. To not let my past bury me. When I was a child, kids used to make fun of me because I was blind. But I just became more curious: \"How can I climb this tree and get an apple for this girl?\" That's what mattered to me. We had these wood sheds in the backyard, and we played a game where we'd jump from the top of the woodshed into the alley. Who could jump the farthest? The kids were like, \"Go, Steve, go!\" but I guess I missed the moment when my brother Larry whispered, \"Momma's home.\" So I'm on top of the shed saying, \"Are you ready? Here we go!\" And I jumped right into my mother's arms.\n\nStevie: Yes. If I could see, I'd be a Malcolm X. Well, I don't know if I'd be a Muslim. I was raised Christian. But I'd definitely be a fighter taking aggressive and progressive positions, because I can't conceive of some of the things happening in our country, given the spirit we're supposed to be about. Unacceptable! I'd have either been an incredible minister and still alive or one who took such radical stands that I'd have been killed by now. That isn't to say my desire to help humankind is any less strong because I'm blind. But blindness creates dependency. That's just real. Yet it doesn't make my thoughts any less free.\nOprah: Do you ever resent that dependency?\nStevie: No. It has to be that way.\nOprah: You seem to have accepted reality.\nStevie: If you had a choice between sitting in this room and doing nothing or letting people guide you, which would you choose? At some point, you'd say, \"This is my life, so this is how I have to roll with it.\"\n\nOprah: True. When did you first reject the idea of yourself as disabled?\nStevie: My mother taught me to do that long before I realized the road I was on. She didn't bind me up. She wasn't like, \"Don't step there!\" or \"Watch out, you'll fall!\" She'd tell me to be careful, but I was going to do what I was going to do. She was just fast enough to catch me. She knew I had to learn—and the more she allowed me to do, the more she could let go. She saw that I'd developed what's called facial radar, meaning that I could hear the sound of objects around me. If you close your eyes and put your hands right in front of your face, then move your hands, you can actually hear the sound of the air bouncing off your hands.\nStevie Wonder reveals why his blindness is a 'blessing'\nStevie Wonder insists his blindness lets him \"see people in the spirit of them\".\n\nHe sees his disability as a \"blessing\".\n\nMaybe God has something for me that’s bigger than all this'.\nStevie Wonder: 'I never thought of being blind and black as a disadvantage'\nHe became blind shortly after his birth\nWonder was born six weeks premature, a condition that, along with the oxygen-rich atmosphere in the hospital incubator, resulted in retinopathy of prematurity, a disease that aborts eye growth and often causes the retinas to detach, which left him blind.\nAs a R&B boy I want to choose one who is related to myself\nStevie Wonder one of my favorite singer is a wonder\nHow could a born blind child conquer his disability and become the greatest songwriter. Though I can see the keyboard I can’t play a song\nI imagine what if I become blind right now. I can’t see anymore. I will feel frustrated and stay at home all day long.\nbut Steve doesn’t do it that way. He plays positive inspires tons of people and use his influence to speak up and make a change. 他曾擔任過United Nations Messengers of Peace\nI wonder whether he feel sad for his disability once 為一接近的是她在和歐普拉的訪談中提到他有時需要依賴他人，但她隨後提到less free的只有body not his thoughts but I only found he said blindness makes his body less free, not his thoughts in an interview with Oprah . most of time he see He sees his disability as a \"blessing\". and never see thought of  them as a disadvantage\nI can barely come up with more emotional than “Isn't She Lovely”, how pure it is. He capture the gems of humanity-love he really got vision\n在看完他的諸多訪談，我認為他展現出了一種不願意被限制，並且珍惜自己所擁有的gift的態度\n\nAs an R&B boy, I want to talk about a singer who is very special to me: Stevie Wonder. Just like his name, he is a real wonder.\n[開場：帶出主題]\nAs an R&B boy, I want to talk about a singer who is very special to me: Stevie Wonder. Just like his name, he is a real wonder.\n(身為一個熱愛 R&B 的男孩，我想談談一位對我很特別的歌手：Stevie Wonder。就像他的名字一樣，他是一個真正的奇蹟。)\n\n[對比：點出他的偉大]\nIt is hard to believe a child born blind could become one of the greatest songwriters in history. I can see the keyboard clearly, but I still can't play a whole song!\n(很難相信一個天生盲人的孩子能成為最偉大的作曲家。我明明看得到鍵盤，卻連一整首歌都彈不出來！)\n\n[同理與轉折：展現他的正能量]\nI try to imagine: what if I became blind right now? I would feel so sad and stay at home all day. But Stevie didn’t do that. He is very positive. He inspires many people and uses his voice to change the world.\n(我試著想像：如果我現在變成盲人會怎麼樣？我一定會很難過，整天待在家。但 Stevie 沒有這麼做。他非常樂觀，他啟發了許多人，並用他的聲音改變世界。)\n\n[訪談精華：他不被限制的思想]\nDid he ever feel sad about being blind? I found the answer in his interview with Oprah. He said his blindness only makes his body less free, but not his thoughts. In fact, he sees his blindness as a \"blessing\", not a bad thing.\n(他曾經為失明感到難過嗎？我在他與歐普拉的訪談中找到了答案。他說，失明只讓他的「身體」失去自由，但他的「思想」是自由的。事實上，他把失明看作一種祝福，而不是缺點。)\n\n[結語：他擁有的 Vision]\nHis song \"Isn't She Lovely\" is full of pure emotion. It shows the best part of humans: love. He cannot see with his eyes, but he has true vision in his heart.\n(他的歌 \"Isn't She Lovely\" 充滿了純粹的情感。它展現了人類最美好的一面：愛。他雖然失去了視力，但他的心裡擁有真正的「願景」。)\n\nFrom his interviews, I learned one thing: he refuses to let his blindness limit him, and he truly cherishes his gifts.\nAs an R&B fan, I want to talk about someone I strongly connect with. Stevie Wonder is one of my favorite singers, and he truly is a \"wonder.\"\nHow could a child born blind overcome his challenges to become one of the greatest songwriters? Even though I can see the keyboard, I can’t play a single song! I try to imagine what it would be like if I suddenly went blind. If I couldn't see anymore, I would feel so frustrated and just hide at home all day.\nBut Stevie is different. He stays positive, inspires many people with his songs, and tries to use his voice to make a change.\nI sometimes wonder if he ever feels sad about his blindness. The closest answer I found was in his interview with Oprah. He admitted that he sometimes has to depend on others, which makes his body \"less free,\" but not his thoughts. Most of the time, he sees his blindness as a \"blessing\" because it lets him \"see people in the spirit of them\".\nI can't think of a more emotional and pure song than \"Isn't She Lovely.\" He captures the most beautiful part of humanity—love. Stevie may be blind, but he truly has \"vision.\"\nAfter watching many of his interviews, I think he shows an amazing attitude. He refuses to be limited, and he deeply cherishes the gifts he has. The messages he shares through his music have also deeply touched my heart."},{"id":"genius","cat":"art","pick":true,"pickLabel":"推薦複習","why":"高中到大學一路延續的思辨核心：借柏拉圖理型論切入杜象《噴泉》，追問脫離「美」之後藝術的本質。","date":"2022–2024","title":"天才｜馬塞爾・杜象與現成物","tag":"美學思辨 · PDF 5 頁","cover":"_thumbnails/pdf_genius.jpg","orig":"03_文學與藝文評論｜雄青到大學/01_藝文與美術評論/天才（杜象與現成物）.pdf","excerpt":"用柏拉圖理型論「從影子的影子到影子」切入杜象《噴泉》，討論脫離「美」之後藝術的本質。","tip":"","body":"開篇旨要\n為什麼我們要認識這些天才？\n\n思考時間\n\n馬塞爾· 杜象 (Marcel Duchamp,1887-1968)\n\n藝術的顛覆者\n\n生平：杜象成長於一個熱愛文化活動的家庭中。他外祖父的作品佔滿了房子，一家人喜歡一起下棋、閱讀、畫畫和創作音樂。杜象家的七個孩子中有四個成為了成功的藝術家。八歲時杜尚追隨兄長的腳步離開家，就讀盧昂的一所中學，並在學校比賽得到了繪畫一等獎，堅定了他成為一名藝術家的決定。杜象藝術的活躍時期介在1908到1918間。早期杜象受到野獸派和保羅·塞尚的影響，後來則轉往了立體派，並於1912發表了第一幅引起重大爭議的作品《下樓的裸女,第二號》。隔年他退出畫壇，安裝了《腳踏車車輪》在他的工作室，展開了一系列的現成物創作。1918年杜象離開了紐約藝術圈，專注在他的西洋棋嗜好上，此後便鮮少發表作品。\n\n現成物創作\n\n從影子的影子到影子\n關於藝術的起源眾說紛紜，而其中以模仿衝動說流傳最久，此觀念來自柏拉圖和亞里斯多德，柏拉圖的理型論中主張自然是對理型的模仿；而藝術又是對自然的模仿。亞里斯多德雖有稍加修改柏拉圖的理論，但二人的主張仍相去不遠。杜象則直接以自然來進行創作，打破了先前的藝術再現論，使他和亨利·馬諦斯、巴勃羅·畢卡索被人合稱為二十世紀造型藝術的革命家。\n\n《噴泉》的哲學意義\n\n什麼是藝術？\n\n事物何以被認為是藝術品？那是因為它具備藝術的特質。藝術的特質又是什麼？綜觀古今的藝術品基本上都具有美的特質，可以說美是藝術的要件。可杜象的《噴泉》完全和美這個字沾不上邊，卻被選為了二十世紀最偉大的現代藝術作品，難道脫離了美也能被認定為藝術嗎？\n\n《噴泉》會受到人們如此重視，是因為它象徵著對文藝復興以來的藝術傳統的質疑，使我們重新思考藝術的本質。從那時起，藝術牽涉的不只是審美經驗，更關乎個人情感。在擺脫了美的束縛後，藝術便有了新的發展。\n\n名句\n「當我發明現成物時，原先是想揶揄美學的；而新達達卻拾起我的現成物，從中發現了美，我把晾瓶架和小便器丟向他們做挑戰，如今他們卻承認它的美並且大加讚賞。」"},{"id":"oedipus","cat":"art","date":"2024.02","title":"《伊底帕斯王》（大學完整版）","tag":"悲劇評論 · 約 1,560 字","cover":"","orig":"03_文學與藝文評論｜雄青到大學/01_藝文與美術評論/《伊底帕斯王》（大學完整版）.txt","excerpt":"延續高中雄青專題的完整大學版：「之悲不在發生了人倫慘劇，而在面對無法抵抗之命運的莫可奈何——這是一個自我實現的預言。」","tip":"小備忘：劇情概述裡斯芬克斯謎題有一處誤貼的「死於非命？」，以及「他的母親殺了」漏字（應為自殺），日後引用可順手修正。","body":"《伊底帕斯王》\n\n劇情概述：\n底比斯國王萊俄斯曾因誘拐扶養其長大的珀羅普斯的兒子，而遭到他的詛咒。在萊俄斯的兒子出生後，他前往德爾菲神廟詢問自己的命運，令他震驚的是神諭揭示著他將未來會被自己的兒子所殺害。由於害怕預言成真萊俄斯將兒子的腳踝用針釘住，並命令皇后柔卡絲塔把他殺死，而皇后不忍心便指示一位僕人來執行這殘忍的行為，這位僕人將嬰兒棄置在山中讓其自生自滅。但幸運的棄嬰沒有如同萊俄斯所期盼的死亡，而是被牧羊人發現並救下，牧羊人將他取名為伊底帕斯（浮腫的腳），接著來到科林斯將他轉送給多年膝下無子的國王夫婦，儘管並非自己所生，國王夫婦仍將其視若己出。成年之後伊底帕斯偶然在宴會上耳聞自己的身世，他急忙去詢問王后此事是否為真，王后支吾其詞不肯回答，得不到答案的他只得前往德爾菲神廟尋找真相。但神諭忽略了這個問題，僅告訴伊底帕斯自己弒父娶母的命運。此時的伊底帕斯仍然相信科林斯國王是他的親生父親，為了避免此事發生他便離開了科林斯並前往底比斯。在前往底比斯的路上，伊底帕斯和萊俄斯的馬車在一條小路相會，萊俄斯粗魯地要他讓開，伊底帕斯便在盛怒之下殺了全車的人，最終只有一個僕人逃了出來，當然此時的伊底帕斯自然不會知道他殺的人裡頭包含著他的生父。與此同時底比斯城中正因女妖斯芬克斯而人心惶惶，斯芬克斯會問經過的旅人一道謎題，若他們答不出來便會將他們吞入口中。這道謎題便是：「什麼動物早晨用四隻腳走路，中午用兩隻腳走路，晚上用三隻腳走路死於非命？」許多人由於答不出來當場死於非命被他撕成兩半。為此底比斯皇后便昭告世人只要誰能解決斯芬克斯，他便能成為底比斯的王並且娶她為妻。聽到消息後的伊底帕斯專程跑到斯芬克斯所割據的山頭，便成功說出了「人」這個答案，斯芬克斯一聽立即從山頭摔落而死。凱旋而歸的伊底帕斯加冕為王，皇后也依約嫁給他，並在後來為他生下了兩男兩女，事情皆如同預言所述一步步地成真。多年之後底比斯城爆發了嚴重的瘟疫，為了查明原因他便派遣使者去請示神諭，神諭指出若底比斯的人民想要活下去，便需要清除城中的污垢－那個殺害先王的兇手。伊底帕斯王接下這道神諭之後，馬上開始追查真兇，最後他得知真凶便是自己，他的母親殺了，而他也戳瞎雙眼開始流浪。\n\n心得報告：\n本劇《伊底帕斯王》是古希臘悲劇的代表作，作者為古希臘三大悲劇作家之一的索福克勒斯，哲學家亞里斯多德在其《詩學》中譽其為「十全十美的悲劇」。\n劇中伊底帕斯被塑造為一個優秀、完美的人，他解答了斯芬克斯的謎題，解救了底比斯人。可是就連這樣的英雄也沒能逃離命運的枷鎖，儘管他極力地想要逃離悲劇的發生他仍舊失敗了。《伊底帕斯王》揭示了人的有限性，人不管如何都無法違背命運，人不過是命運的奴隸罷了。但人的有限性反而使得伊底帕斯所散發的光輝更加耀眼，他頑強的反抗神諭所預示的道路，企圖翻轉「弒父娶母」的詛咒，而在失敗後他也欣然接受了現實，他戳瞎了自己的雙眼並放逐自己，為的就是將城中的污垢也就是自己清除，已讓底比斯人能夠不受瘟疫之禍，顯現了伊底帕斯作為英雄的本色。\n《伊底帕斯王》之悲不在發生了「弒父娶母」這樣的人倫慘劇，而在面對那無法抵抗之命運的莫可奈何，更令人不勝唏噓的是，倘若沒有伊底帕斯力圖扭轉不幸所做的種種努力，後來的一切恐怕就不會發生，這是一個「自我實現的預言」，全是伊底帕斯「咎由自取」怨不得誰。試想如果你主觀上希企向善並朝著此方向前行，並且始終堅信自己正在大步邁進，到頭來卻發覺此番惡果皆為己身所鑄，那又是何等哀怨啊！\n《伊底帕斯王》把古希臘的命運觀，以最形象的方式圖解了出來。人生而自由，然而枷鎖卻無處不在，這枷鎖就是「命運」。該戲劇的基本衝突是：悲劇英雄個人的堅強意志、英勇行為和政治理想與命運的衝突，表現了在力量懸殊的神秘鬥爭中英雄不可避免的失敗與毀滅。"},{"id":"bnw","cat":"think","pick":true,"pickLabel":"代表作","why":"最展現「文學＋視覺配色＋AI 工具」跨界整合能力的一篇，把文本氛圍具體轉成提示詞迭代紀錄。","date":"2024.06","title":"《美麗新世界》心得與 AI 提示詞","tag":"閱讀心得＋視覺 · 約 1,240 字","cover":"","orig":"03_文學與藝文評論｜雄青到大學/02_議題思辨與閱讀心得/美麗新世界＿期末心得與AI提示詞.txt","excerpt":"從赫胥黎《美麗新世界》談到《銀翼殺手 2049》與《奧術》的城市配色，並記錄如何迭代 AI 生圖 prompt（大化學工廠、銀白城市、整齊劃一）。","tip":"原 Google 文件內若附有當時生成的 AI 圖片，可在學校雲端 112-2/期末個人書面報告 中查看。","body":"期末個人書面報告（112-2，2024-06-21）\n學號：112323073　姓名：簡廷豪　書名：美麗新世界　出版社：好讀書櫃　版本：2017/06/02版\n\n一、請同學描述這本書給你最大的感觸，或是哪個橋段最令你印象深刻，並說明理由。\n最讓我印象深刻的橋段當屬開篇幾章描寫到制約手段的段落，個個方法環環相扣令人拍案叫絕，透過波康諾夫斯基處理流程一次生產上萬個孿生子把個體差異降至最低，再從生理心理兩方面下手將幼童完全訂製成不同階級的「人機器」，每個階級經過洗腦後都認為自己適得其所是世界上最幸福的階級，若真有政府能把社會控制做到這種地步也不得不佩服。\n\n讀完《美麗新世界》感觸最深的是追求幸福固然是人類的本能，但當我們真能隨心所欲滿足一切慾望時，我們可能喪失了更為重要的東西。快樂永不休止卻得自斷手腳和雲遊逍遙四方去嚐盡世間滋味孰優孰劣每個人心中自有定見，可若問我，後者定然更得我心。其實說到底人會感到幸福不就只是多巴胺、腦內啡等化學物質在作用而已嗎？假以時日或許書中的蘇麻真能被研發出來，就算退一步來說現在也已存有若干使人飄飄欲仙的致幻藥物，我們能否抵達美麗新世界猶未可知呢！雖然是很中二，但世間仍有比起一己的幸福更值得追求的，那就是眾人的幸福，要我成為慾望的奴僕，休想！不管我怎樣我都相信人類始終是自由的，也該是自由的！\n\n二、請同學利用AI生成的圖片，表達你對於這學期閱讀的書的感覺。\n1. 請 (1) 紀錄下你所輸入的詞彙或描述，(2) 並說明何以想輸入這樣的詞彙或描述。\n(1) 大化學工廠、銀白的未來城市、銀翼殺手2049\n(2)\n・大化學工廠：書中的倫敦中央育種與制約中心是美麗新世界維繫制度的核心，而根據書中的描述中心有育種工廠和育兒中心兩部分，輸入工廠是因為我覺得工廠的意象比較鮮明，特別打上「化學」工廠的原因是感覺育種工廠感覺上顏色灰灰的而且很多管線，和潔白明亮的機械工廠不一樣，比較和我心中的化學工廠較為相似。\n・銀白的未來城市：銀白和灰暗是科幻電影中未來城市常見的配色，灰暗常見於生活條件惡劣的國家，機能完善的城市則多用銀白，如戲劇《奧術》中的皮爾托福和佐恩就是一個絕佳例子，而美麗新世界根據描述理應很發達。\n・銀翼殺手2049：作為近年最為成功的科幻電影之一，它為我們展現了一個科技感十足的未來城市，儘管兩部作品所探討的主題大相逕庭，但劇中男主角找了一個虛擬的投影女友來排遣孤單，而《美麗新世界》中專一被視為異類，取而代之的是荒淫的亂交，企圖用歡快掩蓋空虛，我覺得兩部作品都展現了未來世界可能發生的人與人之間的冷淡。\n\n2. 第一次生成的圖片可能不能完整表達你對這本書的感覺。\n(1) 第二次：整齊劃一\n(2) 並說明何以想如此增減：\n書中政府想方設法透過各種手段來抹去個體之間的差異性，所以我想他們的建築理應也是整齊劃一的。"},{"id":"gd_pingpu","cat":"think","date":"2025–2026","title":"客座演講心得｜《平埔原住民族群身分法》","tag":"憲法與族群 · 約 870 字","cover":"","orig":"03_文學與藝文評論｜雄青到大學/02_議題思辨與閱讀心得/客座演講心得＿平埔原住民族群身分法（雲端備份）.txt","excerpt":"記錄萬淑娟女士與蔡維哲律師講座：討論平埔族群尚不適用《原住民基本法》、出現兩個噶瑪蘭族的荒謬，與族群資源分配思辨。","tip":"與資料夾中的《西拉雅族身分案：過去、現在與未來心得.pdf》屬同一條台灣原民與平埔正名議題脈絡。","body":"1. 請寫下本次演講你印象最深刻的一到兩個論點。\n   1. 萬淑娟女士認為現行版本雖未臻理想，但已是衡量現實限制下的折衷方案。\n   2. 蔡維哲律師指出現行的《平埔原住民族群身分法》可能導致出現兩個噶瑪蘭族（傳統十六族的噶瑪蘭族和平埔原住民族群的噶瑪蘭族）。\n2. 請說明為什麼這（兩）個論點令你印象深刻？\n   1. 我想對大部分非平埔族人來說，《平埔原住民族群身分法》三讀通過，乍聽之下是一件天大的喜事，畢竟奮鬥多年的目標終於得償所願，可演講時萬女士卻並未表露出過多的欣喜，這引發了我的好奇。原因在蔡律師的演講中揭曉，那就是「平埔族群」目前尚不適用《原住民基本法》，使他們在基本權利上遭受差別對待。\n   2. 同為噶瑪蘭族在法律上卻有不同身分，本就相當可笑，尤有甚者，這還將進一步造成兩者權利有所分別，極為不合理。\n3. 這次演講如何增進了你對台灣憲法的認識？例如，本次演講可否連結到以前學習過的主題，或者連結到你的生活經驗？本次演講是否使你知道了你本來不知道的事情？本次演講留下什麼未解答的疑問，使你覺得好奇？\n* 我很好奇傳統十六族對平埔族正名的看法。蔡律師在講解原住民族正名運動時，提到有部分人認為平埔族在過去最黑暗的時期沒有站出來，現在才出來「分一杯羹」。儘管蔡律師從憲法的角度、人性尊嚴的角度出發，主張平埔族應當享有同等權利，但這終究是個關乎資源分配的問題，所以想深入了解傳統十六族對此是支持還是反對。\n* 蔡英文總統任內通過了年金改革、同性婚姻兩項我認為爭議性更大的法案，卻在平埔族群議題上畏縮，背後到底遭受多大壓力值得深究。\n\n原住民身分法第2條第1項第2款「本法所稱原住民，包括山地原住民及平地原住民，其身分之認定，除本法另有規定外，依下列規定：\n\n一、山地原住民：臺灣光復前原籍在山地行政區域內，且戶口調查\n簿登記其本人或直系血親尊親屬屬於原住民者。\n\n二、平地原住民：臺灣光復前原籍在平地行政區域內，且戶口調查\n簿登記其本人或直系血親尊親屬屬於原住民，並申請戶籍所在地鄉\n（鎮、市、區） 公所登記為平地原住民有案者。」"},{"id":"gd_pazeh","cat":"think","date":"2025–2026","title":"課後閱讀｜巴宰族、愛蘭教會與郭百年事件","tag":"埔里在地史 · 約 610 字","cover":"","orig":"03_文學與藝文評論｜雄青到大學/02_議題思辨與閱讀心得/課後閱讀＿巴宰族與愛蘭教會（雲端備份）.txt","excerpt":"梳理埔社與眉社、郭百年事件、中部平埔族入埔，以及 1871 年愛蘭教會以羅馬字保存巴宰語的歷史。","tip":"","body":"（一）簡單摘要內容\n1. 巴宰族遷居埔里愛蘭的經過\n在平埔族群尚未移入之前，埔里盆地主要住著「埔社」和「眉社」兩社的原住民，兩社以眉溪為界，「埔社」屬布農族位於溪南枇杷城一帶，「眉社」則屬泰雅族位於史港坑、牛眠山一帶\n。在「郭百年事件」後兩社勢力大衰，「埔社」遂在「水社番」的引介下招攬中部平埔族一同防範漢人和其他原住民族，其中就包括了巴宰族。\n2. 愛蘭教會的建立過程及其如何作為巴宰族保存與復興文化的基地\n愛蘭教會和台中神岡「大社教會」同於1871年創立，為中部地區最早創立的教會。1871年烏牛欄社的潘開山武干（Kaisan.Buhkan）打獵受傷，經台南長老教會馬雅各醫師救治痊癒後，決定追隨耶穌，並將這份信仰帶回部落，使基督教得以在此扎根。愛蘭教會除了將同為教友的族人凝聚在一塊，共同的來復興文化，原先用來書寫聖經的羅馬字，也在日後成為保存巴宰語的重要工具。\n（二）描述你印象最深刻的部分，並說明為什麼？\n我印象最深刻的部分是文章和影片都輕描淡寫一筆帶過的「郭百年事件」，記得以前課本講原漢衝突都沒有甚麼感覺，但在「郭百年事件」中我真實地看到了一個原民部落因為漢人侵略而凋零，這不是漢人簡單地騙取原住民土地的故事，而是一場流血衝突，也讓我發現我對漢人壓迫原住民的這段歷史依然所知甚少。雖然我大一剛來埔里就知道巴宰族跟噶哈巫族，但並不知曉平埔族入埔的經過，我覺得這段埔眉番、平埔族和漢人三方互動的歷史相當有意思。"},{"id":"gd_pipa","cat":"think","date":"大學田調","title":"枇杷社區參訪心得報告","tag":"埔里社區觀察 · 約 550 字","cover":"","orig":"03_文學與藝文評論｜雄青到大學/02_議題思辨與閱讀心得/枇杷社區心得報告（雲端備份）.txt","excerpt":"觀察奉天宮圓形攢尖頂鐘鼓樓、對比枇杷與桃米社區的旅遊結構，還自嘲曾把筊白筍田裡的浮萍當成農藥。","tip":"小備忘：第 2 段原文有一句複製重複（「反觀桃米有地母廟…」）與第 3 段雙逗號，保留雲端原稿。","body":"今日大老遠地從男宿騎車到奉天宮（三山國王廟），印象除了大一上到十八度C買巧克力之外，就沒再涉足此地，剛好遇到道路施工，繞了點路。奉天宮廟殿兩旁的鐘鼓樓採用圓形攢尖頂，和一般常見的廟宇不大一樣，查了台灣各地其他的三山國王廟，很多也是這樣的配置，不知是不是三山國王廟的特色。\n這次就沒有像上次參訪桃米社區有個開場介紹，而是導覽員直接帶我們徒步繞了枇杷社區一圈。繞完的感受是若要深度旅遊，我會選擇桃米社區而非枇杷，雖然枇杷也有十八度C和地母廟兩個知名景點，但產業整體集中在去往地母廟的慈恩街上，逛完這一條路差不多就可以閃人了。反觀桃米有地母廟兩個知名景點，但產業整體集中在去往地母廟的慈恩街上，逛完這一條路差不多就可以閃人了。反觀桃米有妮娜巧克力城堡、紙教堂和許多的體驗活動，是會讓我想要待下來的。\n今天最大的收穫是知道了筊白筍的種植條件和社區規劃師這一職業的存在。原本從國六往下看時，看到一片片綠油油的筊白筍田，以為筊白筍是泡在農藥裡，經導覽員解說後方知那是浮萍，，為的是保持水面下的陰涼，幸虧我沒有和人道過我的猜想，否則真是鬧了大笑話。\n雖然我覺得枇杷社區不是非常吸引我，但依舊可以看出他們的努力，畢竟擁有的資源不一樣。印象深刻的是導覽員說居民合力購置一塊畸零地，然後把老房子打掉，讓交通變得更通暢。"},{"id":"xq","cat":"club","pick":true,"pickLabel":"代表作","why":"涵蓋《悲劇》專題撰寫、百年校史採訪與協辦馭墨三城文學獎，是整條編輯與文字脈絡的起點。","date":"2022.07","title":"雄中青年社｜vol.127《新生》","tag":"校刊社團成果","cover":"_thumbnails/pdf_xq.jpg","orig":"03_文學與藝文評論｜雄青到大學/04_雄中青年社與校刊/高雄中學111學年度社團活動－雄中青年社.pdf","excerpt":"參與主刊《悲劇》專題撰寫、雄中百年校史校友採訪，並與友校協辦馭墨三城高中聯合文學獎。","tip":"","body":"高雄中學1１1學年度社團活動 －雄中青年社\n學習收穫：雄中青年社是校內編輯校園刊物的社團，並且與友校一同辦理馭墨三城高中聯合文學獎。除了文學外，設計也是需具備的能力。高一時，很可惜當時沒有參與到主刊的製作，升上高二後，必定要把握玩社團的最後一年。社員撰寫的主題分為悲劇與獨立書店，我選擇的是前者。此前我曾接觸過哲學相關書籍，便選擇了介紹尼采的悲劇的誕生，儘管內容複雜難懂，但為了要完稿，我查詢了許多資料，最終和組員合力產出優秀作品。適逢雄中百年，雄中青年社自然不會缺席，我們訪問了許多校友，如雄中體育班教練－「黃金女雙」簡毓瑾，試圖拼湊出過去的雄中風貌。在文學獎現場，見到了多位文壇知名的作家，有些他們的書還擺在我書櫃中，聽取他們給同學的建議，使我學到很多新的技巧。\n學習心得：其實最令我開心的不是學到了什麼，是交到了一群志同道合的朋友，在雄中多是理工男，鮮少具備人文素養，而在雄中青年社，可以認識一到三類喜愛文學藝術的少年，讓我知道自己並不孤單。\n\n實作成果：\nTHE STARS／登者\n從高塔摔落的朝聖者\n拋卻昔日的王冠\n僅有單薄的行囊\n伴著群星的光芒前行\n\n其中最閃耀\n絢爛奪目的天狼星\n實為蓋亞的侍從\n祂在太陽消逝時\n指引依舊未歇的旅人\n\n而女神此時單膝跪地\n用壺中的聖水淨化\n曾被惡魔污染的大地                                          來源：Pinterest— \\t \"_blank\" Solveig Fabricius Holm  \n當水流過\n一切恢復了顏色\n不再死氣沉沉\n\n枝頭上的不死鳥見此\n從遠處飛來\n化為火炬立在地上\n將邪惡的餘孽徹底驅逐\n\n節錄校刊原文：\n酒神與日神－尼采《悲劇的誕生》\n尼采在其著作《悲劇的誕生》，全稱為《悲劇從音樂精神中的誕生》中，論述古希臘悲劇的形式並展開對美學１的探討。古希臘悲劇包含了詩、樂、舞，尼采認為古希臘的悲劇是最高的藝術形式，因為它將阿波羅神和酒神的元素完美融合，讓觀眾體驗到人類生命的所有面向。\n\n酒神與日神\n尼采在談論藝術的起源時，介紹了日神阿波羅與酒神戴奧尼索斯的二元關係。日神與酒神分別代表兩種不同的精神：\n\n日神對應的是「幻境」。阿波羅是創造美麗形象的神，在日神的影響下，人們沉溺於其所編織的美好幻境，人生的悲劇性被蒙蔽，如此一來人才能夠繼續活下去。\n\n酒神則對應著「醉境」。這種醉是一種狂喜而忘我的心理狀態。人在醉酒後，個人與他人、個人與世界萬物之間的界線消失、藩籬破除，在和解與歡慶之中完全合而為一。而尼采想要透過酒神精神所要解決的問題，正是如何在承認人生悲劇性的前提下肯定人生。\n\n古希臘人敏銳的感知使他們得以揭開日神的摩耶面紗2，認知到人生的悲劇性。尼采在悲劇的誕生中引用的一則神話很好的說明了這點：米達斯國王問西勒諾斯什麼是人的一生所能追求最好的事物甚麼？西勒諾斯回答道：「最好是未曾出生，成為虛無；而次好的則是趕快赴死。」西勒諾斯的答覆揭示了人生的絕對無意義，而這正是古希臘人的生命觀。\n\n接著讓我們試想一下，假使人生是毫無意義的，如此一來是不是便缺少了驅動生命的燃料，人類也無須再去追求偉大卓越。但很顯然的璀璨的希臘文明與剛剛所推斷的結論洽洽牴觸，古希臘人不僅並未沉淪反倒建造出了輝煌的雅典城，而其中的關鍵便是酒神精神。古希臘人應對虛無所採取的方式不是躲入夢境之中，而是直視痛苦本身並沉醉於對抗痛苦所帶來的快樂，這種作法無疑是戴奧尼索斯式的。\n\n註１：美學，是以對美的本質及其意義的研究爲主題的學科，而並非是單純的界定美或醜。\n註2：摩耶，源自梵語意指幻影。尼采在書中借用了叔本華《作為意志與表象的世界》中「摩耶面紗」的比喻，來說明日神與酒神的生命觀之不同。"},{"id":"gd_rec","cat":"club","date":"2021.07","title":"青年學者養成營｜自介與師長推薦信","tag":"高中佐證 · PDF 2 頁","cover":"","orig":"03_文學與藝文評論｜雄青到大學/04_雄中青年社與校刊/青年學者養成營_自介與推薦信（雲端備份）.pdf","excerpt":"高一親筆自介（鄉土文化社、雄中百年飲食校刊、亞洲新灣區小論文），與雄中英文老師推薦評語：「擁有優秀的寫作能力，且總能精闢地分析及總結所讀過的文本內容。」","tip":"PDF 原檔第 1、2 頁含本人與雄中英文老師親筆簽名，未來若要公開展示請視情況遮蔽簽名。","body":"【「青年學者養成營」自我介紹及參加動機】\n\n您好，我的名字是簡廷豪，現就讀於高雄中學。自己平時喜歡讀哲學書籍和小說，並運用閱讀到的文字來思考需要面對的問題，也漸漸啟發了我遇到自己感興趣的事物時，會自己探尋的熱情。上高中後，我開始從事一些鄉土研究，參加了學校的鄉土文化社，社課時會和老師同學們討論歷史地理相關的知識，有時也會用課餘時間出外做田野踏查，寒假時也和組員產出了關於雄中附近飲食文化的校刊，這是為了紀念即將邁入一百歲的雄中所做的一本校刊。一整個學年來累積了許多的成果，最近正要將過去蒐集的資料撰寫成一篇小論文，篇名為亞洲新灣區從日治以來的發展。由於是第一次寫論文所以遇到了許多阻礙，不像校刊較為自由，需要符合小論文所規定的格式。而其中，我覺得最耗費心力的就是資料的查閱，不管事紙本或網路上的資料，都需要有系統的將它們分類，才能夠快速地取用。我很開心能知道這個營隊，希望能夠在營隊中學到撰寫論文的要點，並跟學長或教授習得經驗，這就是我想參加營隊的動機。\n\n簽名：簡廷豪\n\n────────────────────\n\n【「青年學者養成營」師長推薦信】\n\n致 青年學者養成營：\n\n簡廷豪在就讀雄中高一時，擔任我的英文小老師，做事細心負責。此外，廷豪熱情好學，擁有優秀的寫作能力，且總能精闢地分析及總結所讀過的文本內容。若廷豪能夠參與青年學者養成營，必能全心投入且收穫滿滿。\n\n教授科目：英文｜110 年 7 月 15 日"},{"id":"nietzsche","cat":"club","date":"2021.10","title":"酒神與日神－尼采《悲劇的誕生》","tag":"校刊專題 · 約 830 字","cover":"","orig":"03_文學與藝文評論｜雄青到大學/04_雄中青年社與校刊/悲劇專題與草稿/酒神與太陽神－尼采.docx","excerpt":"「古希臘人應對虛無所採取的方式不是躲入夢境之中，而是直視痛苦本身並沉醉於對抗痛苦所帶來的快樂。」","tip":"","body":"酒神與日神－尼采《悲劇的誕生》\n\n尼采在其著作《悲劇的誕生》，全稱為《悲劇從音樂精神中的誕生》中，論述古希臘悲劇的形式並展開對美學１的探討。古希臘悲劇包含了詩、樂、舞，尼采認為古希臘的悲劇是最高的藝術形式，因為它將阿波羅神和酒神的元素完美融合，讓觀眾體驗到人類生命的所有面向。\n\n酒神與日神\n尼采在談論藝術的起源時，介紹了日神阿波羅與酒神戴奧尼索斯的二元關係。日神與酒神分別代表兩種不同的精神：\n\n日神對應的是「幻境」。阿波羅是創造美麗形象的神，在日神的影響下，人們沉溺於其所編織的美好幻境，人生的悲劇性被蒙蔽，如此一來人才能夠繼續活下去。\n\n酒神則對應著「醉境」。這種醉是一種狂喜而忘我的心理狀態。人在醉酒後，個人與他人、個人與世界萬物之間的界線消失、藩籬破除，在和解與歡慶之中完全合而為一。而尼采想要透過酒神精神所要解決的問題，正是如何在承認人生悲劇性的前提下肯定人生。\n\n古希臘人敏銳的感知使他們得以揭開日神的摩耶面紗2，認知到人生的悲劇性。尼采在悲劇的誕生中引用的一則神話很好的說明了這點：米達斯國王問西勒諾斯什麼是人的一生所能追求最好的事物甚麼？西勒諾斯回答道：「最好是未曾出生，成為虛無；而次好的則是趕快赴死。」西勒諾斯的答覆揭示了人生的絕對無意義，而這正是古希臘人的生命觀。\n\n接著讓我們試想一下，假使人生是毫無意義的，如此一來是不是便缺少了驅動生命的燃料，人類也無須再去追求偉大卓越。但很顯然的璀璨的希臘文明與剛剛所推斷的結論洽洽牴觸，古希臘人不僅並未沉淪反倒建造出了輝煌的雅典城，而其中的關鍵便是酒神精神。古希臘人應對虛無所採取的方式不是躲入夢境之中，而是直視痛苦本身並沉醉於對抗痛苦所帶來的快樂，這種作法無疑是戴奧尼索斯式的。\n\n註１：美學，是以對美的本質及其意義的研究爲主題的學科，而並非是單純的界定美或醜。\n註2：摩耶，源自梵語意指幻影。尼采在書中借用了叔本華《作為意志與表象的世界》中「摩耶面紗」的比喻，來說明日神與酒神的生命觀之不同。"},{"id":"fem","cat":"think","pick":true,"pickLabel":"推薦複習","why":"立場切入最聰明的一篇議題報告：從男校理工視角出發，把古典〈畫菊自序〉和當代性別議題自然接在一起。","date":"2022","title":"我們都應該是女性主義者","tag":"國文學習歷程 · 3 頁完整版","cover":"_thumbnails/pdf_fem.jpg","orig":"03_文學與藝文評論｜雄青到大學/02_議題思辨與閱讀心得/國文學習歷程檔案（女性主義）.pdf","excerpt":"從男校與二類組理工視角出發，把〈畫菊自序〉串連《我是男生，也是女性主義者》與楊佳嫻編選文章。","tip":"資料夾內同時保留了 4 頁 Canva 排版版與 3 頁完整文字版，此閱讀器顯示完整版。","body":"動機：\n就讀男性居多的雄中，同學中除了少數人，自然是少有與女性接觸的機會，更遑論理解對方的困難。本人目前選修第二類組，未來又將考取理工科系，會有將近七年處在男女比例懸殊的環境，等到進入社會後，性別觀念早已落後於他人，錯過許多兩性正常交流的機會。由於無法在生活中、課本上學習到相關知識，我想利用這次機會了解女性主義，以便在進入大學前，惡補如何為平等盡一份心力。\n正文：\n報告中我挑選了三民第四冊課文──〈畫菊自序〉、課外讀物──《我是男生，也是女性主義者》來連結本次主題。\n〈畫菊自序〉中我們看到縱如七絕才女張李德和，仍須在扮演好賢妻良母的角色後，才得以追求自身理想。賢伉儷二人因為愛而結合，但我們不可否認婚姻限制住了張李德和，使她無法隨興地創作。倘若張李德和從事的工作需出門在外，一旦家中幼兒得受照顧，要丈夫放棄事業在當時自是不必多想，她不就只得放棄自己原本的生活了嗎？看起來張李德和單身還比較自在，她是否可以選擇不婚呢？我想答案是否定的，至少可能性很小，這裡並不是說法律明文規定女性必須嫁人，而是社會氛圍所導致。試想現今若有大齡女子未婚，她身邊的親戚朋友一定會規勸她趕緊找個好歸屬，等到再晚一點就沒人要了，今日如此，古代想必更為嚴重。\n實不相瞞原先我也對女權運動漠不關心，認為現今的社會已十分平等，無需再去多做努力，何況我身為男性何必為女性操煩，畢竟這與我無關對吧？就沒把這個議題放在心上。令我改觀的契機是一本書，有天我在逛書店時，它那獨特的書名抓住了我的目光，《我是男生，也是女性主義者》可男生為何需要了解女性主義呢？當時我雖然沒有翻閱此書，但諸多疑問因此逐漸迸發。不久後的一次班會課，黃捷市議員受邀前來演講，當時正值小玉 deep fake 事件，她便藉機宣導性暴力防治，而演講末尾她向我們推薦這本書，因此我便決定把它借來看。\n作者回想自己與女性主義的淵源，大概是在看到了對周遭女性親友的差別待遇後，尤其是自己的母親後，體認到兩性不平等真實存在。母親一生為親人、丈\n\n夫、自己犧牲奉獻仍舊遭到非議；父親薪水比母親少，還不常做家務、帶小孩，卻被人稱為模範。一件事，比方說煮飯，女生會只是作人妻子的標配，男生會則是新好男人，書中還有許多碰到性別就雙標的案例，這裡僅舉我印象較深的故事。開始學習女性主義後，作者除了開始修正自己以往的錯誤，感受自己無法親歷的無數女性人生中承擔的痛苦，並發現父權體制下，不分男女都是受害者。父權體制形塑女性應有的樣貌，卻也同樣地限制住男性，女孩被告誡要端莊嫻淑才能成為女人，相對的，欲作一个查埔人，就要堅毅剛強，可見這樣畸形的體制使大家都無法自由地生活，因此男性也不行置女權運動於度外，男性參與女權運動不只能協助女性爭取她們的權益，也能將自己從種種限制中解放。\n那男性該如何參與女權運動呢？我想作者的親身經驗為我們提供了很好的範例。\n作者目前任教於一所有八百名學生的男子高中，他首先提到男性在女權運動中，應作為一個協助者，不該把麥克風搶過來，因為女性最了解自身的需要。\n心得與省思：\n閱讀《我是，也是》後，讓我得以從嶄新的角度思考，起先在《畫菊自序》中，我看到的是張李德和如何突破時代的困局，現在則著重大環境對她的壓迫，更發現曾經的舊習至今仍未消散。儘管《我是，也是》中作者論述的是韓國社會，環顧周遭類似的情形層出不窮，可以在你我之間得到對照。當然很慶幸台灣不若韓國男女對立嚴重，兩性尚可和平對話，在亞洲甚至國際上，台灣為兩性平權所做的努力都是十分亮眼的。但近年來網路常有批評女性的聲音，如 PTT 鼎沸一時的「母豬教」，響應著教主的號召，眾教徒紛紛將不符自己喜好的女性斥為母豬，這在我看來是相當殘暴的。類似的行為也可以在楊佳嫻老師所編選的《當我們重返書桌》中的〈他〉見到，裏頭女主因為個性較符合傳統上的男性氣質，她便不再是她而就變成了他。人固然有自己的喜好，但將它們作為道德的依歸，不免令人啼笑皆非。僅憑藉良心遠遠不夠，還需要有深厚知識，男生學習女性主義，不僅能將家人、朋友、妻女拉出水深火熱，就如作者所揭示的，還可以破除禁錮我們的限制。在黑人民權運動中，也有許多白人的身影，所以男性參與女權運動沒什麼好奇怪的，在書中作者便鼓勵我們選擇有益而非有利的方向。其實人一定會在某個地方淪為弱勢，你在台灣是「權貴」，可能到了有種族歧視的國家就成了「黃猴子」，一想到自己也可能遭受不公平的對待，我們怎麼還能如此對待他人呢？\n\n參考資源：\n楊佳嫻 (2021) 。當我們重返書桌：當代多元散文讀本 。台北市：蔚藍文化Kate Manne(2021) 。厭女的資格：父權體制如何形塑出理所當然的不正義？\n台北市：麥田出版\n崔乘範 (2020)。我是男生，也是女性主義者。台北市：日月文化"},{"id":"brain","cat":"think","date":"2021.09","title":"你是否真的做過選擇？《大腦簡史》","tag":"閱讀心得參賽 · 約 2,600 字","cover":"","orig":"03_文學與藝文評論｜雄青到大學/02_議題思辨與閱讀心得/你是否真的做過選擇？（大腦簡史）.docx","excerpt":"讀謝伯讓《大腦簡史》，從自私基因、演化與意識出發反思自由意志。","tip":"","body":"學校名稱：高雄市立高雄高級中學\n年    級：二\n班    級：15\n科    別：普通科\n做    者：簡廷豪\n參賽標題：你是否真的做過選擇？\n書籍ISBN：9783862623015\n中文書名：大腦簡史──生物經過四十億年的演化，大腦是否已經超脫自私基因？\n書籍作者：謝伯讓\n出版單位：貓頭鷹出版社\n出版年月：初版\n\n一、圖書作者與內容簡介\n作者謝伯讓──腦科學家，現為杜克一新加坡國立大學醫學院助理教授、腦與意識實驗室主任。發表國際學術期刊與會議論文數十篇。其研究主要為大腦、認知與意識，他也是臺灣少數不斷致力於科普教育，並著書撰寫的腦科學家。\n從書名「大腦簡史」便可對內容略知一二，作者將大腦的發展從生命起源「複製子」一路的演化到產生意識的過程巨細靡遺地記錄下來，並將大腦的\n各種強大功能逐一介紹，讓我們得以對這位控制著我們身體的主人有更深刻的\n認識。\n\n二、內容摘錄\n在演化的過程中，互相競爭的主角雖然看起來是一個個的獨立生物個體，但是真正的演化單位其實是基因。(p.221)\n\n大腦產生意識的原因，可能是為了幫助我們認識世界。但是吊詭的是這些意識經驗有時候反而會變成人類生活的一切。為了追求這些虛擬的意識經驗，人們有時竟會做出「不利於生存繁衍」的行為。(p.228)\n\n如果真的想要完全解開一切束縛，那我們不但需要擺脫基因的掌控，更要擺脫大腦對於感覺的貪求與厭惡。或許，唯有如實洞見心靈的真確本質，才能讓我們徹底獲得真正的自由。(p.280)\n\n三、我的觀點\n一早起來，你不甘願的按掉昨天設的七點鬧鐘，起身思考今天的早餐要吃什麼，接著出門上班，在幾小時後，你拖著疲倦的身軀上床在睡意中睡去，日復一日，即使不滿足於現今的生活，你也只能後悔於自己過去所做的錯誤選擇，但你真的有做出任何的決定嗎？是否在有一種無形的力量在背後推著你往這個必然的方向前進呢？\n\n人可以依照自己的想法行事，應該是你我不曾懷疑過的概念，但這是事實嗎？在探討其真實性之前，我們先來瞭解「自由意志」的解釋，撇開神學上的觀點，以哲學的角度來看，自由意志便是在各種可能的方案中進行選擇和決定行動的能力。這時你可能會說：「可是當你走向喜愛的手搖飲料店・面對琳琅滿目的價目表，選擇珍奶或霜淇淋紅茶以滿足口腹之欲，選擇正常甜或三分糖在享受之餘保障身體健康，不就是從各種選項挑選出自己所愛嗎？」很抱歉答案很可能是否定的，書中作者舉了神經科學史上相當著名的實驗──利貝特實驗，實驗的結果顯示在意識到自己想要做出動作之前・大腦就已經出現相關的生理變化，有些學者便以此為基礎認為意識僅是大腦活動之下的產物，並宣判：「我們當然沒有自由意志，事實並不如我們所想。」難道我們從出生便已確定了結局？\n\n等等，先不要放棄希望，或許到這裏你依然可以具有自由意志，利貝特先生在隨後的實驗中發現，在大腦發出訊號後到產生意識的主觀經驗之間的時間差中(約為兩百毫秒)，人們依然有能力否決大腦自動做出的決定，而做出否決時就腦電圖來說，他是靜止的、毫無動靜的，就連利貝特先生本人也不同意基於他的實驗結果所做的過度推斷，這只能顯示我們可能並不像我們所想的那樣「自由」我們並非毫無選擇，只是選項可能只有是與否。\n\n這時可能早已因為對實驗結果所帶來的震撼感而惱羞成怒的你，大聲痛斥科學家為何總是做著看似毫無意義且浪費金錢的科學研究呢？或許自由意志只是科學家們閑來無事的休閒活動吧!其實不然，人類並無自由意志這一可能的事實或許會改變會我們社會秩序的規範的適用性，進一步對社會造成巨大衝擊，我依照邏輯推理與自身感受提出可能的影響：\n\n第一個影響是在法律上：在現今的民主國家，人民能夠自由的生活，而法律很大部分便是為了能保障個人的自由，使他人或政府不得任意侵犯個人的自由。倘若實驗證明了人類事實上並無自由意志，許多法律的條文便會變得不合時宜。舉憲法和刑法為例：憲法第二章規範了許多人民所擁有的權利，而其中就有數條保障自由權的條文，另規範了非特殊情況不得侵犯人民自由，倘若人類並無自由意志，個人的自由視為神聖的權利就不再能做為反對獨裁者迫害人民的依據。\n\n為使社會運作具有一定的秩序，政府制定了刑法致使犯罪者必須付出代價，以此來降低犯罪發生率。現今刑法規定犯罪者須遭受刑罰就是因為犯罪行為的執行權掌握在犯罪者的自由意志上，若他犯罪便須為此負責，但若人類的行動是受體內物化反應所控，他是仍應該為此負責呢？像是我國對於患有精神疾病者會給予一定程度的減刑，就是因為發病期間患者之行為能力會大幅降低，導致他無法做出正確的決斷，他在發病期間無法行使完全的自由，也使得他並不需要為他的行為負起完整的責任。從上述例子就可以看到若自由意志的存有為非，個人的行為就不是他的決策而是物化反應的結果，若一個人不自由，他對自己行為便不需負責。\n\n第二個影響是活著的意義：不管上帝是否存在，生物似乎都有各自的欲望來驅使他們行動，而填補欲望就是生物的動力，包含人類也不例外，這使得人大多數都是自私的，因為這樣能最大程度的滿足自己的私欲。但奇怪的是有些人竟然會做出損害自己利益的行為，這種違反生物本能的舉動對於演化來說是不合理的，但正是這個不合理之處造就了人的獨特，人會去思考，思考人活著的意義(這裏的意義是自我創造的價值，並非上述填補欲望的本能)，倘若只是屈從於生物本能的話，那便是無意義的生存，而並非是有意義的生活。倘若真無自由意志的話，這些不合理的行為就只是基因在作用而已，人類就此成為了基因的魁儡，成為了幫助基因繁衍的器皿。\n\n看了上述所列的影響後便可發現，自由意志的存否並不是空洞的哲學問題，而是我們必須共同思考與面對的事實。雖然關於自由意志的存否現今依然被學界所討論著，但不論結果為何，我認為最重要的是我們不應該對問題視而不見，並針對現有的體制做出超前的調整，不管存有與否做出同樣適合的修正，畢竟茲事體大會對人類社會造成不可估量的影響，而唯有如此才能在答案揭曉時無縫接軌，將真相對社會的衝擊降至最低。\n\n問題討論：\n每個人的選擇看似皆源自其自由意志，舉例：『「慈善家的善舉就是為了將愛傳遞給別人」、「藝術家則希望作品可以展現內在的靈魂並被大眾所看見」。』在這迥異的目標下，每個人應是因為其自身的信念以至於他們做出不同的行為，但經由作者的介紹後，那一個人的是否從誕生便決定了其生命的旅程？若真無自由意志，那人類是否和其他生物一樣只是基因的奴隸？若真無自由意志，個人的價值與獨特性又從何而來？"},{"id":"guy_winch","cat":"think","pick":true,"pickLabel":"推薦複習","why":"從 S23 手機救回的高一早期神作！從 Guy Winch 演講一路轉進雄中人的習得無助感，「對處於聰明邊緣的人來說，聰明好似雞肋一般」這句與後來的《打LOL》《聖誕節休戰》後記一路貫穿。","date":"2020.12","title":"情緒急救與習得無助感（高一手機備份）","tag":"手機補回 · 心理與反思 · 約 1,417 字","cover":"","orig":"03_文學與藝文評論｜雄青到大學/02_議題思辨與閱讀心得/情緒急救與習得無助感（2020-12高一手機備份）.docx","excerpt":"「對處於聰明邊緣的人來說，聰明好似雞肋一般，它給我們帶來紅利，也為我們套上枷鎖……」——從 Guy Winch《情緒急救》TED 演講談進雄中後的自我質疑與「疼惜自己」。","tip":"從 S23 手機備份（Download/無題 1-1.docx，2020/12/31）補回。原檔含「辦事→便是」「情緒ˇ的」「一昧」等幾處早期打字小誤，完整保留原稿語氣。","body":"Guy winch 演講\r\n\r\n對身體的偏愛\r\n生理的傷痛和心理的傷痛同樣難以忍受，但我們對兩者的認知是失衡的，舉個例子：身體跌了我們會忍耐著，走向醫藥箱拿起一片OK蹦貼上，並在日後認真保養深怕傷口化膿惡化；但靈魂跌跤了，我們依然忍耐著，但通常僅此而已，日復一日放任駝在背上的重量不斷增加，累了也不卸下不知何時會將我們壓垮。而這便是對身體的不自覺的偏愛。\r\n關注情緒痛苦\r\n誠如上述所言，我們對心理的苦痛是無知的，這時我們首先必須做到的辦事關注我們情緒ˇ的痛苦，如同講者講的：「我們如果不知道自己受傷，又要如何治癒。」\r\n心理會對生理有所影響\r\n就算我們已然只對身體感到在乎那也是不足的，有許多的研究顯示我們的思考我們的思考和行為會廣泛地影響身體系統，像是代謝、賀爾蒙分泌與免疫功能，當我們感到悲觀與絕望，罹患心臟疾病的機率便會上升。參考文章：  https://www.iiispace.com/2015/07/28/00104/\r\n孤獨                                                                                                                                     \r\n孤獨是一種主觀的感受，孤獨不是僅限於孤單一人，它取決於你是感到與他人有所隔絕，孤獨是現代人常有的情緒之一，人群間的連結隨著社會變遷而降低，一旦不認為自己屬於任何群體，孤獨感便相應而生。\r\n孤獨阻斷我們的思考使我們忘記如何正確的行動，在長期的孤獨下孤獨甚至能降低壽命，我們在為菸盒加上警告標語，可我們卻沒有被提醒孤獨同樣有害。\r\n失敗\r\n講者闡述了一個玩具箱的實驗，實驗中有三個小孩，他們在把玩箱子時分別有不同的反應，第一個小孩弄了許久還是沒有打開箱子便哭了，而第二個見狀還沒碰箱子也哭了，第三個則是不斷嘗試最終成功了他也綻放笑顏。實驗中其實人人都能成功，只是對失敗的恐懼阻斷他們嘗試的機會，顯示大腦有時並不可靠且會欺騙我們，讓我們失去信心。\r\n習得無助感    \r\n習得性無助是指人或動物接連不斷地受到挫折，在情感、認知和行為上表現出消極的特殊的心理狀態。 \r\n在學習上的習得無助感源於大腦的錯誤認知，在學業的不斷失敗，導致我們逐漸認為原因是自己的愚笨和無能，進而主動放棄。參考文章： https://zh.wikipedia.org/wiki/習得性失助\r\n療法\r\n或許在國中時，許多雄中人一直班上第一名，甚至是校排榜首，成績的優異自然而然的引來同學的讚揚和師長的褒獎，成績好便是自信心的來源。但上高中後，即使徹夜苦讀也不一定考贏整天耍廢的同學，對自己的質疑接踵而來，懷疑自己是不是資質低落，但自己是不是真的如此呢？對自己的驕傲去哪了呢？必須認知的是我們已經在那山頭附近了，山的頂峰面積太小只能站幾個人，何必因此貶低自己呢？，我們已經很好了，就算想站上山頂，一昧的攻擊自尊也於事無補，你應該在受傷時像個真誠的朋友一般，溫柔的鼓勵自己，停止苛責自己，在撫平疤痕後勇敢站起，或是換一條自己適合的路，並不是符合眾人期待才算成功，你應該找到自己的幸福（對處於聰明邊緣的人來說，聰明好似雞肋一般，它給我們帶來紅利，也為我們套上枷鎖，限制了我們對重新塑造自己樣貌的機會） ，最後用老師在心橋上的話來總結治癒自己的療法便是「疼惜自己」。"},{"id":"liushan","cat":"think","date":"2024.09","title":"國文報告｜劉禪是扶不起的阿斗嗎？","tag":"史論報告 · 約 2,500 字","cover":"","orig":"03_文學與藝文評論｜雄青到大學/02_議題思辨與閱讀心得/國文報告_劉禪（雲端備份）.docx","excerpt":"從 Google Drive 撈回的翻案報告，分四相死前／死後兩期分析權力制衡與君臣共治。","tip":"小備忘：內文有「綜合姓」、「乏善可成」、「制理」等小錯字，日後若引用可順手修正。","body":"國文報告\n(一)為什麼劉禪會有昏庸的形象？\n因為三國演義影響人們對三國歷史的印象太重了，但演義終究只是一本小說必須具有文學性，演義中為了彰顯劉備、諸葛亮等人之才，在一定程度上放大了劉禪的缺點。這樣能引導讀者去思考是否諸葛亮未死便能完成劉備之志，也讓讀者對諸葛亮之死感到惋惜，強化讀者的共情。\n 6\n(二)這篇文章認為劉禪一點也不愚蠢的證據有哪些？其中又以哪點最可以證明？\n在諸葛亮死後，劉禪廢除了丞相制，並命蔣琬費禕輔政，使兩人互相制衡，體現他在治理朝廷上有自己的想法。大量放權給諸葛亮，即使有所不滿依然全力支持他，在諸葛亮死後仍遵照諸葛亮的遺志，並能聽取朝廷眾臣的意見。而最有利的證據就是在諸葛亮死後仍能治理蜀漢長達三十年。\n \n(三)依我的意見，你覺得劉禪是扶不起的阿斗嗎？\n我在讀完了網路上的文章後，提出一個綜合姓的看法，就是劉禪絕非扶不起的阿斗，儘管他在治理國家這點上乏善可成，劉禪仍擁有著不錯的政治智慧(和諸葛亮的奇蹟般地共治，並在諸葛亮死後收回君權穩定政局，要知道蜀漢當時的政治局勢十分複雜)，只是後期四相(諸葛亮、蔣琬、費禕、董允)死後出現了巨大的權力中空，而各派系的人馬爭權奪利之時，便給予了外敵可趁之機，後期劉禪親近宦官、廣納后宮也加速了蜀漢的滅亡，這是劉禪的一大缺失，但不能因此否定劉禪的全部貢獻。\n從整體來看，我們能將劉禪的政治生涯粗略分為兩個時期 -四相死前和死後，四相死前劉禪僅需將政事交由大臣處理，因此我們確實是無法看出他的治理能力的，但古有言「君道無為，臣道有為」若朝臣是良才，君主又何必親政呢？我們應該看的是劉禪在這段期間內是如何運用政治手段維持這樣的關係並不使大權旁落。\n在諸葛亮在世時，其實蜀漢的政治體制可說是虛君制，也就是幾乎所有的權力都掌控在諸葛亮手上，僅有高於諸葛亮地位所能裁決的事務，劉禪才會出面(如彈劾李嚴)，而這在中國歷史可說是十分難能可貴的，因為權臣素有功高震主而被君主清算的事跡，而劉禪不僅連冷落諸葛亮都沒有，還對他十分尊敬(劉禪尊稱其為相父)，有了劉禪的鼎力支持諸葛亮才能無後顧之憂地投入北伐大業。而諸葛亮死後他也及時地做出調整，他廢除丞相制，並任用蔣琬費禕輔政，而在蔣琬死後他更自攝國事，一方面是為了鞏固軍權(畢竟如同諸葛亮一樣權傾一時又忠心的人不多)，另一方面是如此一來便能有一個如同諸葛亮般具有權勢與威望的人來領導，使各個派系的人不敢輕舉妄動。\n但在最後一位四相-董允去世後，這樣的運作模式便行不通了，劉禪只得完全的掌權，為了培養自己的勢力，劉禪也開始親近黃皓等宦官，黃皓倚仗權勢排擠賢良，反應的就是劉禪親自掌權後在制理國事上缺乏建樹。這時還有一個令人頭疼的大麻煩-姜維，姜維多次北伐嚴重耗損蜀漢的國力，嚴重牴觸到了蜀漢士族休養生息並不輕易興兵的共識，此時國內派系便想方設法要把姜維鬥下來，但也怕他叛變而不敢輕舉妄動，姜維聞此便一直駐守外地，就這樣在軍政兩方僵持之下，被魏國趁隙入侵。\n所以我們可以看到雖然劉禪並不擅長親自執政，但他依然任用賢能也使得蜀漢能穩定發展，直到後期四相死後原先的政治體制不再行的通，蜀漢才開始走下坡，從這點來看劉禪就並非是扶不起，因為真正扶不起的人就算有賢才輔佐，也會自己亂搞把國家敗掉。後主其實就像他爸一樣靠著政治手腕收攏人心，儘管自身的資質平庸也能靠著眾人的幫助來達成目標，靠著仁義打天下，其實劉禪還有許多事蹟，礙於篇幅我就沒有提到，而後主我就用諸葛亮的在《與杜微書》中給劉禪的評價作結。“朝廷年方十八，天資仁敏，愛德下士。”\n \n(一)\n吸引主管的興趣。作者舉了一個例子，田嬰起先拒絕了任何前來勸諫的人，但裏頭的齊國人用了「海大魚」的故事作為一個引子，激起田嬰的興趣，使得田嬰主動要求齊國人說完，齊國人變成功說出自己想說的。這讓我想到「一鳴則已，一鳴驚人」的典故，楚國大臣伍舉為了讓楚莊王振作，但又不被殺頭，就用了這個故事來讓楚莊王自己想出答案，既不丟掉性命又達成目的，同樣都是引起主管興趣的成功例子。\n以事實做基礎。太子為了不被廢，找了四賢子成功讓劉邦改變想法。要說服別人，就要能舉出例證，尤其是對自己的上司。若你具有身分地位，你所說的話就算沒有加以說明別人也會同意，但人微言輕若沒有用道理服人，那是不可行的。\n設身處地，揣摩上意。蒙驁運用同理心說出了范睢真實的想法。有時主管心裡抱持某種想法，只是他沒說出來，如果你有看出，也和主管持相同意見，不僅能完成向上溝通，也會在主管內心加分。\n(二)\n使事實為基礎，作者在推薦人才同樣舉出了劉備對他們同樣賞識，希望劉禪能放心的任用他們。而在最後一段時，諸葛亮講述了劉備對自己的知遇之恩，以說明自己對蜀漢政權有著責無旁貸的使命，證明自己的一片忠心，並希望劉禪聽取他的建言。\n(三)\n1. 幫老闆顧全面子\n不管你喜不喜歡你的老闆，你的部門主管代表的是整個部門。老闆表現好的時候，整個部門在公司都會受重視，而你也可以連帶沾光。老闆出糗，不代表你可以出頭。\n \n特別是在跨部門會議、或是去客戶公司開會的時候，在別人面前你們是一個團隊，即使你的想法跟老闆不一樣，也不應該直接反駁老闆。如果老闆真的說錯了，你應該站在團隊的角度，在顧全老闆面子的前提下，盡量想辦法把話兜回來。\n \n2. 掌握溝通的「時機」\n要跟老闆溝通之前，最好先查一下他的行程，不要讓你的事情影響接下來老闆開會的心情；重大的事情，最好另行跟老闆約時間討論。\n \n即使主管的房門開著，有時要請教主管時，最好先問「現在有空嗎？」或者，「什麼時候方便討論事情？」因為他可能正需要時間準備他自己的文件、或其他會議。\n \n3. 跟老闆建立個人關係\n除非你跟老闆八字不合到見面就像見到仇人的地步（到這種地步，你大概早就在找工作了），跟老闆交朋友，了解他的家人、他的週末活動等等，可以讓你更了解老闆。這同時也是讓老闆認識你的機會。\n \n你不需要跟老闆稱兄道弟，但有友情滋潤的辦公室關係，絕對會讓你跟老闆的溝通更順暢；意見相左的時候，解決問題也更容易。\n \n下班後同事邀約與老闆一起Happy Hour、或是老闆邀請大夥去他家裡烤肉的聚會，當然更不容錯過。\n。"},{"id":"bg_humanities","cat":"think","date":"2024.07","title":"論「人文社會學科」之用（上）","tag":"Blogger 已發布 · 議題雜文 · 約 450 字","cover":"","orig":"03_文學與藝文評論｜雄青到大學/02_議題思辨與閱讀心得/論「人文社會學科」之用（上）（Blogger）.txt","excerpt":"「國文有無『大用』我不曉得，『無用』那是萬不得假。」——以自許文人的反諷語氣，犀利吐槽「無用之用是為大用」。","tip":"2024/07/06 公開發布於 Blogger《阿豪的藝術天地》（ahaosartworld.blogspot.com）。","body":"隨著科技日新月異，許多發展成熟的技術逐步走入大眾的視野，為人們帶來極大的便利，除非是離群索居的山頂洞人，想來任誰也無法否定自然科學的重要性。\n\n那麼「人社」呢？對比現代科技實實在在的成果，實在很難為「人社」辯駁，再多言詞只顯得蒼白無力。你當然可以舉出諸多歷史上的節點並闡述文藝如何豐富人們的精神世界，但少了這些，馬照跑，舞照跳，太陽照例打東邊出來；而少了現代科技，可能連下一餐在哪都不曉得，誰還管他意義不意義、價值不價值。\n\n記得高中上中華文化基本教材時，一教到道家學說，老師總愛援引這句「無用之用是為大用」，講人文素養未來如何關鍵云云。國文有無「大用」我不曉得，「無用」那是萬不得假，否則這幫人哪有不大書特書之理，還得故弄高深以期拐騙幾個天真學子，未免貽笑大方。\n\n未來之事談論再多那都是空中樓閣，還看今朝君不見「人社」用武之地，只見「數理」耀武揚威，士大夫不事生產還睥睨百工，這般情形難怪叫人輕賤。\n\n在下不才，尚且自許一名文人，要我承認此事，畢竟有些傷感，可知恥近乎勇，還望諸位先進莫做困獸之鬥。"},{"id":"bg_truce","cat":"write","pick":true,"pickLabel":"代表作","why":"形式設計與真誠後記雙高分：鏡像十行詩把第 3、8 句刻意拉長成「高牆」，後記直面完美主義的自我剖析很有餘韻。","date":"2024.10 存檔","title":"聖誕節休戰／登者","tag":"Blogger · 對稱十行詩＋後記 · 約 990 字","cover":"","orig":"03_文學與藝文評論｜雄青到大學/03_創作、散文與靈感草稿/聖誕節休戰（Blogger）.txt","excerpt":"「軍令從遠處送達／…／福音自此地散播」——十行鏡像對稱詩（第 3、8 句刻意拉長成高牆），後記受《人慈》啟發，坦誠剖析「不是 100 就是 0」的完美主義。","tip":"原作寫於高中段考期間，Blogger 舊網誌最後編輯 2024/10/24。有趣彩蛋：後記裡曾寫自己「空間概念薄弱，不像同學了解攝影」。保留原文存檔（內有「邀情→邀請」「取決與→取決於」兩處小錯字，日後若對外展示可順手修正並留意文中同學姓名）。","body":"聖誕節休戰／登者\n軍令從遠處送達\n腳步聲劃破\n寂靜無聲的漆黑星殞的霜風刺骨的寒夜\n德軍握住槍械\n警戒急速上升著\n\n善意緩慢流動著\n英軍舉起雙手\n橫亙數里的堅不可摧的敵我分明的戰壕\n小皮球穿越\n福音自此地散播\n\n在段考第三天，畢竟數學物理都考完了，大概不會有被當的科目了我就決定提早放暑假。國文考完後，我就打開YouTube看影片，就看到超級歪上片了 （超級歪目前人在英國倫敦政經學院攻讀社會人類學，謝廷威也推薦這個頻道），新的影片在這裡：書來面對EP31《人慈》Rutger Bregman，誠摯邀情老師點擊連結。書中提到的觀念顛覆了我原先對人性的見解，作者引用歷史、人類學及心理學的證據，認為人為性惡或性善，正取決與我們相信何種人性觀，影片最後所舉的例子便是標題名稱－聖誕節休戰，深受感動的我便決定寫下這首詩，以讚揚一戰黑暗中的人性光芒。\n\n十行詩的體裁在下認為很適合把兩段作前後對比，本詩的第一句對比第十句、二對九、三對八、四對七、五對六。在第二段就一轉前面緊張的氛圍，變成了一片和樂融融的樣子。唯一沒有明顯差別的就是第三和第八句，但其實細看還是有所對比的，寒夜和戰壕同為對接觸彼此的障礙，所以我刻意把句子加長，使整句看上去像一座高牆；腳步聲劃破了戰爭中的平靜，小皮球則穿越了兩軍的隔閡；象徵衝突的腳步聲位置在牆前，象徵和平的小皮球位置則在牆後。\n\n敝人不太會寫詩，也不太願意寫詩，我無法跳脫理性的思考，完成那些思考跳躍的傑作，另外我認為詩大多簡短，只能用來抒發情感，而不能如散文和小說一般探討深刻的命題，進而對於繳交作業意興闌珊。高中以來，我著迷於藝術創作，時刻抱持著追求完美的心，但人非聖賢，我的空間概念薄弱，不像楊子平了解攝影，不像謝廷威握有妙筆，我的無能使我無力，做不到點就想擺爛，寫詩也同樣如此。為了逃避挫敗感，我只鑽研擅長的領域，總之不是１００就是０，所以報告我可以認真做一個禮拜，而寫詩一點時間也分不到。我第一首詩被社長退件，第二首是為了送給女生朋友聖誕節禮物，全心全力寫了兩周，只換得一個平庸作品，一想到就痛就此封筆。若沒有絕佳靈感，我不會想動筆，光預想到會寫出爛貨，就使我動力全消，這便是我為何一再拖延。但看完影片後，我看到了希望，之前我都以我就爛放任自己，反正墮落是人的本性，這沒有好羞恥的，現在我深知人有巨大的潛能，而我也決心向善，這就是我回來寫作業的原因。"},{"id":"bg_pier","cat":"write","pick":true,"pickLabel":"代表作 · 獲獎","why":"雄中紫檀花文藝季散文佳作（不是安慰獎！）。追夕陽的節奏、海浪心跳同頻、港邊油汙味與釣客台語吆喝，畫面與收尾都極自然。","date":"2024.06 存檔","title":"散文－碼頭畔","tag":"雄中紫檀花文藝季佳作 · 抒情散文 · 約 910 字","cover":"","orig":"03_文學與藝文評論｜雄青到大學/03_創作、散文與靈感草稿/散文－碼頭畔（Blogger）.txt","excerpt":"「我要抓住太陽的尾巴。」——獲雄中紫檀花文藝季佳作！周五放學從雄中騎車衝往新光碼頭追夕陽，開頭還寫著「而我雖不是個攝影愛好者」。","tip":"★ 獲高雄中學「紫檀花文藝季」散文佳作！寫於雄中時期，Blogger 舊網誌最後編輯 2024/06/19。對照後來凌晨四、五點在南投追光，開頭那句「雖不是個攝影愛好者」格外有前後呼應感。小備忘：內文有「港滬→港埠」「它的手腕→他的手腕」等小錯字，保留原味存檔。","body":"前些日子，我在電視上看到一幅夕陽美景。螢幕中炙熱的火球被山脊拱著懸在一片艷紅之上，岸上一群人拿著大砲企圖捕捉這難得的畫面。當下被吸引的我便好奇此地位在何處，發現那便是在高雄展覽館旁的新光碼頭。而我雖不是個攝影愛好者，但定是個愛湊熱鬧的人，便決定揀選一個午後前往。\n\n周五放學後，正好閒來無事，我旋即動身，或許是浪漫使然，即使太陽和地面的距離所剩不多我仍決定騎腳踏車從雄中出發。由於手上沒有任何計時工具，我認真地注視著天空，隨著天色由藍色漸變為橙色，我腳下的輪子也轉動飛速。在駛過漢神本館後，天空的盡頭已經帶有些許灰暗了，我也不知從哪冒出這個念頭：「我要抓住太陽的尾巴。」我這樣喊著，用全身的力量踏著踏板往目的地進發。好不容易到了入口，太陽只露出一點微光，接著便沒入海平面之下了，結果真的只抓住它的尾巴。費了好一番力氣卻不如所願，這使我十分落寞。\n\n在奮力騎了那麼長的路程後，全身不僅十分燥熱，衣服也因著汗貼著肌膚十分的不舒服，積累的疲憊最終使我決定逗留片刻。我倚著欄杆，徐徐海風迎面撫過，體溫逐漸降下，我靜靜聽著浪輕輕拍擊堤岸的聲音，我數著節拍，竟然發現它和我緩和下來的心跳相符，我忽然覺察到海是有生命的，浪濤聲其實是他的心跳聲。每個海都有它獨特的風貌，高雄港的內海不具鹹味而有一種淡淡的油汙味，波瀾平靜而風則依舊強勁，雖有些臭但這樣的它仍是醉人心脾的。我抵達時興許是傍晚，過不久便已全黑了，山的稜線與籠罩它的雲化作一體分辨不清，此時唯有港滬用來照明的大燈亮著，燈所射出的光在海面上形成數條明暗不一的光路，讓人自然地想起梵谷的星空。遠方依稀可見一艘貨輪跟在一旁的是引水人的船，從旗津和壽山間的閘口返航。一旁的餐酒館正放著音樂，而其正好與眼前的風景十分相襯，我望著這片海隨後便沒入了它。不知過了多久，突然一陣從水面刺出的聲響打斷了我的思緒，與之在後的是一聲「這條魚足大隻ㄟ捏 」釣客喊著。語畢，釣客往它的手腕瞥了一眼，便迅速收拾隨身物品，越過欄杆，一邊吹著口哨朝著停車場前進，猜想今日的豐收必當使他十分開心，看著周圍僅剩兩三人，我意識到時候應該也不早，在走了一段路後，我發覺我也是如此，和貨船、釣客帶著相同的收穫踏上歸途。"},{"id":"bg_crimson","cat":"write","pick":true,"pickLabel":"代表作","why":"完成度最高的短篇小說：730 字做出漂亮的不可靠敘述者與窒息佔有慾，結尾一句「豔紅欲滴」反轉極有力。","date":"2024.06 存檔","title":"豔紅欲滴","tag":"Blogger · 短篇小說 · 約 730 字","cover":"","orig":"03_文學與藝文評論｜雄青到大學/03_創作、散文與靈感草稿/豔紅欲滴（Blogger）.txt","excerpt":"暗黑哥德寓言：為了「保護」後院傲然的藍玫瑰，敘事者替她罩上蚊帳與黑布；結尾一句翻轉——「我知道我心愛的玫瑰恢復了生機，豔紅欲滴。」","tip":"Blogger 舊網誌最後編輯 2024/06/19（位於 2022 年草稿區間）。小備忘：內文有「很不感動吧」「他的的黑眸」兩處小筆誤，保留原味存檔。","body":"我家後院種著一朵藍玫瑰──園裡就她一株植物──她不同於其他親戚塗抹招搖的胭脂，對她來說，妝點顯得多餘，只一襲冷色的洋裝，傲然挺立於天地間。據說穿搭恰巧反映著人的個性，那朵藍玫瑰也不脫這個通則，記得我們剛認識的時候，她總板著一張臉，無論我如何向她示好，也只有慣常的淡漠等著我。\n\n直到某天，這樣的關係才有所變化。當晚大雨傾盆，高漲的水位淹過了閘門向柵欄內進逼，堅硬的磚頭可以泡水；可憐的花兒可不能，她只能無助地任由枝葉沉沒，無處可逃。那時我仍在酣睡中，積累數日的疲憊太沉重，理應再大的聲響都撐不開我的雙耳，但我最終醒了過來。是屋頂的雨聲和窗外的風聲吵醒了我，它們彷彿玫瑰淒厲的叫喊，將我從深眠期拉起，拉向她的位置。顧不得昂貴的家具，我趕忙將她移栽到屋內安置，興許是受了風寒，往後幾天她都一副病懨懨的樣子，平時高抬的頭也低了下去。\n\n這下她總算願意讓我觸碰了，畢竟看到了我的義行很不感動吧。雖然有了很大的進展，她仍舊沒有完全的敞開心扉，要求我在她康復後把她種回原來的地方。你問我怎麼能忍受這些灼人的刺呢？因為這就夠了，這就夠了，我已是世上最幸福的人。\n\n放晴後，就是蚊子孳生的季節，看到整群黑麻麻的盤踞於玫瑰頂上，就令人感到厭煩，我立馬裝了蚊帳在她身旁，而七月的火陽高掛天空，教地上的人滿頭大汗，想必嬌嫩的她也是不堪，我又在蚊帳外加了一塊黑布，雙管齊下她必能獲得舒適。\n\n沒想到，等我再去看她時，她已變得比她感冒時還要虛弱，我怎麼拍打她的後背，也沒有半點回應，她死了！怎麼會呢？我定要找到真兇！\n\n隔天，我的鄰人來向我打招呼，原先我以為他是位紳士，今天我卻在他的的黑眸找到了阿斯摩太，我知道要怎麼做了。\n\n我沒再看到我的鄰人，但我知道我心愛的玫瑰恢復了生機，豔紅欲滴。"},{"id":"bg_lol","cat":"write","pick":true,"pickLabel":"代表作","why":"個人雜文語感最俐落的一篇：文白自然混用、誠實寫攀比與創作卡關，最後把「非功利的快樂」收得很有共鳴。","date":"2024.07","title":"打LOL讓我重新找回純真的快樂","tag":"Blogger 已發布 · 個人散文 · 約 570 字","cover":"","orig":"03_文學與藝文評論｜雄青到大學/03_創作、散文與靈感草稿/打LOL讓我重新找回純真的快樂（Blogger）.txt","excerpt":"「只要有攀比，就伴隨苦痛。」——從進雄中後的比較心態與寫作卡關，寫到打牌位重新找回非功利的純粹快樂。","tip":"2024/07/23 公開發布於 Blogger《阿豪的藝術天地》（ahaosartworld.blogspot.com）。","body":"許多父母師長將電玩遊戲視為洪水猛獸，卻是這樣的它讓我重新體會到青少年時期的快樂。\n\n興許是經過了歲月的粉飾，總覺得小時候較容易滿足，做啥事都很有熱情；不像現在啊，癮頭越來越重，更要命的是，爽完一發後並不覺得釋放，徒留化不開的空虛。\n\n現在幹啥都提不起勁，讀書就甭提了，連原先的興趣都意興闌珊。從前不知天高地厚，覺得自己成績好，還身懷數技，配得上文武雙全。來到雄中各個臥虎藏龍，方知自己井蛙鼠目，那些把戲不過是小兒科，頓失氣傲一蹶不振。\n\n可十年來的倔強哪是一朝一夕就能屏除，既然讀書讀不贏乾脆另闢蹊徑劍走偏鋒往課外發展，起先大作文章的確歡快，但不知自何時起，它逐漸成為我的夢魘，為求驚人之語每每提筆就瞻前想後，上下求索終未果最終只得望洋興嘆。\n\n現在想來是當時機心未除，總想和人一爭高下，自是無法重逢桃花林。最近開始打LOL才重新體會到這種非功利的感覺，打牌位爬積分不為什麼，看到自己打出精彩操作就會得意不已，練那些技術、觀念圖的不是職業，只期能提高勝率。\n\n回想起來小時候學才藝，不正也是如此？我何嘗不明瞭我的輔助在選手面前不值一提，可又有何干係，我還是覺得自己很屌啊！\n\n只要有攀比，就伴隨苦痛。No pain, no gain. 但若事事汲汲營營，只會落得慘慘戚戚。所以啊！工作和興趣該分開，工作自然要認真，而興趣則不必計較，就完事，管那庸人自擾！"},{"id":"gd_tj","cat":"write","pick":true,"pickLabel":"代表作","why":"2026 年最新、英文口語敘事最成熟的一篇：有故事、有反差幽默、生活畫面立體，很適合拿來複習英文演講語感。","date":"2026.04","title":"Welcome to TJ’s Life Skills 101","tag":"英文講稿 · 生活隨筆 · 約 3,200 字元","cover":"","orig":"03_文學與藝文評論｜雄青到大學/03_創作、散文與靈感草稿/TJ_Life_Skills_101_英文講稿（雲端備份）.txt","excerpt":"從 Threads「Junior Adult」破題，幽默分享高中為了看音樂班暗戀對象的大提琴演奏而學穿搭、看韓劇助眠、種薄荷做芒果奶酪與男宿 S 鉤哲學。","tip":"原雲端檔名為《講稿》（2026/04/21），是完成度高、節奏流暢又極具個人風格的英文生活演講稿。","body":"I recently came across a concept on Threads called 'Junior Adult'.\n\nI find this concept really interesting; it describes college students like us, or people who have just started their careers.\n\nEven though we’ve developed some basic life skills, we still need to consult a 'Real Adult' to handle certain things.\n\nLeaving my parents aside—though they obviously know way more—let’s take my roommate, for instance.\n\nHe knows how to drive and invest in the stock market, while I don't even know how to open a bank account. He seems so mature that it makes me feel like a total kid.\n\nBut even so, I still know a thing or two, and today I’m going to share what I know with all of you.\n\n拍手—Welcome to TJ’s Life Skills 101\n________________\n\nThe first time I realized that dressing for the occasion was actually 'a thing' was all because of my high school crush.\n\nHere’s the story: I was in a regular class, and my crush was in the music class. We took the same bus to school every school day. Each morning, I watched her carry a cello that was almost as tall as she was.\n\nOur high school’s music class holds a concert annually. And, well, like anyone with a crush, you’re always looking for more chances to catch a glimpse of them. So, I decided to go.\n\nI really wanted to show my support for her, and because I’d never been to a classical music event before, I looked up the 'do's and don'ts' online—one of which was to dress appropriately\n\nYou don't need to wear a tuxedo and bowtie like the performers, but you can't just show up in a tank top and shorts either—it's about showing respect for the musicians.\n\nThat day I chose to wear a shirt with chinos.\n________________\n\nI just started my Netflix subscription a few weeks ago because I wanted to watch Kung Fu Panda. After finishing it, since my membership was still active, I thought I'd make the most of it, so I watched a Korean drama called \"Coffee Prince.\" All the actors are good-looking.\n\nI watch one episode before bed, and I’ve found that it helps me relax and fall asleep quickly. Unlike social media, where you can scroll endlessly, a Korean drama has a natural stopping point.\n\nI've realized that picking up new hobbies really spices things up, and lately, I've been obsessed with flowers and plants.\n\nThese are mint leaves. Since mango season is coming up, I’m planning to make mango panna cotta. I wanted to put them on top, so I bought a pot of mint.\n\nBy the way, just one sniff of the fragrance can put you in a great mood.\n\nThis bouquet was actually an accident. I originally wanted it to look like this, but I didn't buy enough flowers. So, I decided to dry them and put them on my wardrobe to decorate my room instead.\n________________\n\nLastly, I’d like to introduce two practical items: S-hooks and sticky notes.\n\nThe guys' dorm got new furniture this semester. It’s nice and all, but there’s just not enough space to hang things. S-hooks have been a lifesaver—they've given me so much more room to hang my stuff.\n\nAlso, since I tend to be a bit forgetful, I rely on sticky notes for everything. I find them more effective than to-do lists; while a list requires active effort to check, a sticky note on the wall serves as a constant, unavoidable reminder."},{"id":"bg_loveriver","cat":"write","date":"2024.09 / 2025.01","title":"愛河｜重獲新生（國文課作文）","tag":"Blogger · 國文課作文 · 約 565 字","cover":"","orig":"03_文學與藝文評論｜雄青到大學/03_創作、散文與靈感草稿/愛河＿重獲新生＿高雄青年文學獎（Blogger）.txt","excerpt":"從汙名與整治寫到放學騎車順著七賢路抵達愛河灣與高流「呷涼季」——「一座迷人的城市，必定擁有一條迷人的河流。」","tip":"備註：此篇實際為國文課作文，並未投稿或得獎。兩個 Blogger 皆有存檔（舊網誌標題《重獲新生(愛河)》，2024/09/05；新網誌草稿標題曾寫《高雄青年文學獎》，2025/01/01）；此處保留文末多一行《匯流的形狀─愛河記憶特展 | 開放博物館》參考紀錄的版本。小備忘：內文有「水形塑了港都流刻出」「散布→散步」「感招→感召」「好其於→好奇於」「是以舉辦→是已舉辦」等小錯字，日後引用可順手修正。","body":"一座迷人的城市，必定擁有一條迷人的河流，舉凡倫敦、巴黎皆是如此。想在繁忙的生活中緩下步調，無須片刻思考河川的形貌便浮現出來。河川提供不同於水泥高樓的空間，又相較山林更為近人，這使得它成為了城市中獨特的存在。\n\n水形塑了港都流刻出這座城市的紋理，只是港都的海浪太過洶湧沖散人對河的印象，以至於人們不常提及它。河與海同樣養育過這片土地上的人們，也同樣遭受人們的忘恩負義，只是河的命運更加坎坷些。誰能想到羅曼蒂克的名字也曾背負著悲慘的命運，流經市區，數千戶家庭的汙水排入其中，混濁了它薰臭了它使它不復原貌。人們對它謗以汙名敬而遠之，不知自己才是一切苦難的元兇，數十年來愛河就這樣承受著經濟發展的餘孽。\n\n值得慶幸的是污染河川的水導入了地下道，現在的它早已改頭換面，如今可以看到情人一同搭乘貢多拉船於水面上；一家子和樂地散布於水岸旁，經過長久的整治它終於恢復了它應有的樣貌，重新成為人們生活中的一部份。每當有些時間，我便會順應它的感招向它前去，前幾天我放學後騎腳踏車順著七賢路朝愛河進發，歷經了大約三十分鐘的路程終於抵達了愛河灣，這一小段的旅途總能帶給你驚喜，抵達愛河灣後我好其於有些擁擠的人潮，便轉進去高流，才發現是以舉辦了兩屆的「呷涼季」，雖然礙於時間關係沒能參加，但下次若有機會則必定不會錯過。\n\n匯流的形狀─愛河記憶特展 | 開放博物館"},{"id":"bg_expire","cat":"write","date":"2024.06 存檔","title":"Food that’s about to expire","tag":"Blogger · 英文詩 · 2 段","cover":"","orig":"03_文學與藝文評論｜雄青到大學/03_創作、散文與靈感草稿/Food_thats_about_to_expire_英文詩（Blogger）.txt","excerpt":"“We always hope that sweet moments will be frozen, just as we store food in the fridge to avoid its decay.”","tip":"Blogger 舊網誌最後編輯 2024/06/19（位於 2021 年草稿區間）。小備忘：保留原文存檔（日後若對外發表可順手修一下「Two guys [who] aren’t compatible」與「starts to exude」）。","body":"Food that’s about to expire\nWe always hope that sweet moments will be frozen,\njust as we store food in the fridge to avoid its decay.\nBut food has its expiration date, it will rot in the end.\nTwo guys aren’t compatible will similarly break up one day.\n\nWhen this relationship starts to exudes stench,\nIt will be like food that’s about to expire.\nIf not treated, the sour smell will spread\nand overflow the entire refrigerator."},{"id":"bg_tiger","cat":"write","date":"2024.06 存檔","title":"《虞美人·普物期中遊虎山》","tag":"Blogger · 古典詞 · 65 字","cover":"","orig":"03_文學與藝文評論｜雄青到大學/03_創作、散文與靈感草稿/虞美人＿普物期中遊虎山（Blogger）.txt","excerpt":"「孤零獨眺山環鎮，蒸氣添人悶。滿坡碧綠遍其間，只嘆雨歇雲卷蔽藍天。」","tip":"Blogger 舊網誌最後編輯 2024/06/19；從「普物期中」「虎山」與「山環鎮」看來，是來埔里念書後寫的作品。","body":"孤零獨眺山環鎮，蒸氣添人悶。滿坡碧綠遍其間，只嘆雨歇雲卷蔽藍天。\n遊人個個開顏笑，更顯伊人渺。此情前列卻無言，烈日當空飛鳥兩翩翩。"},{"id":"bg_summer","cat":"write","date":"10.19 存檔","title":"盛夏情懷－七絕","tag":"Blogger · 古典七絕（兩版）· 64 字","cover":"","orig":"03_文學與藝文評論｜雄青到大學/03_創作、散文與靈感草稿/盛夏情懷－七絕（Blogger）.txt","excerpt":"「清湖畔上獨安坐，忽有芰荷抒暗香；與共蟬鳴吟夏夜，晚風吹面遣微涼。」（另含「閑安坐／新荷」一版）","tip":"位於 Blogger 舊網誌 2021 年草稿區間，後台顯示最後編輯日期為 10 月 19 日；完整保留兩組煉字版本。","body":"清湖畔上獨安坐\n忽有芰荷抒暗香\n與共蟬鳴吟夏夜\n晚風吹面遣微涼\n\n清湖畔上閑安坐\n忽有新荷抒暗香\n與共蟬鳴吟夏夜\n晚風吹面遣微涼"},{"id":"sun_pond","cat":"write","date":"2023.09","title":"重遊日池（草稿）","tag":"散文草稿 · 約 450 字","cover":"","orig":"03_文學與藝文評論｜雄青到大學/03_創作、散文與靈感草稿/重遊日池（草稿）.txt","excerpt":"「作為港都子民終究是與湛藍更為熟悉的，翠綠在我腦海中早已模糊甚至消散。」——初抵暨大時寫下的短稿。","tip":"","body":"重遊日池（112-1，2023-09-26 草稿）\n\n初至暨大，我便下定決心要把整座學校走一遭。當時搭車從汽車道上來，望著窗外的群山和兩旁的樹木，不知為何，這一切突然勾起我內心許久不見的情感，讓我憶起脫離少年時期後就未曾提過的想望。\n\n住在都市（高雄舊市區）十八載，加上一直騰不出時間出遊，高中三年頂多就在愛河繞繞，偶而到總圖旁的新光碼頭吹吹風。作為港都子民終究是與湛藍更為熟悉的，翠綠在我腦海中早已模糊甚至消散。\n\n還記得國小、國中看到國文課本上的陶淵明，和電視節目上提早退休去種菜的工程師，總是很嚮往過那種恬淡的生活。大家戲稱好山好水好無聊的風景名勝，反倒讓我有種歸屬感。\n\n逛校園的路上也有經過日池，但當時只是簡單繞繞，就匆匆趕往下個地點，並沒有深入探索，對它的印象只有乏人整理，樹枝都長到了石板路上。在導覽員的解說下，讓我知道日池別有洞天，是個生機盎然的寶地。\n\n---\n（草稿尾巴筆記）\n抽不出十八遠行，用了一個下午從男宿走到校門口，，住在高雄市區已久，還記得我從小就很喜歡山林，時常幻想在晚年隱居鄉野，第一次來南投\n一種解成就的心態"},{"id":"love_manifesto","cat":"write","date":"2024.02","title":"愛的宣言","tag":"短篇隨筆 · 約 500 字","cover":"","orig":"03_文學與藝文評論｜雄青到大學/03_創作、散文與靈感草稿/愛的宣言.txt","excerpt":"呼應《愛的藝術》，談愛情裡的兩個極端：害怕交出自我與完全失去自我——「因為愛情會讓你拋下我，成為我們。」","tip":"","body":"愛的宣言（112-1，2024-02-21）\n\n如果你和我一樣是個浪漫主義者，認為愛情具有神聖性，厭惡這個物慾橫流的時代，那我想這本書搭配「愛的藝術」一起讀，一定能讓你明白如何去愛一個人，經營好一段關係，不再被那些「戀愛導師」混淆視聽。愛情有兩個極端：一是害怕交出自我、二是完全失去自我。如果是前者，我會給他一個忠告，愛的本質是給予而不是收穫，害怕交出自我的人往往在意自己在感情中是否吃虧，而不願主動付出，因為這是確保穩賺不賠的唯一方法。長久下來對方很可能感到心理不平衡，關係自然走不下去；如果是後者，我會跟他說在愛別人之前，要先愛你自己。倘若你缺乏自信，就會很容易將對方給的評價，視為自身價值的評判依據。這種狀態下的付出已不完全是因為你愛他，還帶有想討好對方的成分，就像孩子想表現好是為了得到父母的歡心一樣，這樣的關係是病態的，愛應該使一個人完滿，而非不斷損耗。我們會喜歡上一個人當然是因為他的可愛之處，但要真正說你愛一個人，還要去忍耐他那些缺點，不能為了滿足自身慾望，要求對方痛苦地成為另一個人。其實如果你真的愛一個人，必然會為了對方去改變自我，成為一個更好的人，而這個過程是自發性的，沒有強迫只有歡喜，因為愛情會讓你拋下我，成為我們。"},{"id":"world_peace","cat":"write","date":"2024.09","title":"世界和平宣言","tag":"個人宣言 · 約 1,050 字","cover":"","orig":"03_文學與藝文評論｜雄青到大學/03_創作、散文與靈感草稿/世界和平宣言.txt","excerpt":"「革命家要懷有火的熱情，同時具備水的溫柔。」——結合非暴力、世界主義與實質平等的個人理想宣言。","tip":"小備忘：內文有「腳色」「現金（現今）」等小錯字，保留原味存檔。","body":"世界和平宣言（112-1，2024-09-24）\n／部分內容參考自耶穌、甘地、金恩博士等非暴力運動先驅\n\n／宣言的核心「人文主義」、「世界主義」、「非暴力」、「道德哲學」、「政治哲學」、「法律哲學」、「社會主義」\n愛最大，愛戰勝一切\n\n當我迷茫時就會想想耶穌的教導\n\n／本宣言是獻給所有不被人看見的黑暗的角落\n\n「我不要想那彼岸的天堂\n而要想起造人間的天堂」\n\n國家或聯盟間的紛爭只得經由談判解決，國家絕不得因任何理由對另一國家發起戰爭，否則不論理由是否正當，皆會被視為犯下戰爭罪，全世界國家必須立即對其發動外交、經濟上的制裁，否則戰後將會視情形懲處\n\n維護人類族群的永續發展應是全世界共同追求的目標\n\n不分性別、宗教、種族、國籍、膚色、職業、階級、文化、語言（之後想到再補充），人人無分貴賤，能夠熔於一爐，忘懷分別之心，無論現實中是否已經達成，這段字句必將成為我們歷史的終點\n\n執行諸如種族滅絕的行動，將被視為犯下最嚴重的罪行－反人類罪\n\n在不違背道德（有待商榷，有朝一日商定一個標準）的情況下，每個人皆有權利依照自己舒適的樣子生活\n\n每個國家政府應當優先服務全體國民，以社會大眾利益為優先，創造一個機會實質平等的（因為一個人的家庭背景會帶來顯著影響，因此不能只考慮到制度面）環境，而非淪為少數權貴的走狗（例如廢除累進稅率之舉），！注意此句並非要批判資本家，說他們很邪惡，開始搞共產，是希望勞工能獲得應有的報酬\n\n我們應致力於打造促進不同族群交流的平台，消弭彼此的誤會，甘地曾言：「若你願意去瞭解你的敵人，則所有的仇恨都將煙消雲散」，根據經驗，我發現有時大家根本是站在同一陣線的，卻會因為理念不合而瓦解，實在沒有必要\n\n任何的思想都不應該走向極端狂熱，否則必然變質，讓美意變成惡意\n\n仇恨只會增生更多仇恨，若你以暴力推翻暴政，就只是腳色互換，帶來新的暴政而已，而你們的子子孫孫將繼承父執輩的仇恨\n\n革命家要懷有火的熱情，同時具備水的溫柔\n\n道德應當是發自內心的追求，任何強加於他人的戒律，都將帶來壓迫 『取自「無政府主義」的概念』\n\n／這則宣言的目標是希望戰爭與剝削能終結於二十一世紀，我們這代經歷的瘡疤只會是後世歷史課本上聳動的文字與圖像。我相信儘管前路漫漫佈滿荊棘，但回首過往，你可以發現人類的潛能是如此強大，正是有許多癡愚者信仰著，使我們現金能沐浴自由與平等之風下，所以我有理由繼續前進，就算不會一步到位，也能激勵兒孫，給予他們信心，只為使地球成為所有人類心中那位美麗的蓋亞／"},{"id":"dengzhe","cat":"write","date":"2022 / 2024","title":"THE STARS／登者","tag":"新詩創作","cover":"","orig":"03_文學與藝文評論｜雄青到大學/03_創作、散文與靈感草稿/簡廷豪／登者.docx","excerpt":"「從高塔摔落的朝聖者／拋卻昔日的王冠／僅有單薄的行囊／伴著群星的光芒前行」","tip":"","body":"THE STARS／登者\n從高塔摔落的朝聖者\n拋卻昔日的王冠\n僅有單薄的行囊\n伴著群星的光芒前行\n\n其中最閃耀\n絢爛奪目的天狼星\n實為蓋亞的侍從\n祂在太陽消逝時\n指引依舊未歇的旅人\n\n而女神此時單膝跪地\n用壺中的聖水淨化\n曾被惡魔污染的大地                                                              \n當水流過\n一切恢復了顏色\n不再死氣沉沉\n\n枝頭上的不死鳥見此\n從遠處飛來\n化為火炬立在地上\n將邪惡的餘孽徹底驅逐\n來源： \nPinterest—Solveig Fabricius Holm"},{"id":"gd_music","cat":"write","date":"2021.01","title":"高一音樂學習成果｜原創中英饒舌歌詞","tag":"歌詞創作 · DOCX","cover":"","orig":"03_文學與藝文評論｜雄青到大學/04_雄中青年社與校刊/高雄中學109學年度第一學期音樂學習成果（原創饒舌）.docx","excerpt":"「星期三的下午 踏著慵懶的腳步／就學學陶淵明給我來一杯酒」——高一音樂課原創詞曲，串起國小擊樂、國中吉他、高中 R&B／饒舌到大學嘻研社的音樂線。","tip":"原檔第 3、4 段心得文末有兩處停在逗號／未完句，完整保留高一原稿與原創饒舌歌詞。","body":"高雄中學109學年度第一學期課程學習成果(一年七班)\n一、課程名稱\n高一必修-音樂\n二、實施時間\n109年9月1日至110年1月19日(每週三第七、每週四第一節)\n三、學習與收穫\n老師上課的教材主要是利用「華興文教普通型高中藝術領域音樂乙版\n上冊」和幫助了解內容的影片，我最印象深刻的單元是第三章「鏗鏘\n有力_翻滾吧節奏」，擊樂器是我從小便學習過的因此備感熟悉，其\n中的對於饒舌的創作更是我一直想嘗試的，創作中我認為最難的部分\n是在作詞的部分應為要在押韻、flow和歌詞的合理性都要考量，其實\n會有靈感枯竭的時候，為此我便上網查了資料但是都沒有適合的資料\n，\n四、心得與省思\n我一直覺得音樂和我有某種神奇的緣分，從國小時期的擊樂社，到國中時期的搖滾吉他社，但是僅止於演奏樂器。到了上高中後接觸的音樂類型繁多，有R&B rap and metal\n六、相關證明\n歌詞：\nLay on the sofa and dream of you\nNow I am dizzy and don’t know what to do\n星期三的下午 踏著慵懶的腳步\nI just thinking nothing 就拋開瑣碎的事務\n那些做不完的工作不去做就不會錯 就學學陶淵明給我來一杯酒\njust chill and chill boy 就忘記不悅吧我的朋友\n讓我們踏進這領域\n踏進氛圍裡\n踏進那愛麗絲的夢遊仙境\nI am walking on my way\nheading for dream\nI won’t be beat by others\nI am myself I am myself\n演出：簡廷豪/ 李文勝 詞曲：簡廷豪 編曲：李文勝\n伴奏：https://www.youtube.com/watch?v=xVf4Zk8CBj0&ab_channel=Lee"},{"id":"spicy","cat":"write","date":"2023.03","title":"辣的啟示","tag":"生活散文 · 約 620 字","cover":"","orig":"03_文學與藝文評論｜雄青到大學/03_創作、散文與靈感草稿/辣的啟示（雲端備份）.txt","excerpt":"從 Google Drive 撈回的短文：關於吃辣的歷程、兩碗高雄紅油炒手麵，與「愛之欲其生，惡之欲其死」。","tip":"","body":"雖然大家常講「酸、甜、苦、辣、鹹」五味，但辣其實並非一種味覺，而是一種痛覺。這使得有些人嗜辣成癮，有些人卻避之唯恐不及。也因此吃辣反倒不像吃苦，是可以透過多接觸進而習慣。我是一個無辣不歡，雖不算很能吃辣，但只要能加辣就會加，陽春麵會加辣油、沙茶醬會加一堆辣椒，久而久之也吃出了一些心得。\n這個故事關於我吃辣的歷程和兩碗紅油炒手麵，那時我讀小五、小六，第一次吃這種紅通通的食物，看上去就辣死人，回憶裡我吃沒幾口就吃不下去了，現在對我來說可能還好，但當時只覺得舌頭在燃燒，瘋狂灌水也無法撲滅，或許是辣太強烈，壓過了其他味道，我對那碗麵沒有一點好印象，隨著生活圈逐漸轉移，便沒再踏進那間店。\n另一家在苓雅市場附近（有時去總圖讀書，不想就近在八五大樓、諾貝爾大廈周邊吃飯，就會騎YouBike到那邊覓食，抑或各位放學後也可以搭83或100號公車前往），這間是高雄北方麵館名店，與另一家入選必比登推薦－楊寶寶各有擁護者，也難怪每到用餐時段總是大排長龍。他們的紅油炒手麵是許多饕客的首選（包括在地嚮導niny Howard），我常特地繞路回家就只為來上一碗，以此便可對它的美味通曉一二。如果它的巨無霸炒手已叫你吃驚，它那不大起眼的醬汁大概無他處可再尋獲，正因它的醬汁使其與眾不同，麵條參和紅油，微辣中帶著鹹香還有些許酸風味十足。兩碗麵一比較，孰優孰劣不言自明。\n扣回到開頭五味，辣的獨特之處，並非因其不是一「味」，而是因其「愛之欲其生，惡之欲其死」"},{"id":"notes","cat":"write","date":"2023–2024","title":"文章標題札記（4 則短稿）","tag":"靈感片段 · 新紅樓夢／都市沒有星星","cover":"","orig":"03_文學與藝文評論｜雄青到大學/03_創作、散文與靈感草稿/文章標題_新紅樓夢.txt","excerpt":"收錄桌面《文章標題》中有文字的四則片段：新紅樓夢、都市沒有星星、傷痛何時才能消散、他其實很在乎。","tip":"另外 7 個 0 KB 空白檔的題目名稱已統一保留在「空白標題靈感紀錄.txt」。","body":"【新紅樓夢】（2023/11/15）\n過去的輝煌對比如今的黯淡\n\n滿紙荒唐言\n一把辛酸淚\n皆云作者癡\n誰解其中味\n\n我每日放浪形骸、放蕩不羈、不管不顧，不是因為我真的灑脫，而是直面生活，那種痛苦會將我吞沒，所以我才裝瘋賣傻，渾渾噩噩，好不那麼難受\n\n────────────────────\n\n【都市沒有星星】（2024/01/14）\n〈都市沒有星星〉\n無處可去\n無所遁形\n\n夕陽披著餘暉遁入地平線下\n群鳥各自還巢\n黑夜本應接著登場\n路燈卻喧賓奪主\n取代皎月佔據每一絲刀路\n\n該藏去哪呢\n目力所及無一處漆黑\n\n都市的夜\n\n────────────────────\n\n【水沙連〈傷痛何時才能消散〉】（2023/11/16）\n一戰、二戰、美蘇冷戰、中美對抗\n康德《論永久和平》\n目標世界和平，世世代代無須再面對戰爭的陰影\n民族主義和世界主義並不違背（像我們雄中會嗆建中、兩個一中，但見到面還是和和氣氣）\n\n────────────────────\n\n【水沙連〈他其實很在乎〉】（2023/11/16）\n其實他很在乎卻裝作不管不顧"},{"id":"qindeshen","cat":"write","date":"2022.03","title":"秦得參｜〈一桿「稱仔」〉短析","tag":"角色筆記 · 約 410 字","cover":"","orig":"03_文學與藝文評論｜雄青到大學/03_創作、散文與靈感草稿/秦得參（雲端備份）.txt","excerpt":"「性格即是命運」——分析秦得參憨厚又重視尊嚴的悲劇性格。","tip":"","body":"窮－＞沒知識\n時代的悲哀－＞警察能仗勢凌人\n秦得參的困境就是窮和弱，他沒有錢只能去借稱仔，也是因此當他被打斷稱仔時會如此生氣。而警察在日治時期權力很大，沒有原因就找人麻煩，讓他感覺人就跟生畜一樣沒有尊嚴，遂踏上了這條弒景的黃泉路。\n\n在故事中一個人的性格就對應到他的行為，我曾經讀過一本講小說的書，他講到了「性格及是命運」，一個角色的性格預示了他的結局。秦得參憨厚老實，就是典型的台灣農民的形象。在遇到警察時他主動的想要送菜給警察，而當警察推辭時卻沒有聽出警察的言外之意（就是要直接送警察），導致警察後來惱羞成怒進而找他麻煩。\n\n第二個就是他脾氣硬，重視尊嚴的秦得參，就是因為不願被叫畜生才憤而反抗，在劇中你可以看到其實秦得參是有想要忍讓的（用所賺的錢買新的稱﹚，但身為執法者的警察不僅罔顧法律，還血口噴人讓他實在是吞不下去。\n\n最後不願嚥下這口氣的秦得參就上街殺警象徵著威權必定會遭到人民的還擊。"},{"id":"intro","cat":"art","date":"2021.09","title":"國文課自我介紹","tag":"第一次實踐設計課 · PDF 6 頁","cover":"_thumbnails/pdf_intro.jpg","orig":"03_文學與藝文評論｜雄青到大學/02_議題思辨與閱讀心得/國文課自我介紹.pdf","excerpt":"你在平面設計自主學習心得裡寫過：這是修完課後第一次嘗試自己做簡報上台自介的作品！","tip":"完整簡報請點「開啟原檔」查看。","body":"這份 PDF 是你高二分班第一堂國文課的自我介紹簡報（共 6 頁，Canva 製作）。點下方「開啟原檔」可直接看完整的排版與內容。"},{"id":"poland","cat":"think","date":"2022","title":"弱國生存之道－波蘭","tag":"專題簡報 · PDF 8 頁","cover":"_thumbnails/pdf_poland.jpg","orig":"03_文學與藝文評論｜雄青到大學/02_議題思辨與閱讀心得/弱國生存之道－波蘭.pdf","excerpt":"整理波蘭地理、經濟、加入北約與歐盟後的對外安全策略簡報。","tip":"完整簡報請點「開啟原檔」查看。","body":"共 8 頁 Canva 簡報，介紹波蘭的歷史處境與對外國防政策。點下方「開啟原檔」可直接瀏覽。"},{"id":"design_learn","cat":"art","date":"2022.07","title":"自主學習｜跳跳與小巴－解鎖平面設計","tag":"設計自學心得 · PDF 2 頁","cover":"_thumbnails/pdf_dlearn.jpg","orig":"02_策展與平面設計｜阿虎市集與學習/03_平面設計自學（2021-2022）/自主學習：跳跳與小巴－解鎖平面設計.pdf","excerpt":"「設計的目標在於解決客戶的問題，所以不那麼需要倚仗天賦，透過後天的訓練便能有顯著進步。」","tip":"","body":"自主學習時間修習線上課程：跳跳與小巴－解鎖平面設計\n學習收穫：課程從平面設計概論開頭，讓我們對平面設計有了初步的了解，接著引導我們從認識並掌握字體、配色、排版的知識，最後論及刊物的製作細節，並邀請執業設計師分享他們入行後的點滴。其中使我受益最深的不是那些妝點作品的能力，而是其中一位設計師談到藝術與設計的差異，他認為設計的目標在於解決客戶的問題，所以不能像進行創作一樣恣意奔放，但這也使得設計不那麼需要倚仗天賦，透過後天的訓練便能有顯著進步，因為只要熟悉觸發特定功用的技術，就能得到一定的效果。當時我恰好在學習各種筆記法，而設計課程的性質與學校課程有所不同，便運用康乃爾筆記法紀錄下學習內容。此為其中一份筆記： bit.ly/3nDSYT1\n\n學習心得：老師平時除了指派家庭作業外，還會給予學生們上台的機會，但本人自小缺乏美術細胞，不僅在美術課上吃足苦頭，當其他科需要進行報告時，也讓我傷透腦筋。製作簡報時，關於實際內容我絕不馬虎，這點時常得到老師的讚賞，但在視覺呈現的部分就顯得差強人意。在修完線上課程後，體會到簡單的設計就很好了，改正從前會犯的失誤，補足了之前所欠缺的能力。我大多是用Canva來進行設計的，而Canva事實上就只是一樣工具而已，它不能直接取代設計師的角色，套用樣板後很多細節需要修正，這正是我派上用場的所在。\n\n實作成果：\n升上高二，重新分班，第一堂國文課，老師便請我們準備自我介紹，雖然僅有要求口頭報告，但為使同學印象深刻，我仍做了一份精美的簡報，並在其中運用到所學，如字型和色彩的選擇便給人一種活潑溫暖的感覺，老師也讚賞我認真的態度。簡報網址： bit.ly/3nYZDac\n\nCanva 50 設計里程碑徽章：\n\n修課通過證明圖片："},{"id":"food_menu","cat":"write","date":"2026.03","title":"食物攝影｜菜單與採買清單","tag":"生活企劃 · 總計 1,833 元","cover":"","orig":"04_其他紀念與生活企劃/食物攝影_菜單與採買清單（雲端備份）.txt","excerpt":"氣泡水、法棍抹無花果醬、火腿＋蘋果、鮭魚奶油炊飯、蒸布丁、港式奶茶、台東紅烏龍——「當天我會準備這些」。","tip":"記得之後從 Lightroom 或手機把那次拍出來的成片找回來一起放！","body":"佐餐水：聖沛黎洛氣泡水 78\n麵包：法棍抹奶油抹無花果醬 法棍49+奶油60\n開胃菜：火腿＋蘋果 火腿279+蘋果40\n主菜：鮭魚奶油炊飯 鮭魚150+米95\n甜點：蒸布丁 雞蛋40+牛奶80\n飲料：港式奶茶 淡奶77\n* 增加綠色點綴\n當天我會準備這些\n麵包：法棍抹無花果醬\n開胃菜：火腿＋蘋果\n主菜：鮭魚奶油炊飯\n甜點：蒸布丁\n飲料：港式奶茶、台東紅烏龍\n\n布丁杯+運費 70+60\n米 120\n港式奶茶 295\n牛奶 75\n火腿 349\n蔥 49\n昆布湯包 49\n奶油 52\n鴻喜菇 33\n洋蔥 16\n雞蛋 85\n氣泡水 80\n鮮奶油 99\n鮭魚 199\n法棍*2 98\n蘋果*2 104\n\n佐餐水：聖沛黎洛氣泡水 78\n\n麵包：法棍抹奶油抹無花果醬 法棍49+奶油60\n\n開胃菜：火腿＋蘋果 火腿279+蘋果40\n\n主菜：鮭魚奶油炊飯 鮭魚150+米95\n\n甜點：蒸布丁 雞蛋40+牛奶80\n\n飲料：港式奶茶 淡奶77 這是原本預估的\n\n布丁杯+運費 70+60\n米 120\n港式奶茶 295\n牛奶 75\n火腿 349\n蔥 49\n昆布湯包 49\n奶油 52\n鴻喜菇 33\n洋蔥 16\n雞蛋 85\n氣泡水 80\n鮮奶油 99\n鮭魚 199\n法棍*2 98\n蘋果*2 104\n總計 1833"},{"id":"asian_bay","cat":"think","pick":true,"pickLabel":"長篇小論文","why":"在 OneDrive 根目錄用預設英文檔名藏了五年的 9,900 字高一小論文，完整記錄從多功能經貿園區到亞洲新灣區的高雄城市史視角。","date":"2021","title":"亞洲新灣區從日治以來的發展（高一小論文）","tag":"OneDrive補回 · 鄉土研究小論文 · 約 9,900 字","cover":"","orig":"03_文學與藝文評論｜雄青到大學/02_議題思辨與閱讀心得/亞洲新灣區從日治以來的發展（高一小論文）.docx","excerpt":"從日治高雄港工業轉型、多功能經貿園區到亞洲新灣區與「大南方計畫」——先前只在《青年學者養成營》自介裡提過，竟然完整藏在 OneDrive 根目錄 `sample format of Historical Inquiry.docx` 裡！","tip":"原檔內含 10 張圖表／照片，此閱讀器呈現純文字全文；點「開啟原檔」可看完整圖文排版。","body":"論文篇名\n\n簡   廷   豪\n\n提　要\n\n本文將以介紹當時推動多功能經貿園區的時代背景，再介紹從經貿園區演變成亞洲新灣區後的發展計畫，並總結目前亞洲新灣區的發展成果觀察其能為高雄的未來帶來什麼改變，最後探討高雄如何在近年來國家所推動的「大南方、大發展、南臺灣發展計畫」下扮演南方的首善之都，更進一步地帶動整個南部區域性的發展。\n\n前　言\n\n高雄從日治時期以來便是一座以工業為主的城市，但在後工業化的時代下逐漸衰落，也並未搭上1980年代的科學園區列車，使得高雄面臨產業外移和人才外流等情況，但在近年來高雄過去臭名昭彰的愛河已成為了市民休憩的好去處，過去戒備森嚴的高雄港也已拆除圍牆，還有著海洋文化與流行音樂中心和衛武營國家藝術文化中心兩大藝文中心，高雄以搖身一變成為一座宜居城市，且高雄並不只是變漂亮了，底下的產業也是蓄勢待發，在政府所推動的大南方、大發展──南台灣發展計畫下，高雄將扮演南方首都帶領南部的開發。\n\n一、多功能經貿園區的成立\n\n多功能計畫園區的範圍如下圖：\n\n圖一　多功能計畫園區範圍\n\n說明：範圍大致囊括了日治時期之舊港區以及戰後填海造陸而             成的中島商港區。\n\n資料來源：維基百科，網址：https://reurl.cc/zbqQyp\n\n而多功能經貿園區的整體計畫始於1995年行政院地二四三六次院會所核定的「加工出口區轉型計畫為製造中心之第一期發展計畫」。而由於跨越部門眾多，終於1995年正式生效。\n\n（一）計畫背景\n\n談論多功能計畫園區的設立就必須談到舊港區的衰落，在進入貨櫃時代後，噸位越來越大的貨櫃輪逐漸遷移至第六貨櫃儲運中心等現代港，而區內原有的工廠也逐漸轉移至臨海工業區和中島商港區，使得此地便留下的大量的空地亟待開發。\n\n（二）多功能經貿園區規劃與定位衝突\n\n由於土地廣大所以多功能經貿園區必定需要適切的土地規劃，而多功能經貿園區內的的專用區劃分主要有三類，分為：\n\n1.特定倉儲轉運專用區（以下簡稱特倉區）主要以物流倉儲、加工轉運為主。\n\n2.特定經貿核心專用區（以下簡稱特貿區）主要以發展經貿輔助機能為主，計畫引入大型購物中心、複合辦公大樓、住宅、文教服務等服務性及商業活動。\n\n3.特定文化休閒專用區（以下簡稱特文區）主要以水岸遊憩、地區商業與文化設施為發展目標。\n\n而最早在第一份都市計劃表發表時各專用區的範圍是和現今有所不同的，反映的是政府對於此地的發展定位的改變。\n\n最初多功能計畫園區的定位和九零年代政府所推動的亞太營運中心有密切相關，\n\n亞太營運中心是中華民國政府於1990年代推動的經濟政策，以發展台灣成為亞太地區的經濟樞紐為目標。所謂的「營運中心」是指六項專業中心，包括製造中心、海運轉運中心、航空轉運中心、金融中心、電信中心和媒體中心。\n\n在吳敦義時代，當時計畫欲將多功能經貿園區打造為亞太營運中心中的「製造中心」以及「海運轉運中心」，所以靠海的舊港區也便被其納為其中的一部份，雖然舊港區多是規劃為特倉區，但其實特倉區也可說是一種變相的工業區，而正如前面所述舊港區已不再適合開發工業，且周遭便是規劃為特貿區的商業區，也使得此處的定位在「工業」與「商業」間擺盪，早期的規劃不善也使得多功能經貿園區無法提高民間業者開發的意願，使得早期的發展放緩，在後來謝長廷時代的後期，與陳菊時代的前期變就花了很多時間去觀察與調整這個角色的衝突 ，在多次的調整後也逐漸成為了形似於今日的規劃，原本在成功路以西規劃為特倉區幾乎通通轉為特貿區（僅除了高雄軟體科技園區和南部火力發電廠），在此之後多功能經貿園區的定位也就此確立為高雄的CBD，也就是高雄的中心商業區，自此轉入了下一階段的亞洲新灣區。\n\n圖二：現今各專用區分布圖\n\n資料來源：翻攝自，王御風，《舊港新灣──打狗港濱戲獅甲》\n\n。\n\n二、亞洲新灣區的開發難題與發展方向\n\n在經由多年的努力後，亞洲新灣區的輪廓終於漸漸成形，隨著許多重要的公共建設皆已完工，許多土地的重劃完成，灣區的發展似乎已步上軌道，但區內依舊仍有一定比例的空地仍未開發或是呈現低度利用的狀態，且過往工業區所製造的汙染仍依舊困擾著此處的開發，透露出亞洲新灣區開發的一些難處。\n\n圖三：高雄天際線\n\n資料來源：維基百科\n\n（一）從重大建設時間表看政府發展策略與優勢\n\n亞灣區第一階段：2011-2013 （啟動期）＿＿＿＿＿＿＿＿＿＿＿\n2011.11 高雄展覽館動工\n2012.10 市圖總館動工\n2013.6 輕軌環狀線第一期動工\n2013.7 晶英酒店動工\n2013.11 港埠旅運中心動工\n2013.12 大駁二計劃：大義倉庫群啟用\n2013.12 中鋼總部啟用\n2014.3 海洋流行音樂中心第一標動工\n大致上隨著中鋼總部和高雄展覽館開幕後，新灣區進入第一個實現階段，唯此階段各大建設仍然缺乏串連，灣區內主要為政府投資，民間投資尚未實現。\n        從上文2015年所製作的發展時間表可看到在2011年陳菊市長提出亞洲新灣區的計畫時，亞洲新灣區現今的主要公共建設陸續開工，此是為政府扮演領頭羊的土地開發手法（也就是以少量政府投資換取大量民間資金的槓桿效應），接下來會簡單介紹亞洲新灣區的五大建設（之後簡稱港灣五寶）：海洋文化與流行音樂中心、高雄港滬旅運中心、高雄市立圖書總館、高雄展覽館及高雄輕軌並以此為基礎帶入亞洲新灣區可發展的方向。\n\n1.海洋文化與流行音樂中心：海洋文化與流行音樂中心座落於愛河口的十一—十五號碼頭，未來將作為國際級之音樂表演場域，共規劃兩座劇場，提供一萬二千席戶外劇場及三千五百席展演廳，以及文創專區、小型表演廳、海洋文化展示中心。除提供流行音樂演出外，海洋文化與流行音樂中心將打造成在地音樂相關從業人才與流行音樂產業發展的交流平台，希望與亞洲流行音樂網絡接軌，成為南臺灣流行音樂的重鎮，以期帶動高雄成為亞太流行音樂創作及表演中心，並發展為國際海洋文化交流平台。\n\n圖四：  海洋文化與流行音樂中心\n\n資料來源：自行拍攝\n\n2.高雄港滬旅運中心：高雄港埠旅運中心位於高雄港十九—二十號碼頭，由高雄港務分公司斥資興建，未來將作為迎接世界級大型觀光遊輪停泊、國際旅客之旅運中心。高雄港為世界級港口，但長年以來多給人重視港口「貨運」機能，而忽視「客運」功能的印象，加上高雄港客運設施簡陋，以及現有辦公廳舍建築老舊、空間不足，且各業務相關單位散佈於港區內各處，對於服務至港旅客、航商與洽公民眾相當不便，因此規畫符合港務辦公、旅運服務之複合式旅運中心。未來，高雄港埠旅理中心預估可同時泊靠兩艘二十二.五萬噸大型郵輪最大旅客服務水準每小時二千人，設立單一服務窗口，提供完整港務客運服務，並以強化港埠旅運中心與既有都市結合的理念，發展出港岸空間的商業與休閒功能。\n\n圖五：尚未完工的高雄港滬旅運中心\n\n資料來源：自行拍攝\n\n3.高雄市立圖書總館：。舊高雄市立圖書總館原規劃用途為民眾活動中心，因此空間不足，僅能提供自修室、閱報服務及辦理部份藝文展演活動，無法提供完整圖書借閱、參考諮詢服務。縣市合併後為滿足大高雄民眾閱覽、資訊需求，新建高雄市立圖書總館，以提供完整圖書借閱、諮詢服務，及整合圖書及數位資源，在建築設計上採用全球首創唯一鋼索懸吊建築、挑高七˙五米，一、二樓採無柱遮蔽式廣場,融合樹木與吊橋的概念，引進大量自然光，除賦予閱讀更明亮的空間和享受，更是一座節能綠色公共建築。\n\n圖六：高雄市立圖書總館\n\n資料來源：自行拍攝\n\n4.高雄展覽館：高雄展覽館於二零一三年十月十八日完工。高雄展覽館之設置，目的為打造高雄成為會議展覽產業重鎮，藉由會議展覽產業之發展，帶動相關產業發展。高雄世界貿易展覽會議中心以多功能複合使用的方式規則，結合會議、展覽兩大主要機能以及其他如餐飲、商業、行政管理等附屬功能之綜合空間。致力於打造一個國際的商業與貿易平台，相助產業聚落的永續發展。\n\n圖七：高雄展覽館\n\n資料來源：自行拍攝\n\n5.高雄輕軌：高雄輕軌利用原臨港線路網加以調整，建造較低成本且低汙染的輕軌已串聯大眾運輸系統整體路網及接駁運輸服務。路線全長二十二˙八公里（三十五站），其中水岸路段八˙七公里（十四站C1~C14）為以往運貨之臨港線，由籬子內至西子灣，貫穿高雄多功能經貿園區，作為串連園區內各景點之交通建設，已於二零一七年九月二十六日通車。\n\n圖八： 高雄輕軌\n\n資料來源：自行拍攝\n\n依這些建設的功能可經他們分為四大中心：\n\n1.海運中心：遊輪母港、藍色公路碼頭與小至大全尺寸遊艇港，台灣港埠公司總部\n\n2.娛樂中心：流行音樂中心、海濱購物中心、國際觀光旅館聚集區\n\n3.產業中心：世界貿易中心、中鋼總部、文創影視園區與軟體園區\n\n4.藝文中心：駁二藝術特區、海洋文化中心、鹽埕~哈瑪星老街\n\n亞洲新灣區所擁有的優勢便是其多面向的產業，在美國開發舊市區常見的開發舊市區的方式便有以下：\n\n1.行政中心：最早的發展方案，包含聯邦與州、市政府行政中心，規模可以有很大差距。這也是台灣學得最多的方案之一。例如信義計畫區、台南五期、台中七期。\n2.文化中心：如紐約林肯中心、洛杉磯音樂中心，都有更新市中心的功能。這也是近年台灣許多重劃區學習的方向。   \n3.會展產業：主要是促進會議中心和旅館發展，特別是對旅館業有很大幫助，如休士頓、舊金山、巴爾的摩、邁阿密、洛杉磯等，為美國愛用之方式，台灣亦有零星案例。至於郊區的綜合運動中心附屬會展空間成功較有限，除非有特殊景點協助旅館業一起發展，如安納罕。\n4.歷史城區：市中心往往有最具價值的歷史城區，如果適度規劃可以重新吸引投資，因其特殊的歷史感而能帶動經濟發展，例如查爾士頓、新奧爾良、波士頓、費城、舊金山等等。其中包含老屋改造、零售業與觀光發展等。這點台灣的計畫常常忽視，而且許多遠離舊城區的重劃區，本身也無此條件。\n\n由上可見，多功能經貿園區混合了2（流行音樂海洋文化中心、總圖），3（會展中心），4（鹽埕、高雄港站與駁二），如果205兵工廠規劃為中央與地方行政中心則加上1，是台灣少數有多目的發展空間的市中心開發計畫。尤其是在4的歷史城區（包含水岸再造）中，具有很大潛力可以發揮，提供新舊結合的魅力。\n\n（二）尚在進行中的亞洲新灣區第二期\n\n在上述的建設皆已完成後（僅剩高雄港滬旅運中心因土地汙染問題而工程延怠），亞洲新灣區的第一期計畫可說就此告一段落，接續著的是亞洲新灣區的第二期計畫，第二期的計畫包括了國營企業土地的開發以及二零五兵工廠的搬遷，而這便是亞洲新灣區尚待努力的問題。\n\n1.亞洲新灣區內的土地開發\n\n隨著大駁二特區的再造和海洋文化與流行音樂中心的完工和部分啟用，北灣區的特文區一帶可說是一片欣欣向榮，但位於南灣區的大片特貿區則仍有大片土地尚未開發，一方面歸咎於過往設立工業區所留下來的土地污染（這類型的土地大多已經除汙完畢正在進行土地重劃），另一方面則是區內地主大多並未具有自行開發能力（僅中鋼集團旗下的中欣開發和統一集團旗下的統正開發具有能力）而其餘地主大多則是以標售地上權為主並無其餘積極的招商，但南灣區的超大街廓以國內開發商的資金和能力難以承擔。面對此種狀況市府祭出獎勵容積率及降低回饋比例的政策，也針對與民間企業情況較為不同的國有地主和國營企業地主進行合作，如和由中油、台電、台糖、台銀、台灣菸酒、台肥等國營企業共組的亞洲新灣區聯盟以及和區內最大地主高雄港務公司所合資共組的高雄港區土地開發公司這些都是希望能將亞洲新灣區的土地作更有效率的規劃，以避免發生爭相興建購物中心而欠缺CBD同樣所需的高級商辦大樓，且以集體力量行銷整個灣區更能提高能見度，引進國外資金來開發，在近期也有許多土地積極公開標售，如：特貿三採「公辦都更」之「設定地上權」及「權利變換」方式開發，雖然特貿三仍在持續標售但仍是跨越了一大步。\n\n2.205兵工廠搬遷\n\n位於前鎮區占地57公頃的205兵工廠於1945 年成立，是第二次國共內戰時隨國民政府撤退來台的四座兵工廠之一（另外三座分別為26廠、44廠、61廠），除了是高雄市精華地段外，也是亞洲新灣區的新交通樞紐，而兵工廠早在1999 年便已核定遷廠的政策，且吳敦義前市長擔任副總統時也重申了兵工廠「全部遷出去」的聲明，但由於國防部提出要市政府「代拆代遷」，可「代拆代遷」其實是要高雄市負責取得遷廠土地，並且出錢幫國防部興建全新營舍與工廠，同時還要代為拆除現址舊廠房，雖然確實以國防考量此要求尚且合理，但國防部更進一步勒索市政府，要求騰空之205兵工廠原址土地標售所得，全部歸國防部所有（要知道此地原本是乙種工業區經由變更後已換為特貿區，所擁有的土地價值不可同日而語）。對於這樣的主張，連負責協調的行政院經建會都覺得不可理喻。由於雙方一直談不攏，終於在2016 年由高市府與國防部簽署合作開發意向書 ，由市政府進行「代拆代遷」的工作，而目前預估大約會在2023年完成搬遷。\n\n圖九：高雄經貿園區國公有地主和國營事業地主一覽\n\n資料來源：經濟日報\n\n圖十：亞洲新灣區空照圖\n\n資料來源：行政院農業委員會林務局農林航空測量所\n\n註：由圖可見南灣區是比較空曠的。\n\n三、國家計劃下的高雄\n\n眾所周知重工業一直以來便是高雄所倚重的產業，在行政院主計總處所公布的高雄市普查結果提要分析中2016年的生產總額 3 兆 5,690 億元工業部門便占了 7 成 也證實了這個印象。而高雄市發展工業的背景從日治時期便已奠定根基，雖然在台灣經濟奇蹟的年代工業成功的扮演了經濟領頭羊的角色，但在台灣日後的產業升級的時期並未跟著轉型，也使得在進入到後工業時期後，重工業反而成為了城市進步的包袱。\n\n（一）日治時期和國民政府遷台後的工業發展\n\n1901（明治34）年橋仔頭新式糖廠建立，不僅開啟臺灣工業發展，也讓高雄港崛起。與新式糖業相關的機械修理、造船等工業，在高雄港周遭地區出現。 進一步強化城市的工業體質，則是與戰爭有關。1931（昭和6）年九一八事變後，日人對於臺灣的工業發展有所改變，由原來的食品工業轉為軍需工業。已有基礎的高雄，更在高雄港旁興建起一座座工廠。 影響更深是1939年開始的左營軍港建港工程，為了提供軍需所用的燃油，於1944（昭和19）年在左營旁的楠梓後勁地區興建日本第六海軍燃料廠。這段期間的發展，讓高雄成為臺灣少數的重工業城市。 這些「日產」的工廠在戰後由國民政府接收，變成「國營企業」。 換言之，從日治到戰後，雖然工廠沒有變，但經營者卻從日籍大財團變成國家，國家更主導了接下來的工業發展：1949（民國38）年成立的高雄硫酸錏公司，主導化學肥料工業；1966（民國55）年的加工出口區，開啟代工時代；1968（民國57）年高雄中油廠內的第一輕油裂解工場（一輕）完工，則帶來了石化產業。戰後臺灣工業發展，仍以高雄市為主軸，從化學肥料、加工出口區，一直到石化產業。1970年代的「十大建設」，工業部分更是以高雄為主的重化工業，一是仁武、大社、林園的石化產業，二是以中鋼、中船、台機為主軸的臨海工業區。  。\n\n從上文可看到從日治時期以來高雄便被定位為一座工業城市，而戰後的國民政府也是依循這樣的模式發展，而這使得高雄在事後面臨兩大問題：\n\n高雄一直以來的問題有兩點：\n\n1.半殖民國家失衡國土結構\n\n2.後工業城市轉型\n\n以第一點來說，台灣在數十年中國黨殖民政權下，從來沒有做過宏觀國土規劃，因此 才會有第一大港和工業重鎮高雄長期所謂「污染地方稅繳中央」問題，但這還不是最嚴重的，嚴重的是高雄缺乏高級中地機能，台灣形成單極結構，行政核心，商貿核心與產學研發核心均偏重北部，而未依據國土特性，人口與產業分布合宜規劃。 舉例而言，高雄直到1980年代才有第一所綜合大學，這表示戰後數十年來，大部份高 雄優秀人才需要外流受教育，不管當時就業機會再多，有相當一部分都是直接流失。 而就算在某些人認為高雄輝煌的年代中，外貿，法務，專利，科研......等工作機會 都非常少（比現在還少），高等服務機能與對外貿易仰賴台北，高雄只能成為台北的生產基地與人力農場。也因此，歐美「鏽帶」仰賴科研中心進行產業轉型之路，高雄 走得會格外辛苦。 而半殖民政府掠奪式資本主義發展下，產業需求的基本要件，包含土地水電，過去就 沒有做好長遠規劃，這問題太大我只舉一個例子說明：灣區大量土地被國營企業污染， 開發前需要除污，然而國營企業有些拍拍屁股走人（中油），有些直接倒閉清算 （硫酸錏），外部成本相當於直接轉嫁給高雄市，高層（包含國家共犯結構）開開心心在台北數錢，甚至倒閉公司的土地利益都是讓台北的銀行團接收，土地價格上漲了才又想來分一杯羹，極為可惡。而例如旅運中心延宕，60期或其他土地拖延開發，很多都是土地除污問題，這象徵長期成本外部下半殖民政府禍留高雄的執政方向。 因此當高雄面臨到歐美國家在二十世紀中陸續出現的工業成本上升，工廠關閉出走，缺乏提升技術與利潤動機時，不免同樣面臨後工業城市轉型問題，而產生失業，經濟蕭條，大批工業與港區土地閒置。 但這些先進國家是如何解決這個問題的呢？ 其一當然就是先前提到利用現有或新設科研核心，在舊工業基礎上進行產業轉型， 並利用舊產業釋出的大量土地，吸納閒置勞動力，進行再開發。以曼徹斯特來說， 就利用舊有索爾福德碼頭地區興建英國媒體城，以曼徹斯特大學為核心，建立聯盟投入 化工，航空，機電等產業研發，同時市府當局也積極重視城市文化資本，建立城市品牌， 如曼聯主場老特拉福德，帝國戰爭博物館，雖不能說是地方政績，但每年都可吸引大量觀光客，使得曼徹斯特超越人口更多的伯明罕，成為英國在倫敦之外最就國際知名度的 城市。同樣的，魯爾區再開發等案例，也都是知名舊工業地帶轉型案例，其特徵還包括地方與中央政府的策略合作，國家級研發核心的移入等等。 這類型舊有工業港市，近年也都紛紛重視到舊港區的價值，例如漢堡海港城，橫濱MM21 ，都是很有名的開發例子。高雄港土地開發公司，其實部分就是抄MM21的開發模式，以下 簡單說明： 橫濱港區過去有很大一部分是三菱造船廠的土地，但在日本造船業競爭力下降，造船廠 倒閉後，這裏的地主就開始想要再開發土地。因此由公私部門合作成立MM21開發公司， 來協調大家要做什麼。 簡單說政府就幫忙蓋道路，捷運（地鐵港未來線），整建地盤。 MM21公司訂立Master plan，規範大概每塊地要幹什麼，然後媒合地主招商。 所以從1988年來，橫濱港MM21地區陸續完成國際展覽館，Landmark tower，Queens square（飯店，商辦，購物中心，音樂廳，地鐵站複合開發），Cosmos world，日本丸 博物館，整備赤煉瓦倉庫等...也蓋了一定量的住宅，但直到現在還有很多空地還在開發。 這就和亞洲新灣區的規劃以及土開公司的成立基本上是一樣的，要說的話，就是新灣區土開公司成立太晚，中央（某方面來說是大地主）也太晚開始投入合作。為什麼要蓋這些東西？ 很簡單，補完我一開始說的兩點： 1. 補完高雄缺乏的高級中地機能 最基本的包含會展，國際交通（郵輪港），或許更重要的是集中移入高教與科研機能 （現在只看到一個體感經濟研發基地），未來還要發展支援產業與金融機能。其實目前高雄一些一流的專利事務所和會計師事務所都在灣區了（但規模不大）。如果你去看GaWC的國際城市排名，高雄勉強進榜被列為自足型（台灣唯二進榜城市， 台北是alpha-），這個排名重視的不是城市規模，不是GDP，而是國際連結和國際公司的高級服務業供應。高雄市台灣唯二有先天條件與基礎成為國際都市的門戶城市， 加強發展航運，水路客運，會展與商務型觀光，並發展基礎的高等服務產業，使重要機能不要依靠台北（例如高雄在地沒有廣告，音樂製作產業鏈，這對文創發展不利，而許多 公司法務會計等機能均要仰賴台北，對就業市場廣度與薪資也不利），才能打下戰後被半殖民數十年一直缺乏的基礎。2.帶動後工業城市轉型 當然這不是一個區域可以完成，但高雄長期作為一個靠海起家，靠海吃飯的城市，後來 市民卻被隔離在港外，港口和土地被污染，這也是很多工業港市的常態。當市中心的工業與碼頭機能消失了，重新開發舊港區，重建海洋，城市與人的關係，這是修復城市核心的第一步。 另外，高雄在上世紀末的發展中，尚有大公路主義下，城市蔓延嚴重，人行道機能不佳， 商業機能分散的問題，使城市鬆散缺乏活力，把未來投資重新引進現有建成區旁的水岸， 並同時重視大眾運輸機能，限制私有運具，這會使高雄舊市區更有活力，除了促進零售商業復興，同時是可以增加人與人交流，製造創意城市的發展機會的（可見Richard Florida等人論述）。高雄的水岸特色與腹地大小，絕對是台灣獨一無二（就不要跟我說什麼基隆港甚至 台中安平了），當初駁二在沒拿中央一毛錢（華山等五大文創園區可是拿中央很多補助） 情況下成為全國最知名園區之一，場地氛圍的特殊性佔了相當一部分。未來港口水域依不同特性可以再做不同規劃，絕對是可以變出很多新玩意來。不然你去看新加坡、香港、釜山最潮的地方在哪裡？ 港口城市就一定是靠近水岸！\n\n對於公共建設的描述已在第二段闡明，接下來則將討論更宏觀的國家政策與區域合作。\n\n（二）大南方、大發展──南台灣發展計畫\n\n「大南方、大發展──南台灣發展計畫」（以下簡稱「大南方計畫」）是蔡英文總統競選連任時提出的主要政見之一，主要的目的是要促進台灣區域均衡發展，以及刺激南部地區的經濟動能進而提升競爭力 ，在這項計畫中高雄市定位是國際金融、材料科技、海洋科技、循環經濟 ，而其中最關鍵的便是國家級5G AIoT創新園區 ，作為中央唯一指定的5G AIoT創新園區計畫引入AI、物聯網（IoT）、5G、新創等四大科技領域 ，將5G、AI、體感等智慧科技結合交通、文創會展、流行娛樂及觀光旅運，導入重大公共建設，讓亞灣成為「全台最大5G AIoT創新試驗場域」，引進系統整合商、營運服務商等國際大廠，藉由以大帶小的模式，由大廠整合新創團隊專業技術及產品整廠輸出，整體帶動產業轉型。 當然有中央的支持是邁出了一大步，但依舊是需要相關的配套，台灣的產業發展主要是以產業聚落的方式為主（例如竹科、南科等），而其中科技領域的發展產學合作便顯得十分關鍵，而高雄首屈一指的大學中山大學一直以來便有腹地太小而是否應當遷校或者是與高雄大學併校的討論，若真的成功推動不僅能帶動學校發展，也能將中山大學於西子灣騰空的土地重新整治以帶動鹽埕的觀光發展。另一方面多數中央政策要在地方落實往往會出現「地方過度競爭」的問題 ， 各地方縣市都有自身利益的考量，甚至地方首長若有政黨差異的因素，那麼往往讓良善的政策雷聲大雨點小，那麼政策的提出就會有「分贓」的窘態，這時政府間的合作便非常重要，中央政府必須讓地方縣市能清晰掌握發展藍圖，換言之，有哪些重點產業得以在地方發展」是中央與地方展開合作的關鍵起手佈局。蔡英文總統在2020年總統大選成功連任後，在「五加二產業創新計畫」的基礎上提出「六大核心戰略產業」 若各縣市能依照自己的優勢發自身的特色納便能避免互搶資源的情況，而台南的黃偉哲市長在陳其邁市長上任後便提議重啟南方區域治理平台 ，期望透過跨域治理來達到一加一大於二的效果。\n\n結　語\n\n雖然亞洲新灣區能否成功尤待時間來證明，但目前的政治氣氛讓人看到政府對灣區是友善的，灣區是高雄能夠再起的關鍵，依照世界工業城市轉型成功案例來看灣區的確具有潛力，但仍就需要再加把勁，畢竟時間是不等人的，在資訊世代下世界瞬息萬變一不小心機會便會溜走。"},{"id":"svc_112_1","cat":"think","date":"2024.01","title":"服務學習心得｜台灣彩虹雙福協會（112-1）","tag":"OneDrive補回 · 服務學習 · 15 小時","cover":"","orig":"03_文學與藝文評論｜雄青到大學/02_議題思辨與閱讀心得/電機系服務學習_112-1_彩虹雙福協會_期末心得報告.docx","excerpt":"大一每週四傍晚在埔里北辰街陪國中生寫作業、和牧師輪流朗誦聖經——自認無神論者卻在被頂嘴與解經裡磨出耐心。","tip":"原 Word 檔附 2 張課輔現場照片，點「開啟原檔」可檢視。","body":"112-1 學年度 服務學習 期末心得報告\n\n系級: 電機一   姓名: 簡廷豪   學號:112323073\n\n機構名稱：社團法人台灣彩虹雙福協會\n\n主要服務時間/時段\n\n主要服務機構/地點\n\n每周四17:30~19:00\n\n南投縣埔里鎮北辰街147號\n\n服務對象\n\n本系學生投入人數或人次\n\n目前完成服務時數\n\n埔里鎮內國中之學生（大成、埔里、宏仁）\n\n3人\n\n15小時\n\n服務內容說明：\n\n一、協助同學完成學校作業\n\n同學遇到不會的題目或不明白的觀念時，可以來請教我們，我非常樂意傾囊相授。\n\n二、提供練習卷之解答與詳解\n\n課輔班的導師會列印練習卷作為上課用教材，那些卷子沒有附帶解答，導師會先發給志工來寫，上課時直接參考已經寫好的解答。\n\n三、視同學需要給予陪伴\n\n如果同學提早完成作業，在等待家長接送的期間，他們可以自由活動，有時他們會要我跟他們一起玩，有空的話我都會盡量參與。\n\n四、和同學們共讀聖經\n\n周四會有一位牧師來到課輔班講道，他會挑出聖經中的一章讓每位同學包含志工輪流朗誦一節直到把那一章讀完，由於大學生識字較多，牧師便請我們在同學遇到不會念的字時提示他們，最後牧師會帶大家根據故事回答問題順帶解經傳達哲理。\n\n服務成果說明：(1)在服務時，遇到的困難、挑戰。(2)在服務時，所得到的收穫、成長。(3)服務對象的成效、機構回饋、建議等。\n\n(1)參加課輔班的同學在學習上會遭遇較多困難，需要耐心多次講解，並且要以符合他們程度的方式表達；有些同學不會拿捏分寸，講話很難聽沒禮貌，那些話記得不要往心裡去\n\n(2)課輔班的孩子家庭狀況較差，但他們依然相當活潑開朗，讓我感到很神奇，讓我也沾染了這種態度；我原本是個急性子的人，在教他們的過程中逐漸培養出耐性；雖然我是無神論者，但我對宗教信仰並不感冒，從牧師那邊聽到許多智慧，我也相當欽佩他的人格與對弱勢孩子們的付出\n\n(3)課輔班導師誇獎我每次都相當認真解題，很感謝我的辛勞，只是要注意時間，不要遲到太久\n\n活動寫真\n\n說明：輔導同學作業\n\n說明：與同學同樂"},{"id":"svc_112_2","cat":"think","date":"2024.06","title":"服務學習心得｜蒙愛巷弄長照站（112-2 期中＋期末）","tag":"OneDrive補回 · 服務學習 · 38 小時","cover":"","orig":"03_文學與藝文評論｜雄青到大學/02_議題思辨與閱讀心得/電機系服務學習_112-2_蒙愛巷弄長照站_期末心得報告.docx","excerpt":"大一下每週五在埔里大城路長照站協助長輩畫油畫、練習用台語交流，也放下對教會社群的先入為主。","tip":"此閱讀器整合 112-2 期中與期末兩份心得文字；資料夾另存兩份原始 Word 檔（各含 1 張現場照）。","body":"【期中心得報告（14.25 小時）】\n\n112學年度  服務學習 期中心得報告\n\n系級: 電機一      姓名: 簡廷豪      學號: 112323073\n\n機構名稱：蒙愛巷弄長照站\n\n主要服務時間/時段\n\n主要服務機構/地點\n\n週五13:00~16:00\n\n南投縣埔里鎮大城路226巷56號\n\n服務對象\n\n本系學生投入人數或人次\n\n目前完成服務時數\n\n前來長照站的長者\n\n1\n\n14.25小時\n\n服務內容說明：長照站週一至週五會安排不同活動，而禮拜五的活動是繪畫課程，會有一位老師帶領長輩一撇一捺直到完成一幅生動的油畫，老師會先進行示範長輩僅須遵照指示就能繪製出相當優秀的圖。我主要是在一旁擔任協助的角色，視長輩的需要適時提供幫忙，如環境布置、搬移桌椅、補充顏料、清洗用具等等，偶爾支援兩位社工處理雜務。有時長輩不想畫畫，我就會陪他們玩一些桌游打發時間。\n\n服務成果說明：(1)在服務時，遇到的困難、挑戰。(2)在服務時，所得到的收穫、成長。(3)服務對象的成效、機構回饋、建議等。\n\n(1)和長輩在溝通上需要有耐心；長輩大多使用台語交流，雖仍能以華語對話，但若能增進台語能力肯定更加親切。\n\n(2)原先以為長照站隸屬於蒙愛教會，會有濃厚的宗教色彩，但到了現場服務後才發現並非如此，儘管大部分長輩都是教友，他們卻不會過問我的個人信仰，這提醒我凡事不能先入為主，和他們的相處也拓展了我對基督徒社群的認識；有些長照站的長輩縱使抱病在身，也不會意志消沉，甚至積極創作出美麗的圖畫，使我看見生命的眾多可能。\n\n(3)長輩們說我做事認真細心，只是希望我可以大方一點和他們多加交流。\n\n活動寫真\n\n說明：長輩們正專心畫圖，我在一旁擔任活動紀錄\n\n────────────────────\n\n【期末心得報告（38 小時）】\n\n112學年度  服務學習 期末心得報告\n\n系級: 電機一      姓名: 簡廷豪      學號: 112323073\n\n機構名稱：蒙愛巷弄長照站\n\n主要服務時間/時段\n\n主要服務機構/地點\n\n週五13:00~16:00\n\n南投縣埔里鎮大城路226巷56號\n\n服務對象\n\n本系學生投入人數或人次\n\n目前完成服務時數\n\n前來長照站的長者\n\n1\n\n38小時\n\n服務內容說明：長照站週一至週五會安排不同活動，而禮拜五的活動是繪畫課程，會有一位老師帶領長輩一撇一捺直到完成一幅生動的油畫，老師會先進行示範長輩僅須遵照指示就能繪製出相當優秀的圖。我主要是在一旁擔任協助的角色，視長輩的需要適時提供幫忙，如環境布置、搬移桌椅、補充顏料、清洗用具等等，偶爾支援兩位社工處理雜務。有時長輩不想畫畫，我就會陪他們玩一些桌游打發時間。5/31臨時換成了另一位老師帶領長輩們做一些和緩的運動，當天我除了布置場地，就是一起參與活動。\n\n服務成果說明：(1)在服務時，遇到的困難、挑戰。(2)在服務時，所得到的收穫、成長。(3)服務對象的成效、機構回饋、建議等。\n\n(1)期中到期末這段時間來了一位新同學（長輩），因為她不像其他長輩有經驗，所以常常需要我的協助，如何在協助她的同時引導她自己完成是個困難的課題。\n\n(2)經歷了一個學期的磨練後，我已經能在大部分情況下與長輩用台語交流；蒙愛教會的游戴師母──牧師的妻子──在週五時會和大家一起畫畫，她有空時會向我傳述一些哲思使我獲益良多。\n\n活動寫真\n\n說明： 完成作品的長輩興奮地要我幫他跟他的畫合照"}],"todo":[{"id":"t2","grp":"風景","text":"2025/11/01（09:04–09:05）陰雨日月潭雲層 RAW（手機 Expert RAW 資料夾另有 105 份未修 DNG 原檔，可日後挑選重修）"},{"id":"t7","grp":"建築","text":"2025/11/26 向山黑白極簡建築與日出倒影、2025/01/30 高流夜景（Google 相簿）"},{"id":"t10","grp":"紀念","text":"學校 Drive「與我共用/攝影展」備份展場動線與回饋小卡（成果展海報與「簡廷豪」工作證已從手機補齊）"},{"id":"t13","grp":"待找","text":"2026/03 月底《食物攝影》整桌料理成片（確認未在 S23 本機；待查學校版相簿或攝影社 LINE 相簿）"},{"id":"t14","grp":"待找","text":"2026/12/19《阿虎・尋香・市集》今日現場活動照與海報張貼照（手機端尚未同步至電腦）"},{"id":"t15","grp":"紀念","text":"《散文－碼頭畔》雄中紫檀花文藝季散文佳作獎狀掃描（若還留有紙本可補入）"}],"timeline":[{"y":"2020.12–2021.01","t":"雄中百年校史採訪（食組）","d":"參與校友與校園飲食史整理（約 4,700 字）。"},{"y":"2021.08–09","t":"自學平面設計 × 第一份自介簡報","d":"修習《跳跳與小巴－解鎖平面設計》並完成高二國文課自介簡報；同月寫下《大腦簡史》閱讀心得。"},{"y":"2021.10–2022.02","t":"雄中青年社《悲劇》專題","d":"撰寫尼采《悲劇的誕生》與《伊底帕斯王》分析，並協辦馭墨三城高中聯合文學獎。"},{"y":"2022.09","t":"台灣文藝史看展","d":"開始留下大量台灣美術與文學史展板紀錄（臺灣文化協會、陳澄波、黃土水）。"},{"y":"2023.03","t":"《辣的啟示》 × 雄中紫檀花文藝季佳作","d":"寫下高雄紅油炒手麵散文；高中抒情散文《散文－碼頭畔》獲雄中紫檀花文藝季散文佳作。"},{"y":"2023.09–12","t":"來到埔里・暨大電機與嘻研社","d":"寫下《重遊日池》，拍下埔里晨霧與祈安三獻清醮夜街，以及《新紅樓夢》《都市沒有星星》等靈感札記。"},{"y":"2024.06","t":"愛河看展 × 現代藝術英文講稿 × 美麗新世界","d":"拍下約 30 張高雄愛河展覽紀錄；完成《How to Appreciate Modern Art?》英文講稿，與結合《銀翼殺手 2049》／AI 提示詞的《美麗新世界》心得。"},{"y":"2024.07","t":"Blogger《阿豪的藝術天地》整理與發布","d":"公開發布《論「人文社會學科」之用（上）》《打LOL讓我重新找回純真的快樂》，並在兩座網誌整理留存《聖誕節休戰》《散文－碼頭畔》《豔紅欲滴》等 10 篇完成度高的創作與書評。"},{"y":"2024.11","t":"濃霧草地 × 雙美術館看展","d":"拍下暨大濃霧草地（照片一）；北上造訪北師美術館與北美館《過於喧囂的孤獨》膠彩百年展。"},{"y":"2025.01","t":"《陳澄波密碼》小說評論","d":"大二期末報告，從雙主線結構與敘事節奏剖析小說，串起台灣美術巡禮。"},{"y":"2025.05–06","t":"日月潭藍調 × 高雄黑白旋轉階梯","d":"04:53 守候日月潭藍調，隔月在高雄拍下極簡高對比黑白旋轉階梯，個人風格逐漸成型。"},{"y":"2025.11–12","t":"追光高峰期：雲海、向山、奧萬大","d":"大量以 RAW 拍攝破曉雲海、向山建築人像（41 張收進最愛）、奧萬大風景；參加攝影社照片分享會。"},{"y":"2026.01","t":"花東獨旅｜兩天一夜 30.21 公里","d":"1/28–29 獨自走訪雲山水、花蓮港紅燈塔、七星潭、玉里、多良車站與臺東鐵花村，兩天合計走了 40,261 步（30.21 公里），留下 39 件照片、影片與里程紀錄。"},{"y":"2026.03–05","t":"食物攝影企劃 × 攝影社成果展 × WURI 感謝狀","d":"規劃《食物攝影》整套料理菜單；擔任《攝影師視角》暨大第一屆攝影社成果展工作人員（已收錄「簡廷豪」工作證與活動海報留念）；5/8 獲頒國立暨南國際大學 WURI 2026 Certificate of Appreciation。"},{"y":"2026.10–12","t":"《阿虎・尋香・市集》策展落地","d":"擔任電機四組長，帶領跨系團隊田調、企劃，並迭代 14 版主視覺海報，於 2026/12/19 在桃米村正式開張。"}],"notes":[{"id":"n_cam","cat":"photo","date":"2025.07","tag":"攝影技術 · 基礎小抄","title":"相機基本知識（光圈・快門・曝光・位置角度）","sum":"整理自 Notion：f 值與景深、快門凝結 vs 動態模糊、AE 曝光補償 ±EV，以及機位高低與角度。","tip":"原 Notion 頁面附有 Canon 教學示意圖，此處保留最精華的複習文字重點。","orig":"06_筆記與食譜｜Notion備份/01_攝影技術筆記/01_相機基本知識（光圈・快門・曝光・位置角度）.txt","body":"【相機基本知識複習小抄】\n來源：整理自 Notion《攝影》子頁面（2025-07-11；原頁面內含 Canon 等教學示意圖）\n\n────────────────────\n#1 光圈（Aperture）\n────────────────────\n・光圈控制著進入鏡頭的光量。\n・光圈越大（f 值越低），入光量越多，散景程度越濃（景深越淺）。\n・光圈越小（f 值越高），入光量越少，對焦範圍越大（景深越深）。\n・進入感應器的光線量可透過張開／收窄光圈控制。\n\n【概念一：景深】\n對焦範圍稱為「景深」。範圍較小＝淺景深（如 f/1.8）；範圍較大＝深景深（如 f/16）。\n\n【概念二：光圈與 f 值】\n標準 F 值由大至小：1.4、2、2.8、4、5.6、8、11、16、22（有時 32）——這些是 2 的平方根的次方；每開大一級，進光量加倍。\n\n────────────────────\n#2 快門速度（Shutter Speed）\n────────────────────\n・快門速度（即曝光時間）有助於在相片中「控制」主體動作，同時影響光量。\n・較快快門（如 1/2500 秒）：能「凝住」主體動作，縮短進光時間。\n・較慢快門（如 1/10 秒）：會因主體動作產生動態模糊效果。\n\n【概念一：動態模糊 vs 相機抖動】\n1. 動態模糊：主體動作比快門速度快時出現（只有移動的主體模糊）。\n2. 相機抖動：釋放快門時手震造成（整張相片都模糊）。\n→ 兩種情況皆可透過提高快門速度改善。\n\n────────────────────\n#3 曝光｜#4 曝光補償（Exposure & EV）\n────────────────────\n・「曝光」是由光圈和快門速度共同決定的影像亮度（拍攝瞬間攝入的光量）。\n・相機自動曝光（AE）計算出的亮度稱為「正確曝光」。\n・若不滿意 AE 結果，可使用曝光補償調整：\n  - 想讓畫面更昏暗 → 負值（−EV）\n  - 想讓畫面更明亮 → 正值（＋EV）\n\n────────────────────\n#14 位置與角度（Position & Angle）\n────────────────────\n・選擇角度前，要先決定位置。\n・位置（拿著相機的高度）：高位、視野水平位置、低位。\n・角度（相機面向主體的角度）：高角度、視野水平角度、低角度。"},{"id":"n_port","cat":"photo","date":"2026.01","tag":"攝影技術 · 人像檢核","title":"人像拍攝實戰檢核表","sum":"分割線避開頸部關節、留白與背景距離、順／側／逆光、平／俯／仰視與動作引導清單。","tip":"含 5 支 Notion 收藏的實戰教學影片連結。","orig":"06_筆記與食譜｜Notion備份/01_攝影技術筆記/02_人像拍攝實戰檢核表.txt","body":"【人像拍攝實戰檢核表】\n來源：整理自 Notion《攝影》主頁（2026-01-05 更新）\n\n【構圖與環境】\n・避免分割線切到頸部、關節\n・適度留白\n・背景乾淨不雜亂\n・拿捏人與背景的距離\n\n【光線與曝光】\n・調整曝光\n・辨識與運用：順光、側光、逆光\n\n【機位與角度】\n・平視\n・俯視（修飾頭部比例）\n・仰視（修飾下巴線條）\n\n【引導與細節檢查】\n・動作引導：清楚說明現在在幹嘛\n・注意臉部瑕疵\n・留意頭髮、下顎線、贅肉、紋路、拉長腿、顯瘦、左臉／右臉差異\n\n【參考影片】\n・https://www.youtube.com/watch?v=8nkDSsN-m1E\n・https://www.youtube.com/watch?v=z-NvFJ35Nf0\n・https://www.youtube.com/watch?v=41X7789Q2ig\n・https://www.youtube.com/watch?v=2ScYMtfed1w\n・https://youtu.be/Ysar4xWHdts"},{"id":"r_chicken","cat":"meal","date":"2025.10","tag":"中菜 · 主菜","title":"滷雞腿","sum":"帶皮煎金黃後入滷汁（醬油 200ml／水 700ml／糖 30g／蠔油／米酒），小火煮 20 分、關火泡 20 分。","tip":"","orig":"06_筆記與食譜｜Notion備份/02_廚藝食譜與茶藝/01_滷雞腿.txt","body":"【滷雞腿｜中菜】\n來源：Notion《廚藝 / 中菜》（2025-10-20 更新）\n\n【食材】\n・雞腿\n・滷材：蔥兩支、薑一段、蒜頭八顆\n・滷汁：醬油 200ml、米酒 20g、蠔油一匙、糖 30g、水 700ml\n\n【步驟】\n1. 將帶皮雞腿煎至金黃後起鍋備用\n2. 倒入滷汁，煮滾再把雞腿放進去\n3. 小火煮 20 分鐘\n4. 關火泡 20 分鐘\n\n【參考連結】\n・https://www.mitdub.com/zh-TW/blogs/recipe/157586\n・https://www.jamestaste.com/blogs/%E5%A7%86%E5%A3%AB%E6%B5%81%E7%B0%A1%E5%96%AE%E5%81%9A/145123\n・https://hk.lkk.com/zh-hk/recipes/braised-chicken-legs-with-oyster-sauce"},{"id":"r_udon","cat":"meal","date":"2025.04","tag":"日料 · 主食","title":"豬肉泡菜炒烏龍","sum":"香菇水 150cc＋醬油／清酒各 2 小匙＋味淋 1 小匙＋碎柴魚；豬油爆香後燜烏龍 2～3 分大火收汁。","tip":"","orig":"06_筆記與食譜｜Notion備份/02_廚藝食譜與茶藝/02_豬肉泡菜炒烏龍.txt","body":"【豬肉泡菜炒烏龍｜日料】\n來源：Notion《廚藝 / 日料》（2025-04-15 更新）\n\n【食材】\n・烏龍麵 1 包\n・洋蔥 1/4 顆\n・青蔥 2～3 根\n・乾香菇 3 朵\n・豬梅花 80g\n・韓國泡菜\n・醬汁：香菇水 150cc、醬油 2 小匙、清酒 2 小匙、味淋 1 小匙、少許柴魚片（揉碎）\n\n【步驟】\n1. 洋蔥切片\n2. 蔥白斜切成片、蔥綠直切成段\n3. 乾香菇清洗後泡水\n4. 將乾香菇取出，擠出剩餘水分\n5. 香菇切片\n6. 調製醬汁\n7. 開中火，豬肉片乾煎，煎至金黃後取出\n8. 放入洋蔥、蔥白、香菇，利用豬油爆炒\n9. 倒入泡菜、倒入醬汁、豬肉放回\n10. 放入烏龍麵（毋需解凍）\n11. 蓋上鍋蓋，以中小火煮 2～3 分鐘\n12. 放入蔥綠，轉至大火收汁\n\n【參考影片】\n・MASA：https://www.youtube.com/watch?v=AIylpYvMujs"},{"id":"r_steak","cat":"meal","date":"2025.10","tag":"西餐 · 冷煎法","title":"牛排（冷煎法）","sum":"退冰擦乾、若先撒鹽需提早 45 分鐘；不沾鍋開大火每 2 分鐘翻面，起鍋靜置 5 分鐘。","tip":"","orig":"06_筆記與食譜｜Notion備份/02_廚藝食譜與茶藝/03_牛排（冷煎法）.txt","body":"【牛排（冷煎法）｜西餐】\n來源：Notion《廚藝 / 西餐》（2025-10-12 更新）\n\n【食材】\n・牛排\n・胡椒\n・食鹽\n\n【廚具】\n・不沾鍋\n・矽膠鍋鏟\n\n【步驟】\n1. 將牛排回至室溫；若是冷凍牛排，先放在冷藏退冰\n2. 將牛排擦乾，撒上胡椒；若要先撒鹽巴，需在 45 分鐘前撒上\n3. 將牛排放上鍋子，開大火，每兩分鐘翻面一次，直至煎至想要的熟度\n4. 取出牛排靜置五分鐘\n\n【參考影片】\n・火星主廚的回歸之旅：https://www.youtube.com/watch?v=KLvdGABXg5A&t=896s\n・America's Test Kitchen：https://www.youtube.com/watch?v=uJcO1W_TD74"},{"id":"r_egg","cat":"meal","date":"2025.02","tag":"日料 · 小菜","title":"溏心蛋","sum":"蛋 6 顆煮 6～7 分鐘冰鎮；滷汁醬油 80cc／味淋 80cc／清酒 50cc／水 100cc，煮沸放冷冷藏半天。","tip":"","orig":"06_筆記與食譜｜Notion備份/02_廚藝食譜與茶藝/04_溏心蛋.txt","body":"【溏心蛋｜日料】\n來源：Notion《廚藝 / 日料》（2025-02-11 更新）\n\n【食材】\n・蛋 6 顆\n・醬油 Soy sauce：80cc\n・味淋 Mirin：80cc\n・清酒 Sake：50cc\n・水 Water：100cc\n\n【步驟】\n1. 將雞蛋從冰箱取出靜置\n2. 將水煮滾加鹽，接著轉小火，放入雞蛋煮 6～7 分鐘\n3. 小心取出雞蛋，放入冰水冰鎮\n4. 將滷汁煮沸滅菌\n5. 將滷汁倒入容器放冷\n6. 雞蛋剝殼放入滷汁，冷藏半天"},{"id":"r_congee","cat":"meal","date":"2025.04","tag":"中菜 · 主食","title":"海鮮粥","sum":"透抽、蛤仔、鯛魚片、蝦子＋蔥薑蒜與芹菜珠，白胡椒／香油／米酒／雞湯塊調味。","tip":"","orig":"06_筆記與食譜｜Notion備份/02_廚藝食譜與茶藝/05_海鮮粥.txt","body":"【海鮮粥｜中菜】\n來源：Notion《廚藝 / 中菜》（2025-04-15 更新）\n\n【食材】\n・蔥一把、芹菜珠、透抽、蛤仔、鯛魚片、蝦子、薑絲、蒜末\n\n【調料】\n・鹽、白胡椒、香油、米酒、雞湯塊\n\n【參考影片】\n・https://www.youtube.com/watch?v=KLKthBKWYes\n・Wecook123 料理123：https://www.youtube.com/watch?v=1kZQA7v2pKc\n・簡單哥：https://www.youtube.com/watch?v=PijuX9YT710&t=144s"},{"id":"r_shin","cat":"meal","date":"2025.04","tag":"韓式 · 快煮","title":"經典辛拉麵","sum":"水 350c.c. 煮至半熟，中央打蛋、周圍鋪起司片與蔥花，加蓋將蛋白燜熟。","tip":"","orig":"06_筆記與食譜｜Notion備份/02_廚藝食譜與茶藝/06_經典辛拉麵.txt","body":"【經典辛拉麵｜韓式】\n來源：Notion《廚藝 / 韓式》（2025-04-24 更新）\n\n【食材】\n・辛拉麵 1 包\n・雞蛋 1 顆\n・起司 1 片\n・蔥花 適量\n・水 350c.c.\n・平底鍋\n\n【步驟】\n1. 加入 350c.c. 水，煮滾後放入麵條\n2. 依照個人口味加入調味粉\n3. 將麵條煮至半熟，中央打上一個蛋，周圍放上起司片和蔥花\n4. 蓋上鍋蓋將蛋白燜熟即可\n\n【參考連結】\n・https://food.ltn.com.tw/article/10727"},{"id":"r_noodle","cat":"meal","date":"2025.07","tag":"中菜 · 基礎","title":"陽春麵與微波娃娃菜","sum":"陽春麵湯底五樣（醬油、鹽、味精、胡椒、豬油）與「三開餃子二開麵」；娃娃菜半杯水微波 5 分鐘。","tip":"","orig":"06_筆記與食譜｜Notion備份/02_廚藝食譜與茶藝/07_陽春麵與微波娃娃菜.txt","body":"【陽春麵｜中菜】\n來源：Notion《廚藝 / 中菜》（2025-07-11 更新）\n\n【湯底五樣】\n1. 醬油\n2. 鹽\n3. 味精\n4. 胡椒\n5. 豬油\n\n口訣：三開餃子二開麵\n\n────────────────────\n【微波娃娃菜｜小菜】\n半杯水、三匙鹽、微波五分鐘"},{"id":"r_breast","cat":"meal","date":"2025.04","tag":"西餐 · 比例","title":"水煮雞胸","sum":"鹽 5%、糖 2% 醃漬至少 30 分鐘，煮 10 分鐘。","tip":"","orig":"06_筆記與食譜｜Notion備份/02_廚藝食譜與茶藝/08_水煮雞胸.txt","body":"【水煮雞胸｜西餐】\n來源：Notion《廚藝 / 西餐》（2025-04-06 更新）\n\n・滷／鹽水比例：鹽 5%、糖 2%\n・醃漬至少 30 分鐘\n・煮 10 分鐘"},{"id":"r_tea","cat":"drink","date":"2025.04","tag":"飲品 · 茶藝筆記","title":"茶藝《蘊韻，運韻》與六大茶系","sum":"紅茶六道製程、日月潭台茶 8／18／21 號風味、世界三大紅茶，以及發酵度分類表。","tip":"","orig":"06_筆記與食譜｜Notion備份/02_廚藝食譜與茶藝/09_茶藝《蘊韻，運韻》與六大茶系.txt","body":"【茶藝《蘊韻，運韻》｜飲品】\n來源：Notion《廚藝 / 飲品》（2025-04-24 更新）\n\n# 紅茶\n\n【紅茶製程】\n採摘 → 萎凋 → 揉捻 → 發酵 → 乾燥 → 分級\n\n【日月潭紅茶茶種】\n1. 台茶 8 號（阿薩姆）：焦糖麥芽香\n2. 台茶 18 號（紅玉）：薄荷桂花香\n3. 台茶 21 號（紅韻）：蜂蜜柚子香\n\n【世界三大紅茶】\n・祁門紅茶（功夫茶）：酒香和果香\n・錫蘭烏巴紅茶：樹、草、苔的清香\n・大吉嶺紅茶：麝香葡萄、香檳、草綠風韻\n\n────────────────────\n# 六大茶系（品種、產區、製程）\n\n・不發酵茶（0–10%）：綠茶、黃茶\n・半發酵茶（10–90%）：白茶、青茶（烏龍）\n・全發酵茶（90–100%）：紅茶\n・後發酵茶：普洱"},{"id":"r_milktea","cat":"drink","date":"2025.04","tag":"飲品 · 比例","title":"鍋煮奶茶","sum":"茶：水＝1g：50ml、奶：水＝1：1；水 250ml 煮茶 30～60 秒，加牛乳 250ml 溫熱勿沸、冰糖 4 匙。","tip":"","orig":"06_筆記與食譜｜Notion備份/02_廚藝食譜與茶藝/10_鍋煮奶茶.txt","body":"【鍋煮奶茶｜飲品】\n來源：Notion《廚藝 / 飲品》（2025-04-24 更新）\n\n【黃金比例】\n・茶：水 ＝ 1g：50ml\n・奶：水 ＝ 1：1\n\n【食材】\n・水 250ml\n・阿薩姆茶包 × 1\n・高大牧場牛乳 250ml\n・冰糖 4 匙\n\n【步驟】\n1. 將水煮滾，轉至小火\n2. 放入茶葉煮 30～60 秒\n3. 倒入牛奶煮至溫熱，切勿煮至沸騰\n4. 加入冰糖 4 匙\n5. 過濾茶渣\n\n【參考連結】\n・琅茶 Wolf Tea：https://wolftea.com/%E9%8D%8B%E7%85%AE%E5%A5%B6%E8%8C%B6%E4%BD%9C%E6%B3%95/"},{"id":"r_fruit","cat":"drink","date":"2025.02","tag":"飲品 · 特調","title":"水果茶","sum":"小葉種紅茶／綠茶＋鳳梨果醬＋百香果為基底，選搭蘋果與香橙增香。","tip":"","orig":"06_筆記與食譜｜Notion備份/02_廚藝食譜與茶藝/11_水果茶.txt","body":"【水果茶｜飲品】\n來源：Notion《廚藝 / 飲品》（2025-02-11 更新）\n\n【基底】\n・小葉種紅茶、綠茶\n・鳳梨果醬\n・百香果\n\n【選搭（裝飾、增添口感與香氣）】\n・蘋果\n・香橙\n\n【其他】\n・冰塊"},{"id":"r_sicilian","cat":"drink","date":"2025.09","tag":"飲品 · 咖啡","title":"西西里咖啡（附四六法）","sum":"檸檬 1 顆汁＋水 120ml＋濃縮 1 份＋砂糖或蜂蜜＋冰塊；另附世界冠軍四六法手沖參考。","tip":"","orig":"06_筆記與食譜｜Notion備份/02_廚藝食譜與茶藝/12_西西里咖啡.txt","body":"【西西里咖啡｜飲品・咖啡】\n來源：Notion《廚藝 / 飲品 / 咖啡》（2025-09-07 更新）\n\n【食材】\n・一顆檸檬的檸檬汁\n・水 120ml\n・一份濃縮咖啡\n・砂糖或蜂蜜\n・冰塊\n\n【同頁手沖參考：四六法】\n・Tetsu Kasuya（World Brewers Cup Champion）：https://www.youtube.com/watch?v=gC8K40kZ_6E&t=55s"},{"id":"r_pudding","cat":"dessert","date":"2026.03","tag":"甜點 · 黃金比例","title":"蒸布丁","sum":"砂糖 60g、牛奶：鮮奶油＝400g：100g（勿煮沸）、全蛋：蛋黃＝2：2、過篩。","tip":"2026/03/21 整理，正好就在 3/23《食物攝影》採買清單前兩天！","orig":"06_筆記與食譜｜Notion備份/02_廚藝食譜與茶藝/13_蒸布丁.txt","body":"【蒸布丁｜甜點】\n來源：Notion《廚藝 / 甜點》（2026-03-21 更新，正好是 3/23《食物攝影》採買清單前兩天）\n\n【配方比例】\n・砂糖：60g\n・牛奶：鮮奶油 ＝ 400g：100g（加熱不要煮沸）\n・全蛋：蛋黃 ＝ 2：2\n・過篩"},{"id":"r_redbean","cat":"dessert","date":"2026.01","tag":"甜點 · 中式","title":"紅豆沙","sum":"凍紅豆 200g 加鹽煮 1 小時，撈出部分磨泥，再放二砂 40g＋冰糖 45g 續煮 10 分鐘。","tip":"","orig":"06_筆記與食譜｜Notion備份/02_廚藝食譜與茶藝/14_紅豆沙.txt","body":"【紅豆沙｜甜點】\n來源：Notion《廚藝 / 甜點》（2026-01-06 更新）\n\n【食材】\n・紅豆 200g\n・二砂 40g\n・冰糖 45g\n・一匙鹽\n\n【步驟】\n1. 將凍紅豆放入滾水中\n2. 加鹽煮一個鐘頭\n3. 撈出一些紅豆磨成泥\n4. 放入雙糖續煮十分鐘\n\n【參考影片】\n・https://www.youtube.com/watch?v=FRtrxziOuRY\n・https://www.youtube.com/watch?v=ZcpHREc7R8w\n・https://www.youtube.com/watch?v=lwjDnQR7x0w"},{"id":"r_kitchen","cat":"dessert","date":"2026.08","tag":"總覽 · 裝備與待補","title":"我的廚房、料理科學與待補食譜","sum":"鍋具裝備清單、糖色／美拉德／擺盤科學影片，並彙整 Notion 裡尚未填完的項目（炒飯、奶酪、普洱奶茶等）。","tip":"《食物攝影》1,833 元完整菜單與採買清單已存於第三章「創作與札記」與 04_其他紀念與生活企劃/。","orig":"06_筆記與食譜｜Notion備份/02_廚藝食譜與茶藝/15_我的廚房與待補食譜清單.txt","body":"【我的廚房裝備、料理科學與待補食譜】\n來源：Notion《廚藝》主頁及各分類（2026-08-17 更新）\n\n【我的廚房】\n・鍋具：陶瓷不沾鍋、生鐵炒鍋、鑄鐵平底鍋、雪平鍋\n・其他：刀、砧板、blender\n・炸油備忘：芥花油\n\n【料理科學與擺盤參考影片】\n・为什么画画和摆盘不一样：https://www.youtube.com/watch?v=PeCoV14wLM8&t=26s\n・水煮鸡胸肉：https://www.youtube.com/watch?v=AFE1utJAOGY\n・硬核烹饪指南 07（糖色與焦糖化）：https://www.youtube.com/watch?v=KypiEd8a8Bo\n・硬核烹饪指南 02（美拉德反應、魚的烹調溫度與用鹽）：https://www.youtube.com/watch?v=fMDZzUIo1SU\n・微波參考（America's Test Kitchen）：https://www.youtube.com/watch?v=dJrdXRZ3PUE\n・飲品參考：https://www.youtube.com/watch?v=IwLATZxV9Eg\n・咖啡食譜：https://www.nescafe.com/tw/recipes\n・甜點參考：https://www.youtube.com/watch?v=sutv3IU9wYg ｜ https://www.youtube.com/watch?v=vpRV_Pvlczw\n\n【Notion 裡尚未寫完／僅存連結的項目】\n・中菜：炒飯、炒麵（僅標題）\n・日料：奶油鮭魚炊飯（僅標題；採買清單可見《食物攝影》1,833 元菜單）\n・西餐：沙拉（僅寫「油醋醬」）\n・飲品：普洱奶茶（空白頁）、熱巧克力（僅 Gemini 連結）\n・甜點：奶酪（空白頁）、雙層抹茶起士蛋糕（僅 YouTube 連結：https://youtube.com/watch?v=50S7hy4PKVw）\n\n【關聯企劃】\n・《食物攝影》菜單與採買清單（總計 1,833 元）已另存於「04_其他紀念與生活企劃/食物攝影_菜單與採買清單（雲端備份）.txt」，亦顯示於 index.html 第三章。"}]}</script>
+<script>
+const DATA = JSON.parse(document.getElementById('archive-data').textContent);
+const enc = p => './' + p.split('/').map(encodeURIComponent).join('/');
+document.getElementById('btnMarketPdf').href = enc('02_策展與平面設計｜阿虎市集與學習/01_阿虎尋香市集_主視覺演進/阿虎．尋香．市集.pdf');
+document.getElementById('btnPrintPdf').href = enc('02_策展與平面設計｜阿虎市集與學習/01_阿虎尋香市集_主視覺演進/阿虎尋香市集_印刷檔.pdf');
+document.getElementById('btnPlanPdf').href = enc('02_策展與平面設計｜阿虎市集與學習/02_阿虎尋香市集_企劃與田調/計劃書.pdf');
+
+// Theme toggle (paper / darkroom)
+const themeBtn = document.getElementById('themeBtn');
+function applyTheme(t) {
+  document.documentElement.dataset.theme = t;
+  themeBtn.textContent = t === 'dark' ? '切換紙本模式' : '切換暗房模式';
+  try { localStorage.setItem('album_theme', t); } catch {}
+}
+try { applyTheme(localStorage.getItem('album_theme') || 'light'); } catch { applyTheme('light'); }
+themeBtn.onclick = () => applyTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
+
+// Lightbox
+let lbList = [], lbIdx = 0;
+const lb = document.getElementById('lightbox');
+function openLightbox(list, idx) {
+  lbList = list; lbIdx = idx; renderLb(); lb.classList.add('open'); document.body.style.overflow = 'hidden';
+}
+function closeLb() { lb.classList.remove('open'); document.body.style.overflow = ''; }
+function renderLb() {
+  const it = lbList[lbIdx];
+  document.getElementById('lbImg').src = it.thumb;
+  document.getElementById('lbTitle').textContent = it.title + (it.date ? `  ·  ${it.date}` : '');
+  document.getElementById('lbNote').textContent = it.note || it.desc || '';
+  document.getElementById('lbOrig').href = enc(it.orig);
+  document.getElementById('lbCount').textContent = `${lbIdx + 1} / ${lbList.length}`;
+  document.getElementById('lbPrev').style.display = lbList.length > 1 ? '' : 'none';
+  document.getElementById('lbNext').style.display = lbList.length > 1 ? '' : 'none';
+}
+document.getElementById('lbClose').onclick = closeLb;
+document.getElementById('lbPrev').onclick = () => { lbIdx = (lbIdx - 1 + lbList.length) % lbList.length; renderLb(); };
+document.getElementById('lbNext').onclick = () => { lbIdx = (lbIdx + 1) % lbList.length; renderLb(); };
+lb.addEventListener('click', e => { if (e.target === lb) closeLb(); });
+
+// Photography Grid
+const photoGrid = document.getElementById('photoGrid');
+const badgeHtml = b => `<span class="badge${(b === '精選' || b === '最愛') ? ' gold' : ''}">${b}</span>`;
+function renderPhotos(cat) {
+  const list = cat === 'all' ? DATA.photos : (cat === 'pick' ? DATA.photos.filter(p => p.pick) : DATA.photos.filter(p => p.cat === cat));
+  photoGrid.innerHTML = '';
+  list.forEach((p, i) => {
+    const el = document.createElement('article');
+    let cls = 'photo-card' + (p.pick ? ' is-pick' : '');
+    if (cat === 'all') {
+      if (p.cols === 3) cls += ' c-3';
+      else if (p.cols === 4) cls += ' c-4';
+      else if (p.cols === 6) cls += ' c-6';
+    } else if (cat === 'pick') {
+      if (p.cols === 6) cls += ' c-6';
+    } else if (list.length === 1) {
+      cls += ' c-3';
+    }
+    el.className = cls;
+    el.innerHTML = `
+      <div class="photo-frame"><img src="${p.thumb}" alt="${p.title}" loading="lazy"></div>
+      <div class="photo-meta">
+        <div class="meta-top">
+          <span class="date">${p.date} · ${p.loc}</span>
+          <div class="badges">${p.badges.map(badgeHtml).join('')}</div>
+        </div>
+        <h3 class="photo-title">${p.title}</h3>
+        <p class="photo-note">${p.note}</p>
+      </div>`;
+    el.onclick = () => openLightbox(list, i);
+    photoGrid.appendChild(el);
+  });
+}
+renderPhotos('all');
+document.getElementById('photoFilters').addEventListener('click', e => {
+  if (!e.target.matches('.pill')) return;
+  document.querySelectorAll('#photoFilters .pill').forEach(b => b.classList.remove('active'));
+  e.target.classList.add('active');
+  renderPhotos(e.target.dataset.cat);
+});
+document.querySelectorAll('[data-open-photo]').forEach(el => {
+  el.onclick = () => {
+    const idx = DATA.photos.findIndex(p => p.id === el.dataset.openPhoto);
+    if (idx >= 0) openLightbox(DATA.photos, idx);
+  };
+});
+
+// Todo checklist (localStorage)
+let todoDone = {};
+try { todoDone = JSON.parse(localStorage.getItem('album_todo') || '{}'); } catch {}
+const todoGrid = document.getElementById('todoGrid');
+function renderTodo() {
+  todoGrid.innerHTML = '';
+  let cnt = 0;
+  DATA.todo.forEach(t => {
+    const checked = !!todoDone[t.id];
+    if (checked) cnt++;
+    const label = document.createElement('label');
+    label.className = 'todo-item' + (checked ? ' done' : '');
+    label.innerHTML = `<input type="checkbox" ${checked ? 'checked' : ''}><span class="todo-grp">${t.grp}</span><span>${t.text}</span>`;
+    label.querySelector('input').onchange = ev => {
+      todoDone[t.id] = ev.target.checked;
+      try { localStorage.setItem('album_todo', JSON.stringify(todoDone)); } catch {}
+      renderTodo();
+    };
+    todoGrid.appendChild(label);
+  });
+  document.getElementById('todoProgress').textContent = `${cnt} / ${DATA.todo.length} 已補入`;
+}
+renderTodo();
+
+// Hualien-Taitung solo trip
+const hdContainer = document.getElementById('hdContainer');
+function renderHuadong(dayFilter) {
+  hdContainer.innerHTML = '';
+  if (dayFilter === 'pick') {
+    const picks = [];
+    DATA.huadong.forEach(d => d.main.forEach(p => { if (p.badges && p.badges.includes('精選')) picks.push(p); }));
+    const grid = document.createElement('div');
+    grid.className = 'photo-grid';
+    picks.forEach((p, i) => {
+      const el = document.createElement('article');
+      el.className = 'photo-card is-pick';
+      el.innerHTML = `
+        <div class="photo-frame"><img src="${p.thumb}" alt="${p.title}" loading="lazy"></div>
+        <div class="photo-meta">
+          <div class="meta-top">
+            <span class="date">${p.date} · ${p.loc}</span>
+            <div class="badges">${p.badges.map(badgeHtml).join('')}</div>
+          </div>
+          <h3 class="photo-title">${p.title}</h3>
+          <p class="photo-note">${p.note}</p>
+        </div>`;
+      el.onclick = () => openLightbox(picks, i);
+      grid.appendChild(el);
+    });
+    hdContainer.appendChild(grid);
+    return;
+  }
+  const days = dayFilter === 'all' ? DATA.huadong : DATA.huadong.filter(d => d.id === dayFilter);
+  days.forEach(d => {
+    const lbItems = [...d.main, ...d.moments, d.stepPhoto];
+    const wrap = document.createElement('div');
+    wrap.className = 'hd-day';
+
+    const head = document.createElement('div');
+    head.className = 'hd-day-head';
+    head.innerHTML = `
+      <div>
+        <h3 class="hd-day-title">${d.title}</h3>
+        <p class="hd-day-route">${d.route}</p>
+      </div>
+      <div class="hd-day-meta">
+        <span class="date">${d.steps}</span>
+        <button class="theme-btn" type="button">看步數截圖</button>
+      </div>`;
+    head.querySelector('button').onclick = () => openLightbox(lbItems, lbItems.length - 1);
+    wrap.appendChild(head);
+
+    const grid = document.createElement('div');
+    grid.className = 'photo-grid';
+    d.main.forEach((p, i) => {
+      const el = document.createElement('article');
+      const isPick = p.badges && p.badges.includes('精選');
+      let cls = 'photo-card' + (isPick ? ' is-pick' : '');
+      if (p.cols === 3) cls += ' c-3';
+      else if (p.cols === 4) cls += ' c-4';
+      else if (p.cols === 6) cls += ' c-6';
+      el.className = cls;
+      el.innerHTML = `
+        <div class="photo-frame"><img src="${p.thumb}" alt="${p.title}" loading="lazy"></div>
+        <div class="photo-meta">
+          <div class="meta-top">
+            <span class="date">${p.date} · ${p.loc}</span>
+            <div class="badges">${p.badges.map(badgeHtml).join('')}</div>
+          </div>
+          <h3 class="photo-title">${p.title}</h3>
+          <p class="photo-note">${p.note}</p>
+        </div>`;
+      el.onclick = () => openLightbox(lbItems, i);
+      grid.appendChild(el);
+    });
+    wrap.appendChild(grid);
+
+    if (d.moments.length) {
+      const lbl = document.createElement('div');
+      lbl.className = 'hd-sub-label';
+      lbl.textContent = 'Field Notes · 途中切片（點圖開燈箱）';
+      wrap.appendChild(lbl);
+
+      const strip = document.createElement('div');
+      strip.className = 'hd-strip s' + d.stripCols;
+      d.moments.forEach((m, j) => {
+        const card = document.createElement('div');
+        card.className = 'hd-mini';
+        card.innerHTML = `<img src="${m.thumb}" alt="${m.title}" loading="lazy"><div class="hd-mini-cap"><span>${m.date}</span>${m.title}</div>`;
+        card.onclick = () => openLightbox(lbItems, d.main.length + j);
+        strip.appendChild(card);
+      });
+      wrap.appendChild(strip);
+    }
+
+    if (d.videos && d.videos.length) {
+      const vrow = document.createElement('div');
+      vrow.className = 'hd-videos';
+      d.videos.forEach(v => {
+        const a = document.createElement('a');
+        a.className = 'btn';
+        a.target = '_blank';
+        a.href = enc(v.orig);
+        a.textContent = v.label;
+        vrow.appendChild(a);
+      });
+      wrap.appendChild(vrow);
+    }
+
+    hdContainer.appendChild(wrap);
+  });
+}
+renderHuadong('all');
+document.getElementById('hdFilters').addEventListener('click', e => {
+  if (!e.target.matches('.pill')) return;
+  document.querySelectorAll('#hdFilters .pill').forEach(b => b.classList.remove('active'));
+  e.target.classList.add('active');
+  renderHuadong(e.target.dataset.day);
+});
+document.getElementById('hdItinBtn').onclick = () => openReader({
+  date: '2026.01.28–29',
+  tag: '行程規劃 · 雲端備份',
+  title: '花東兩天一夜 行程表',
+  why: '',
+  tip: '對應此次獨旅的原始 Google 文件行程表，確認了 Day 1 晚餐為「流流社原住民風味餐廳」、住宿為「美崙」、Day 2 午餐為「玉里橋頭臭豆腐」。',
+  body: DATA.hdItinerary,
+  orig: '05_花東獨旅｜2026-01/花東兩天一夜_行程表（雲端備份）.txt'
+});
+
+// Poster evolution
+let evoIdx = DATA.posters.length - 1;
+const evoStrip = document.getElementById('evoStrip');
+const evoRange = document.getElementById('evoRange');
+DATA.posters.forEach((p, i) => {
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'evo-thumb'; b.title = p.title;
+  b.innerHTML = `<img src="${p.thumb}" alt="${p.label}" loading="lazy"><span>${p.label}</span>`;
+  b.onclick = () => setEvo(i);
+  evoStrip.appendChild(b);
+});
+function setEvo(i) {
+  evoIdx = Math.max(0, Math.min(DATA.posters.length - 1, i));
+  const p = DATA.posters[evoIdx];
+  document.getElementById('evoImg').src = p.thumb;
+  document.getElementById('evoKicker').textContent = `${String(evoIdx+1).padStart(2,'0')} / ${DATA.posters.length} · ${p.label} · ${p.date}`;
+  document.getElementById('evoTitle').textContent = p.title;
+  document.getElementById('evoDesc').textContent = p.desc;
+  document.getElementById('evoOrig').href = enc(p.orig);
+  evoRange.value = evoIdx;
+  evoStrip.querySelectorAll('.evo-thumb').forEach((el, k) => el.classList.toggle('active', k === evoIdx));
+}
+setEvo(DATA.posters.length - 1);
+evoRange.oninput = e => setEvo(Number(e.target.value));
+document.getElementById('evoPrev').onclick = () => setEvo(evoIdx - 1);
+document.getElementById('evoNext').onclick = () => setEvo(evoIdx + 1);
+document.getElementById('evoStage').onclick = () => openLightbox(DATA.posters, evoIdx);
+
+const others = [
+  { title:'印象．暨大（AI 生成）', date:'2024.10', note:'左下角有 Adobe Firefly 浮水印，屬於 AI 風格化圖像（非攝影作品）。', thumb:'_thumbnails/other_firefly.jpg', orig:'02_策展與平面設計｜阿虎市集與學習/04_其他練習與AI圖像/印象．暨大－簡廷豪（Adobe_Firefly_AI）.jpg' },
+  { title:'恭喜發財賀卡', date:'練習', note:'Canva 製作的簡易賀卡（右上角有「猴」字）。', thumb:'_thumbnails/other_cny.jpg', orig:'02_策展與平面設計｜阿虎市集與學習/04_其他練習與AI圖像/恭喜發財.png' },
+  { title:'rose grew 單字圖', date:'練習', note:'電影劇照搭配英文單字的練習圖。', thumb:'_thumbnails/other_rose.jpg', orig:'02_策展與平面設計｜阿虎市集與學習/04_其他練習與AI圖像/rose_grew.png' },
+  { title:'攝影社成果展工作證（簡廷豪）', date:'2026.04.30', isDoc:true, note:'柯達底片造型工作人員名牌，正面印有「攝影師視角／簡廷豪／工作人員」（從 S23 手機補回）。', thumb:'_thumbnails/mem_20260430_badge.jpg', orig:'04_其他紀念與生活企劃/2026-04-30_暨大第一屆攝影社成果展工作證_簡廷豪.jpg' },
+  { title:'WURI 2026 感謝狀（Jian Ting-Hao）', date:'2026.05.08', isDoc:true, note:'國立暨南國際大學頒發之 WURI 2026 Certificate of Appreciation，具名 Jian Ting-Hao（從 S23 手機補回）。', thumb:'_thumbnails/mem_20260508_wuri.jpg', orig:'04_其他紀念與生活企劃/2026-05-08_WURI_2026_感謝狀_Jian_Ting-Hao.jpg' },
+  { title:'《攝影師視角》成果展海報（活動留念）', date:'2026.03', isDoc:true, note:'暨大第一屆攝影社成果展官方海報，僅作籌備活動紀錄留念（非個人平面設計作品）。', thumb:'_thumbnails/mem_202603_exhibit_poster.jpg', orig:'04_其他紀念與生活企劃/2026-03_攝影師視角_暨大攝影社成果展海報.png' }
+];
+const otherGrid = document.getElementById('otherGrid');
+others.forEach((o, i) => {
+  const d = document.createElement('div');
+  d.className = 'mini-item' + (o.isDoc ? ' is-doc' : '');
+  d.innerHTML = `<img src="${o.thumb}" alt="${o.title}" loading="lazy"><div class="mini-cap">${o.title}</div>`;
+  d.onclick = () => openLightbox(others, i);
+  otherGrid.appendChild(d);
+});
+
+// Essays & Reader
+const essayGrid = document.getElementById('essayGrid');
+function renderEssays(cat) {
+  const list = cat === 'all' ? DATA.essays : (cat === 'pick' ? DATA.essays.filter(x => x.pick) : DATA.essays.filter(x => x.cat === cat));
+  essayGrid.innerHTML = '';
+  list.forEach(e => {
+    const el = document.createElement('article');
+    el.className = 'essay-card' + (e.pick ? ' is-pick' : '');
+    const top = e.cover
+      ? `<div class="essay-cover"><img src="${e.cover}" alt="${e.title}" loading="lazy"></div>`
+      : `<div class="essay-typo"><span class="date">${e.date}</span><div class="quote">${e.excerpt}</div><span class="date">${e.pick ? '★ PICK' : 'TEXT'}</span></div>`;
+    const pickBadge = e.pick ? `<div class="pick-badge">★ ${e.pickLabel || '推薦複習'}</div>` : '';
+    const whyHtml = e.why ? `<div class="pick-why">${e.why}</div>` : '';
+    el.innerHTML = `
+      ${top}
+      <div class="essay-body">
+        ${pickBadge}
+        <div class="essay-tag${e.priv ? ' priv' : ''}">${e.tag}</div>
+        <h3 class="essay-title">${e.title}</h3>
+        <p class="essay-excerpt">${e.excerpt}</p>
+        ${whyHtml}
+        <div class="essay-actions">
+          <button class="link-btn" type="button">翻頁閱讀</button>
+          <a class="link-muted" href="${enc(e.orig)}" target="_blank">開啟原檔 ↗</a>
+        </div>
+      </div>`;
+    el.querySelector('.link-btn').onclick = () => openReader(e);
+    el.firstElementChild.onclick = () => openReader(e);
+    essayGrid.appendChild(el);
+  });
+}
+renderEssays('all');
+document.getElementById('essayFilters').addEventListener('click', e => {
+  if (!e.target.matches('.pill')) return;
+  document.querySelectorAll('#essayFilters .pill').forEach(b => b.classList.remove('active'));
+  e.target.classList.add('active');
+  renderEssays(e.target.dataset.cat);
+});
+
+const readerBg = document.getElementById('readerBg');
+const rText = document.getElementById('rText');
+let rSize = 16;
+function openReader(e) {
+  document.getElementById('rMeta').textContent = `${e.date} · ${e.tag}`;
+  document.getElementById('rTitle').textContent = (e.pick ? '★ ' : '') + e.title;
+  const why = document.getElementById('rWhy');
+  if (e.why) { why.textContent = '★ 推薦複習理由：' + e.why; why.style.display = ''; } else { why.style.display = 'none'; }
+  const tip = document.getElementById('rTip');
+  if (e.tip) { tip.textContent = e.tip; tip.style.display = ''; } else { tip.style.display = 'none'; }
+  rText.textContent = e.body;
+  rText.style.fontSize = rSize + 'px';
+  document.getElementById('rOrig').href = enc(e.orig);
+  readerBg.classList.add('open'); readerBg.scrollTop = 0; document.body.style.overflow = 'hidden';
+}
+function closeReader() { readerBg.classList.remove('open'); document.body.style.overflow = ''; }
+document.getElementById('rClose').onclick = closeReader;
+document.getElementById('rClose2').onclick = closeReader;
+readerBg.addEventListener('click', e => { if (e.target === readerBg) closeReader(); });
+document.getElementById('rSmall').onclick = () => { rSize = Math.max(13, rSize - 1); rText.style.fontSize = rSize + 'px'; };
+document.getElementById('rBig').onclick = () => { rSize = Math.min(22, rSize + 1); rText.style.fontSize = rSize + 'px'; };
+
+// Notes & Recipes (Notion)
+const noteGrid = document.getElementById('noteGrid');
+function renderNotes(cat) {
+  const list = cat === 'all' ? DATA.notes : DATA.notes.filter(n => n.cat === cat);
+  noteGrid.innerHTML = '';
+  list.forEach(n => {
+    const el = document.createElement('article');
+    el.className = 'note-card' + (n.cat === 'photo' ? ' is-photo' : '');
+    el.innerHTML = `
+      <div class="note-meta">
+        <span class="note-tag">${n.tag}</span>
+        <span class="date">${n.date}</span>
+      </div>
+      <h3 class="note-title">${n.title}</h3>
+      <p class="note-sum">${n.sum}</p>
+      <div class="note-foot">
+        <button class="link-btn" type="button">展開複習</button>
+        <a class="link-muted" href="${enc(n.orig)}" target="_blank">開啟原檔 ↗</a>
+      </div>`;
+    el.querySelector('.link-btn').onclick = ev => { ev.stopPropagation(); openReader({ date: n.date, tag: n.tag, title: n.title, why: '', tip: n.tip, body: n.body, orig: n.orig }); };
+    el.querySelector('.link-muted').onclick = ev => ev.stopPropagation();
+    el.onclick = () => openReader({ date: n.date, tag: n.tag, title: n.title, why: '', tip: n.tip, body: n.body, orig: n.orig });
+    noteGrid.appendChild(el);
+  });
+}
+renderNotes('all');
+document.getElementById('noteFilters').addEventListener('click', e => {
+  if (!e.target.matches('.pill')) return;
+  document.querySelectorAll('#noteFilters .pill').forEach(b => b.classList.remove('active'));
+  e.target.classList.add('active');
+  renderNotes(e.target.dataset.cat);
+});
+
+// Timeline
+const tlList = document.getElementById('tlList');
+DATA.timeline.forEach(t => {
+  const d = document.createElement('div');
+  d.className = 'tl-item';
+  d.innerHTML = `<div class="tl-date">${t.y}</div><div class="tl-title">${t.t}</div><p class="tl-desc">${t.d}</p>`;
+  tlList.appendChild(d);
+});
+
+// Keyboard shortcuts
+document.addEventListener('keydown', e => {
+  if (lb.classList.contains('open')) {
+    if (e.key === 'Escape') closeLb();
+    if (e.key === 'ArrowLeft') document.getElementById('lbPrev').click();
+    if (e.key === 'ArrowRight') document.getElementById('lbNext').click();
+  } else if (readerBg.classList.contains('open')) {
+    if (e.key === 'Escape') closeReader();
+  }
+});
+</script>
+</body>
+</html>
